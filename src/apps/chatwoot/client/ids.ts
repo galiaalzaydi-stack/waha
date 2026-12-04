@@ -1,8 +1,8 @@
-import { AttributeKey, INBOX_CONTACT_CHAT_ID } from '@waha/apps/chatwoot/const';
+import { AttributeKey, INBOX_CONTACT_CHAT_ID } from '@basiqa/apps/chatwoot/const';
 import * as lodash from 'lodash';
-import { WhatsAppMessage } from '@waha/apps/chatwoot/storage';
-import { buildMessageId } from '@waha/core/engines/noweb/utils';
-import { isLidUser, normalizeJid } from '@waha/core/utils/jids';
+import { WhatsAppMessage } from '@basiqa/apps/chatwoot/storage';
+import { buildMessageId } from '@basiqa/core/engines/noweb/utils';
+import { isLidUser, normalizeJid } from '@basiqa/core/utils/jids';
 
 export function GetJID(contact: any): string | null {
   return contact?.custom_attributes?.[AttributeKey.WA_JID];

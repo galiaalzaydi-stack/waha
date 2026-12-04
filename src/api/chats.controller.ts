@@ -13,12 +13,12 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { ChatIdApiParam } from '@waha/nestjs/params/ChatIdApiParam';
-import { MessageIdApiParam } from '@waha/nestjs/params/MessageIdApiParam';
+import { ChatIdApiParam } from '@basiqa/nestjs/params/ChatIdApiParam';
+import { MessageIdApiParam } from '@basiqa/nestjs/params/MessageIdApiParam';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
+} from '@basiqa/nestjs/params/SessionApiParam';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import { WhatsappSession } from '../core/abc/session.abc';
@@ -40,12 +40,12 @@ import {
   transformAck,
 } from '../structures/chats.dto';
 import { EditMessageRequest } from '../structures/chatting.dto';
-import { SortOrder } from '@waha/structures/pagination.dto';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { SortOrder } from '@basiqa/structures/pagination.dto';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/chats')

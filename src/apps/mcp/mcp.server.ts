@@ -3,13 +3,13 @@ import {
   ResourceTemplate as SdkResourceTemplate,
 } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
-import { VERSION } from '@waha/version';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { getTools } from '@waha/apps/mcp/decorators/tool';
+import { VERSION } from '@basiqa/version';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { getTools } from '@basiqa/apps/mcp/decorators/tool';
 import {
   getResources,
   getResourceTemplates,
-} from '@waha/apps/mcp/decorators/resource';
+} from '@basiqa/apps/mcp/decorators/resource';
 
 export class WMcpServer {
   private readonly mcp: McpServer;

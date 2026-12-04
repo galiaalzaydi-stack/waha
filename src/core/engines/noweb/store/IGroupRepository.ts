@@ -1,5 +1,5 @@
 import type { GroupMetadata } from '@adiwajshing/baileys';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 export interface IGroupRepository {
   getAll(pagination?: PaginationParams): Promise<GroupMetadata[]>;

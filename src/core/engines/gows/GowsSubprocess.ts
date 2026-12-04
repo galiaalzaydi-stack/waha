@@ -1,4 +1,4 @@
-import { promiseTimeout, sleep, waitUntil } from '@waha/utils/promiseTimeout';
+import { promiseTimeout, sleep, waitUntil } from '@basiqa/utils/promiseTimeout';
 import { spawn } from 'child_process';
 import { Logger } from 'pino';
 

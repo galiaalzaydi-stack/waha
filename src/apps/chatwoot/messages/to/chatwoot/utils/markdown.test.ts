@@ -80,8 +80,8 @@ describe('WhatsappToMarkdown', () => {
   });
 
   it('keeps formatting when markers touch punctuation boundaries', () => {
-    const input = 'Hello *Rafael*, welcome to _WAHA_!';
-    const expected = 'Hello **Rafael**, welcome to *WAHA*!';
+    const input = 'Hello *Rafael*, welcome to _BASIQA_!';
+    const expected = 'Hello **Rafael**, welcome to *BASIQA*!';
     expect(WhatsappToMarkdown(input)).toBe(expected);
   });
 

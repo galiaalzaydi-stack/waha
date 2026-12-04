@@ -1,6 +1,6 @@
-import { NowebLidMapSchema } from '@waha/core/engines/noweb/store/schemas';
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
-import { KnexPaginator } from '@waha/utils/Paginator';
+import { NowebLidMapSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
+import { KnexPaginator } from '@basiqa/utils/Paginator';
 
 import { INowebLidPNRepository, LidToPN } from '../INowebLidPNRepository';
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';

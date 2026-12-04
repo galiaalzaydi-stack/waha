@@ -23,27 +23,27 @@ export UV_THREADPOOL_SIZE="${UV_THREADPOOL_SIZE:-$uv_threadpool_size}"
 #
 # Handle API key hashing
 #
-# Save WHATSAPP_API_KEY or WAHA_API_KEY in a variable (WHATSAPP_API_KEY has priority)
+# Save WHATSAPP_API_KEY or BASIQA_API_KEY in a variable (WHATSAPP_API_KEY has priority)
 if [ -n "$WHATSAPP_API_KEY" ]; then
   key="$WHATSAPP_API_KEY"
-elif [ -n "$WAHA_API_KEY" ]; then
-  key="$WAHA_API_KEY"
+elif [ -n "$BASIQA_API_KEY" ]; then
+  key="$BASIQA_API_KEY"
 fi
 
 # Unset both environment variables
 unset WHATSAPP_API_KEY
-unset WAHA_API_KEY
+unset BASIQA_API_KEY
 
 # Process the key if it exists
 if [ -n "$key" ]; then
   # Check if key is already hashed
   if echo "$key" | grep -q "^sha512:"; then
     # If already hashed, use it as is
-    export WAHA_API_KEY="$key"
+    export BASIQA_API_KEY="$key"
   else
     # Hash the key using sha512sum
     HASHED_KEY=$(echo -n "$key" | sha512sum | awk '{print $1}')
-    export WAHA_API_KEY="sha512:$HASHED_KEY"
+    export BASIQA_API_KEY="sha512:$HASHED_KEY"
   fi
 fi
 
@@ -52,10 +52,10 @@ fi
 #
 USE_XVFB=false
 
-# Check WAHA_RUN_XVFB parameter - only test for "false" case, treat all others as True
-if [ "$WAHA_RUN_XVFB" = "false" ] || [ "$WAHA_RUN_XVFB" = "False" ] || [ "$WAHA_RUN_XVFB" = "0" ]; then
+# Check BASIQA_RUN_XVFB parameter - only test for "false" case, treat all others as True
+if [ "$BASIQA_RUN_XVFB" = "false" ] || [ "$BASIQA_RUN_XVFB" = "False" ] || [ "$BASIQA_RUN_XVFB" = "0" ]; then
   # Explicitly disabled by user
-  echo "WAHA_RUN_XVFB value: $WAHA_RUN_XVFB - xvfb is disabled"
+  echo "BASIQA_RUN_XVFB value: $BASIQA_RUN_XVFB - xvfb is disabled"
   USE_XVFB=false
 else
   # Check engine and run test if it's WEBJS or not specified

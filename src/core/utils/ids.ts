@@ -1,5 +1,5 @@
 import type { WAMessageKey } from '@adiwajshing/baileys';
-import { toJID } from '@waha/core/utils/jids';
+import { toJID } from '@basiqa/core/utils/jids';
 import { MessageId } from '@wppconnect-team/wppconnect';
 
 /**

@@ -1,12 +1,12 @@
 import {
   convertProtobufToPlainObject,
   replaceLongsWithNumber,
-} from '@waha/core/engines/noweb/utils';
-import { Field, Schema } from '@waha/core/storage/Schema';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { MongoPaginator } from '@waha/utils/Paginator';
+} from '@basiqa/core/engines/noweb/utils';
+import { Field, Schema } from '@basiqa/core/storage/Schema';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { MongoPaginator } from '@basiqa/utils/Paginator';
 import { Collection, Db } from 'mongodb';
-import esm from '@waha/vendor/esm';
+import esm from '@basiqa/vendor/esm';
 
 /**
  * Key value repository with extra metadata

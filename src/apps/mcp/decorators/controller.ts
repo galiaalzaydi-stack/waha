@@ -1,9 +1,9 @@
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import { AxiosRequestConfig } from 'axios';
-import { ImageMcpResponse, TextMcpResponse } from '@waha/apps/mcp/responses';
+import { ImageMcpResponse, TextMcpResponse } from '@basiqa/apps/mcp/responses';
 
 export class McpController {
-  constructor(protected readonly api: WAHASelf) {}
+  constructor(protected readonly api: BASIQASelf) {}
 
   protected async request(config: AxiosRequestConfig<any>) {
     const requestConfig = { ...config };

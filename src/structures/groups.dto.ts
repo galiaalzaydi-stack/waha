@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
-import { IsGroupMemberTag } from '@waha/nestjs/validation/IsGroupMemberTag';
-import { TrimString } from '@waha/nestjs/validation/TrimString';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
+import { IsGroupMemberTag } from '@basiqa/nestjs/validation/IsGroupMemberTag';
+import { TrimString } from '@basiqa/nestjs/validation/TrimString';
 import { Transform } from 'class-transformer';
 import {
   IsArray,

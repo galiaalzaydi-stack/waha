@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   DeleteStatusRequest,
   ImageStatus,
   TextStatus,
   VideoStatus,
   VoiceStatus,
-} from '@waha/structures/status.dto';
+} from '@basiqa/structures/status.dto';
 
 const SessionField = z.string().describe('Session name');
 

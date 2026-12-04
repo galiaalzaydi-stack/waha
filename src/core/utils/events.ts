@@ -1,4 +1,4 @@
-import { EventResponseType } from '@waha/structures/events.dto';
+import { EventResponseType } from '@basiqa/structures/events.dto';
 
 export function ParseEventResponseType(response: number) {
   switch (response) {

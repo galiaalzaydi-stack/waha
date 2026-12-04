@@ -11,7 +11,7 @@
     "outDir": "./dist",
     "baseUrl": "./src",
     "paths": {
-      "@waha/*": ["*"]
+      "@basiqa/*": ["*"]
     },
     "incremental": true,
     "resolveJsonModule": true,

@@ -1,5 +1,5 @@
 import { conversation_message_create } from '@devlikeapro/chatwoot-sdk/dist/models/conversation_message_create';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
 
 export function AttachmentFromBuffer(
   buffer: Buffer,

@@ -1,5 +1,5 @@
-import { IMediaEngineProcessor } from '@waha/core/media/IMediaEngineProcessor';
-import { WAMedia } from '@waha/structures/media.dto';
+import { IMediaEngineProcessor } from '@basiqa/core/media/IMediaEngineProcessor';
+import { WAMedia } from '@basiqa/structures/media.dto';
 
 export interface MediaDownloadOptions {
   download: boolean;

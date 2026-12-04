@@ -7,8 +7,8 @@ import {
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
-import { SessionActions } from '@waha/core/auth/casl.types';
-import { SessionName } from '@waha/nestjs/validation/SessionName';
+import { SessionActions } from '@basiqa/core/auth/casl.types';
+import { SessionName } from '@basiqa/nestjs/validation/SessionName';
 
 export class SessionActionsDTO implements SessionActions {
   @ApiProperty({

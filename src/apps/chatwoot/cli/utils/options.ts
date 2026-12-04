@@ -1,6 +1,6 @@
 import * as ms from 'ms';
 import { Option } from 'commander';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 
 /**
  * Parse human string into milliseconds

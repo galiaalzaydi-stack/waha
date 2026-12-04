@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
-import { LabelBody, SetLabelsRequest } from '@waha/structures/labels.dto';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
+import { LabelBody, SetLabelsRequest } from '@basiqa/structures/labels.dto';
 
 const SessionField = z.string().describe('Session name');
 const LabelIdField = z.string().describe('Label ID');

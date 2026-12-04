@@ -1,9 +1,9 @@
 import type { proto, WAMessageKey } from '@adiwajshing/baileys';
-import { toCusFormat } from '@waha/core/utils/jids';
-import esm from '@waha/vendor/esm';
+import { toCusFormat } from '@basiqa/core/utils/jids';
+import esm from '@basiqa/vendor/esm';
 
 /**
- * Build WAHA message id from engine one
+ * Build BASIQA message id from engine one
  * {id: "AAA", remoteJid: "11111111111@s.whatsapp.net", "fromMe": false}
  * false_11111111111@c.us_AA
  */

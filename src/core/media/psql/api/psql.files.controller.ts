@@ -7,9 +7,9 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { MediaPsqlStorage } from '@waha/core/media/psql/MediaPsqlStorage';
-import { MediaPsqlStorageFactory } from '@waha/core/media/psql/MediaPsqlStorageFactory';
-import { PsqlCode } from '@waha/core/storage/psql/PsqlCode';
+import { MediaPsqlStorage } from '@basiqa/core/media/psql/MediaPsqlStorage';
+import { MediaPsqlStorageFactory } from '@basiqa/core/media/psql/MediaPsqlStorageFactory';
+import { PsqlCode } from '@basiqa/core/storage/psql/PsqlCode';
 import { PinoLogger } from 'nestjs-pino';
 import * as NodeCache from 'node-cache';
 

@@ -7,7 +7,7 @@ on:
 
 jobs:
   unit-tests:
-    if: github.repository == 'devlikeapro/waha'
+    if: github.repository == 'devlikeapro/basiqa'
     runs-on: ubuntu-latest
     name: Unit tests
     timeout-minutes: 15
@@ -47,7 +47,7 @@ jobs:
         run: yarn test:unit
 
   docker-build:
-    if: github.repository == 'devlikeapro/waha'
+    if: github.repository == 'devlikeapro/basiqa'
     needs: unit-tests
     runs-on: ${{ matrix.runner }}
     name:
@@ -221,7 +221,7 @@ jobs:
           docker run -d \
             --name smoke \
             --rm -p3000:3000 \
-            -e WAHA_API_KEY=test \
+            -e BASIQA_API_KEY=test \
             ${{ vars.DOCKER_IMAGE }}:${{ matrix.tag }}
 
           sleep 3

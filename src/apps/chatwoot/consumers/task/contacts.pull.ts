@@ -1,36 +1,36 @@
 import { Processor } from '@nestjs/bullmq';
 import * as lodash from 'lodash';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job, JobState } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
-import { ChatWootTaskConsumer } from '@waha/apps/chatwoot/consumers/task/base';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { WhatsAppContactInfo } from '@waha/apps/chatwoot/contacts/WhatsAppContactInfo';
-import { ContactSortField } from '@waha/structures/contacts.dto';
-import { SortOrder } from '@waha/structures/pagination.dto';
+import { ChatWootTaskConsumer } from '@basiqa/apps/chatwoot/consumers/task/base';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { WhatsAppContactInfo } from '@basiqa/apps/chatwoot/contacts/WhatsAppContactInfo';
+import { ContactSortField } from '@basiqa/structures/contacts.dto';
+import { SortOrder } from '@basiqa/structures/pagination.dto';
 import {
   AvatarUpdateMode,
   ContactService,
   IsRawName,
   NameUpdateMode,
-} from '@waha/apps/chatwoot/client/ContactService';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { JobLink } from '@waha/apps/app_sdk/JobUtils';
-import { sleep } from '@waha/utils/promiseTimeout';
-import { isJidGroup, isLidUser, isPnUser } from '@waha/core/utils/jids';
+} from '@basiqa/apps/chatwoot/client/ContactService';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { JobLink } from '@basiqa/apps/app_sdk/JobUtils';
+import { sleep } from '@basiqa/utils/promiseTimeout';
+import { isJidGroup, isLidUser, isPnUser } from '@basiqa/core/utils/jids';
 import {
   ArrayPaginator,
   PaginatorParams,
-} from '@waha/apps/app_sdk/waha/Paginator';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
+} from '@basiqa/apps/app_sdk/basiqa/Paginator';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
 
 export interface ContactsPullOptions {
   batch: number;
@@ -64,7 +64,7 @@ export class TaskContactsPullConsumer extends ChatWootTaskConsumer {
 
   /**
    * Process the contact pull job
-   * Streams batches of contacts from WAHA into ChatWoot storage
+   * Streams batches of contacts from BASIQA into ChatWoot storage
    */
   protected async Process(
     container: DIContainer,
@@ -73,8 +73,8 @@ export class TaskContactsPullConsumer extends ChatWootTaskConsumer {
   ): Promise<any> {
     const options: ContactsPullOptions = job.data.options;
     const locale = container.Locale();
-    const waha = container.WAHASelf();
-    const session = new WAHASessionAPI(job.data.session, waha);
+    const basiqa = container.BASIQASelf();
+    const session = new BASIQASessionAPI(job.data.session, basiqa);
     const conversation = this.conversationForReport(container, job.data.body);
     const handler = new ContactsPullHandler(
       signal,
@@ -123,7 +123,7 @@ class ContactsPullHandler {
     private signal: AbortSignal,
     private logger: ILogger,
     private conversation: Conversation,
-    private session: WAHASessionAPI,
+    private session: BASIQASessionAPI,
     private l: Locale,
     private contactService: ContactService,
   ) {

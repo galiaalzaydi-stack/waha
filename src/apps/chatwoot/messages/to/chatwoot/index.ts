@@ -1,6 +1,6 @@
-import { WAMessage } from '@waha/structures/responses.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 import type { proto } from '@adiwajshing/baileys';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
 
 export { TextMessage } from './TextMessage';
 export { LocationMessage } from './LocationMessage';
@@ -23,4 +23,4 @@ export interface MessageToChatWootConverter {
     protoMessage: proto.Message | null,
   ): Awaitable<ChatWootMessagePartial | null>;
 }
-export { resolveProtoMessage } from '@waha/core/engines/gows/waproto';
+export { resolveProtoMessage } from '@basiqa/core/engines/gows/waproto';

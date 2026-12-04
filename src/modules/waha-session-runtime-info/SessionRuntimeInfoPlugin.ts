@@ -1,7 +1,7 @@
-import { Stage } from '@waha/core/abc/session.hooks';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { SessionInfo } from '@waha/structures/sessions.dto';
+import { Stage } from '@basiqa/core/abc/session.hooks';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { SessionInfo } from '@basiqa/structures/sessions.dto';
 import * as lodash from 'lodash';
 
 /**

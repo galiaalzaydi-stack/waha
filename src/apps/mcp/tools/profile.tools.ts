@@ -1,16 +1,16 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
 import {
   ProfileNameInput,
   ProfilePictureInput,
   ProfileSessionInput,
   ProfileStatusInput,
-} from '@waha/apps/mcp/tools/profile.zod';
+} from '@basiqa/apps/mcp/tools/profile.zod';
 
 export class ProfileTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 

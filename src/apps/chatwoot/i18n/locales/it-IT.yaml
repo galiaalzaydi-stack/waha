@@ -3,11 +3,11 @@ locale.name: '🇮🇹 Italiano (Italy)'
 
 # Base locale code - must be a valid BCP 47 locale
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA uses it for number, currency and datetime representation
+# BASIQA uses it for number, currency and datetime representation
 locale.base: 'it-IT'
 
 app.inbox.contact.name: 'Integrazione WhatsApp'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "options" from date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -726,7 +726,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ Account scollegato correttamente!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **Nuova versione disponibile!**
 
   Versione attuale: **{{{currentVersion}}}**
@@ -736,10 +736,10 @@ waha.new.version.available: |-
 
   _Per disattivare queste notifiche, invia_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **Supporta WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **Supporta BASIQA!**
 
-  Stai usando la versione gratuita **WAHA Core**. Se trovi utile questo progetto, considera di supportarne lo sviluppo.
+  Stai usando la versione gratuita **BASIQA Core**. Se trovi utile questo progetto, considera di supportarne lo sviluppo.
 
   Il tuo supporto è l'unico modo per permetterci di continuare con aggiornamenti, fix e nuove funzionalità.
 

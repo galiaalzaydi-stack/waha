@@ -1,10 +1,10 @@
 import { S3Client } from '@aws-sdk/client-s3';
 import { Injectable } from '@nestjs/common';
-import { IMediaStorage } from '@waha/core/media/IMediaStorage';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { MediaS3Storage } from '@waha/core/media/s3/MediaS3Storage';
-import { MediaS3StorageConfig } from '@waha/core/media/s3/MediaS3StorageConfig';
-import { MediaS3UrlResolver } from '@waha/core/media/s3/MediaS3UrlResolver';
+import { IMediaStorage } from '@basiqa/core/media/IMediaStorage';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { MediaS3Storage } from '@basiqa/core/media/s3/MediaS3Storage';
+import { MediaS3StorageConfig } from '@basiqa/core/media/s3/MediaS3StorageConfig';
+import { MediaS3UrlResolver } from '@basiqa/core/media/s3/MediaS3UrlResolver';
 import { Logger } from 'pino';
 
 @Injectable()

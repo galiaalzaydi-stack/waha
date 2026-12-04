@@ -3,7 +3,7 @@
  */
 
 import { normalizeMessageContent, proto } from '@adiwajshing/baileys';
-import esm from '@waha/vendor/esm';
+import esm from '@basiqa/vendor/esm';
 
 export function IsEditedMessage(message: proto.IMessage): boolean {
   message = normalizeMessageContent(message);

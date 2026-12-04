@@ -1,11 +1,11 @@
 import { public_contact_create_update_payload as Contact } from '@devlikeapro/chatwoot-sdk';
-import { ContactInfo } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { AttributeKey } from '@waha/apps/chatwoot/const';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { Channel } from '@waha/structures/channels.dto';
-import { CacheAsync } from '@waha/utils/Cache';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { ContactInfo } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { AttributeKey } from '@basiqa/apps/chatwoot/const';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { Channel } from '@basiqa/structures/channels.dto';
+import { CacheAsync } from '@basiqa/utils/Cache';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 import {
   isJidBroadcast,
   isJidGroup,
@@ -14,9 +14,9 @@ import {
   isLidUser,
   isPnUser,
   normalizeJid,
-} from '@waha/core/utils/jids';
-import { UnknownJIDFormat } from '@waha/apps/chatwoot/errors';
-import { E164Parser } from '@waha/core/utils/PhoneJidNormalizer';
+} from '@basiqa/core/utils/jids';
+import { UnknownJIDFormat } from '@basiqa/apps/chatwoot/errors';
+import { E164Parser } from '@basiqa/core/utils/PhoneJidNormalizer';
 
 /**
  * Base WhatsApp contact info class
@@ -26,7 +26,7 @@ abstract class ChatContactInfo implements ContactInfo {
   protected contact: any = null;
 
   constructor(
-    protected session: WAHASessionAPI,
+    protected session: BASIQASessionAPI,
     protected chatId: string,
     protected locale: Locale,
   ) {}
@@ -148,7 +148,7 @@ class JidContactInfo extends ChatContactInfo {
  */
 class LidContactInfo extends ChatContactInfo {
   constructor(
-    session: WAHASessionAPI,
+    session: BASIQASessionAPI,
     chatId: string,
     locale: Locale,
     private pn: string | null = null,
@@ -376,7 +376,7 @@ class BroadcastContactInfo extends ChatContactInfo {
  * based on the chat ID type
  */
 export function WhatsAppContactInfo(
-  session: WAHASessionAPI,
+  session: BASIQASessionAPI,
   chatId: string,
   locale: Locale,
   pn: string | null = null,

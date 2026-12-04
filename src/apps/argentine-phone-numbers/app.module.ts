@@ -1,7 +1,7 @@
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { ArgentinePhoneNumbersController } from '@waha/apps/argentine-phone-numbers/controller';
-import { ArgentinePhoneNumbersAppService } from '@waha/apps/argentine-phone-numbers/services/ArgentinePhoneNumbersAppService';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { ArgentinePhoneNumbersController } from '@basiqa/apps/argentine-phone-numbers/controller';
+import { ArgentinePhoneNumbersAppService } from '@basiqa/apps/argentine-phone-numbers/services/ArgentinePhoneNumbersAppService';
 
 const ArgentinePhoneNumbersAppModule: AppModule = {
   name: AppName.argentinePhoneNumbers,

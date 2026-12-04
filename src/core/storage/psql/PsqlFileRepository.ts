@@ -251,13 +251,13 @@ export class PsqlFileRepository {
         // Reuse the same temp table across pool connections; ON COMMIT DELETE ROWS
         // clears it automatically at every successful COMMIT.
         await conn.query(
-          'CREATE TEMP TABLE IF NOT EXISTS _waha_copy_tmp (content BYTEA) ON COMMIT DELETE ROWS',
+          'CREATE TEMP TABLE IF NOT EXISTS _basiqa_copy_tmp (content BYTEA) ON COMMIT DELETE ROWS',
         );
         // Guard against leftover rows from a previously rolled-back transaction.
-        await conn.query('TRUNCATE _waha_copy_tmp');
+        await conn.query('TRUNCATE _basiqa_copy_tmp');
 
         const copyStream = conn.query(
-          copyFrom('COPY _waha_copy_tmp FROM STDIN (FORMAT BINARY)'),
+          copyFrom('COPY _basiqa_copy_tmp FROM STDIN (FORMAT BINARY)'),
         );
         await pipeline(
           createReadStream(inputPath),
@@ -267,7 +267,7 @@ export class PsqlFileRepository {
 
         await conn.query(
           `INSERT INTO ${this.tableName} (fullpath, content, created_at, metadata)
-           SELECT $1, content, $2, $3 FROM _waha_copy_tmp
+           SELECT $1, content, $2, $3 FROM _basiqa_copy_tmp
            ON CONFLICT (fullpath) DO UPDATE SET
              content     = EXCLUDED.content,
              created_at  = EXCLUDED.created_at,

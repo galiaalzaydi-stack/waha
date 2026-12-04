@@ -1,21 +1,21 @@
 services:
-  waha:
+  basiqa:
     restart: always
-    container_name: waha
-    # image: devlikeapro/waha:latest
-    image: devlikeapro/waha-plus:latest
+    container_name: basiqa
+    # image: devlikeapro/basiqa:latest
+    image: devlikeapro/basiqa-plus:latest
     ports:
       - '3000:3000/tcp'
     volumes:
       - './sessions:/app/.sessions'
       - './media:/app/.media'
     environment:
-      - WAHA_API_KEY=321
-      - WAHA_DASHBOARD_USERNAME=admin
-      - WAHA_DASHBOARD_PASSWORD=admin
+      - BASIQA_API_KEY=321
+      - BASIQA_DASHBOARD_USERNAME=admin
+      - BASIQA_DASHBOARD_PASSWORD=admin
       - WHATSAPP_DEFAULT_ENGINE=WEBJS
-      - WAHA_PRINT_QR=False
-      - WAHA_MEDIA_STORAGE=LOCAL
+      - BASIQA_PRINT_QR=False
+      - BASIQA_MEDIA_STORAGE=LOCAL
       - WHATSAPP_FILES_LIFETIME=0
       - WHATSAPP_FILES_FOLDER=/app/.media
 

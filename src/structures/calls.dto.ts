@@ -2,7 +2,7 @@
  * Events
  */
 import { ApiProperty } from '@nestjs/swagger';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { IsNotEmpty, IsString } from 'class-validator';
 
 function CallIdProperty() {

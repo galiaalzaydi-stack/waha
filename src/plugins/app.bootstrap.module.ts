@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { AppBootstrapService } from '@waha/plugins/AppBootstrapService';
+import { AppBootstrapService } from '@basiqa/plugins/AppBootstrapService';
 
 @Module({
   providers: [AppBootstrapService],

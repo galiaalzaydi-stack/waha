@@ -13,17 +13,17 @@ export enum QueueName {
   TASK_MESSAGES_PULL = 'chatwoot.task | messages.pull',
 
   //
-  // WAHA Events
+  // BASIQA Events
   //
-  WAHA_SESSION_STATUS = 'chatwoot.waha | session.status',
-  WAHA_MESSAGE_ANY = 'chatwoot.waha | message.any',
-  WAHA_MESSAGE_REACTION = 'chatwoot.waha | message.reaction',
-  WAHA_MESSAGE_EDITED = 'chatwoot.waha | message.edited',
-  WAHA_MESSAGE_REVOKED = 'chatwoot.waha | message.revoked',
-  WAHA_MESSAGE_ACK = 'chatwoot.waha | message.ack',
-  WAHA_CALL_RECEIVED = 'chatwoot.waha | call.received',
-  WAHA_CALL_ACCEPTED = 'chatwoot.waha | call.accepted',
-  WAHA_CALL_REJECTED = 'chatwoot.waha | call.rejected',
+  BASIQA_SESSION_STATUS = 'chatwoot.basiqa | session.status',
+  BASIQA_MESSAGE_ANY = 'chatwoot.basiqa | message.any',
+  BASIQA_MESSAGE_REACTION = 'chatwoot.basiqa | message.reaction',
+  BASIQA_MESSAGE_EDITED = 'chatwoot.basiqa | message.edited',
+  BASIQA_MESSAGE_REVOKED = 'chatwoot.basiqa | message.revoked',
+  BASIQA_MESSAGE_ACK = 'chatwoot.basiqa | message.ack',
+  BASIQA_CALL_RECEIVED = 'chatwoot.basiqa | call.received',
+  BASIQA_CALL_ACCEPTED = 'chatwoot.basiqa | call.accepted',
+  BASIQA_CALL_REJECTED = 'chatwoot.basiqa | call.rejected',
   //
   // ChatWoot Events - Real
   //

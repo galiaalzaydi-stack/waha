@@ -7,24 +7,24 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation } from '@nestjs/swagger';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
-import { AppDB } from '@waha/apps/app_sdk/storage/types';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { UniqueAppResolver } from '@basiqa/apps/app_sdk/services/UniqueAppResolver';
+import { AppDB } from '@basiqa/apps/app_sdk/storage/types';
 import {
   PhoneNumbersCachePurgeResponse,
   PhoneNumbersCacheStatsResponse,
   PhoneNumbersDbCacheEntry,
   PhoneNumbersMemoryCacheEntry,
-} from '@waha/apps/phone-numbers/dto/cache.dto';
-import { PhoneNumbersCorePlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
-import { PhoneNumbersAppServiceBase } from '@waha/apps/phone-numbers/services/PhoneNumbersAppServiceBase';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { Action } from '@waha/core/auth/casl.types';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { SessionApiParam } from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
+} from '@basiqa/apps/phone-numbers/dto/cache.dto';
+import { PhoneNumbersCorePlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
+import { PhoneNumbersAppServiceBase } from '@basiqa/apps/phone-numbers/services/PhoneNumbersAppServiceBase';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { Action } from '@basiqa/core/auth/casl.types';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { SessionApiParam } from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
 
 const DEFAULT_LIMIT = 100;
 
@@ -48,10 +48,10 @@ export abstract class PhoneNumbersCacheController {
       'sorted by key. The session must be running.',
   })
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async memory(
     @Param('session') session: string,
-    @Query(new WAHAValidationPipe()) query: LimitOffsetParams,
+    @Query(new BASIQAValidationPipe()) query: LimitOffsetParams,
   ): Promise<PhoneNumbersMemoryCacheEntry[]> {
     const app = await this.getApp(session);
     const plugin = this.resolver.getPlugin(app, PhoneNumbersCorePlugin);
@@ -74,10 +74,10 @@ export abstract class PhoneNumbersCacheController {
       'Works even when the session is stopped.',
   })
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async db(
     @Param('session') session: string,
-    @Query(new WAHAValidationPipe()) query: LimitOffsetParams,
+    @Query(new BASIQAValidationPipe()) query: LimitOffsetParams,
   ): Promise<PhoneNumbersDbCacheEntry[]> {
     const app = await this.getApp(session);
     if (!this.appService.persistentEnabled(app)) {
@@ -99,7 +99,7 @@ export abstract class PhoneNumbersCacheController {
       '"db" is null when the persistent cache is disabled.',
   })
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async stats(
     @Param('session') session: string,
   ): Promise<PhoneNumbersCacheStatsResponse> {
@@ -122,7 +122,7 @@ export abstract class PhoneNumbersCacheController {
       '(the in-memory tier only when the session is running).',
   })
   @CheckPolicies(CanSession(Action.App, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async purge(
     @Param('session') session: string,
   ): Promise<PhoneNumbersCachePurgeResponse> {
@@ -136,7 +136,7 @@ export abstract class PhoneNumbersCacheController {
   }
 
   private repository(app: AppDB) {
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     return this.appService.repository(knex, app);
   }
 }

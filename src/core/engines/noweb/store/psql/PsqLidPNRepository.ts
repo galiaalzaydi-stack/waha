@@ -1,10 +1,10 @@
 import {
   INowebLidPNRepository,
   LidToPN,
-} from '@waha/core/engines/noweb/store/INowebLidPNRepository';
-import { NowebLidMapSchema } from '@waha/core/engines/noweb/store/schemas';
-import { LidPaginator } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3LidPNRepository';
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
+} from '@basiqa/core/engines/noweb/store/INowebLidPNRepository';
+import { NowebLidMapSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { LidPaginator } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3LidPNRepository';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
 
 import { NOWEBPsqlKVRepository } from './NOWEBPsqlKVRepository';
 

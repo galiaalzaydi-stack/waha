@@ -1,11 +1,11 @@
 import { Argument, Command } from 'commander';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { CommandDisabled } from '@waha/apps/chatwoot/cli/cmd.disabled';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { CommandDisabled } from '@basiqa/apps/chatwoot/cli/cmd.disabled';
 import {
   QueueStart,
   QueueStatus,
   QueueStop,
-} from '@waha/apps/chatwoot/cli/cmd.queue';
+} from '@basiqa/apps/chatwoot/cli/cmd.queue';
 
 export function AddQueueCommand(
   program: Command,

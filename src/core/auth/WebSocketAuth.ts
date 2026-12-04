@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { IncomingMessage } from 'http';
 import { URL } from 'url';
-import { ApiKeyStrategy } from '@waha/core/auth/apiKey.strategy';
+import { ApiKeyStrategy } from '@basiqa/core/auth/apiKey.strategy';
 
 @Injectable()
 export class WebSocketAuth {

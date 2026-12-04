@@ -1,9 +1,9 @@
-import { requireModule } from '@waha/__tests__/esm';
-import { PixMessage } from '@waha/apps/chatwoot/messages/to/chatwoot/PixMessage';
-import { resolveProtoMessage } from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { JestLogger } from '@waha/apps/app_sdk/jest/JestLogger';
-import { i18n } from '@waha/apps/chatwoot/i18n';
+import { requireModule } from '@basiqa/__tests__/esm';
+import { PixMessage } from '@basiqa/apps/chatwoot/messages/to/chatwoot/PixMessage';
+import { resolveProtoMessage } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { JestLogger } from '@basiqa/apps/app_sdk/jest/JestLogger';
+import { i18n } from '@basiqa/apps/chatwoot/i18n';
 
 jest.mock('@adiwajshing/baileys', () => requireModule('@adiwajshing/baileys'));
 jest.mock('file-type', () => requireModule('file-type'), { virtual: true });

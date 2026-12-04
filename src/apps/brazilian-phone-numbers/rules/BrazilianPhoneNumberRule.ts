@@ -1,7 +1,7 @@
 import {
   PhoneNumberResolution,
   PhoneNumberRule,
-} from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
+} from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
 
 const COUNTRY_CODE = '55';
 const LANDLINE_FIRST_DIGIT = /^[2-5]/;

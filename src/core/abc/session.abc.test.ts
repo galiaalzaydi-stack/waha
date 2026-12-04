@@ -2,14 +2,14 @@ import {
   parseChannelInviteLink,
   parseGroupInviteLink,
   WhatsappSession,
-} from '@waha/core/abc/session.abc';
-import { WAHAEvents, WAHASessionStatus } from '@waha/structures/enums.dto';
+} from '@basiqa/core/abc/session.abc';
+import { BASIQAEvents, BASIQASessionStatus } from '@basiqa/structures/enums.dto';
 import {
   MeInfo,
   ReachoutTimelockData,
   ReachoutTimelockEnforcementType,
-} from '@waha/structures/sessions.dto';
-import { WASessionStatusBody } from '@waha/structures/webhooks.dto';
+} from '@basiqa/structures/sessions.dto';
+import { WASessionStatusBody } from '@basiqa/structures/webhooks.dto';
 
 const logger: any = {
   info: jest.fn(),
@@ -27,7 +27,7 @@ class TestSession extends BaseSession {
     return { id: '123@c.us', pushName: 'Test' };
   }
 
-  public setStatusPublic(status: WAHASessionStatus) {
+  public setStatusPublic(status: BASIQASessionStatus) {
     this.setStatus(status);
   }
 
@@ -64,42 +64,42 @@ describe('WhatsappSession reachout timelock', () => {
     session = buildSession();
     statuses = [];
     session
-      .getEventObservable(WAHAEvents.SESSION_STATUS)
+      .getEventObservable(BASIQAEvents.SESSION_STATUS)
       .subscribe((body: WASessionStatusBody) => statuses.push(body));
   });
 
   it('re-issues WORKING with data when a timelock arrives', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic(ACTIVE_TIMELOCK);
 
     expect(statuses).toHaveLength(2);
-    expect(statuses[1].status).toEqual(WAHASessionStatus.WORKING);
+    expect(statuses[1].status).toEqual(BASIQASessionStatus.WORKING);
     expect(statuses[1].data).toEqual({ reachoutTimelock: ACTIVE_TIMELOCK });
   });
 
   it('keeps attaching the timelock on plain WORKING assignments', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic(ACTIVE_TIMELOCK);
     // Reconnect flows assign 'status = WORKING' with no data
-    session.setStatusPublic(WAHASessionStatus.STARTING);
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.STARTING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
 
     const last = statuses.at(-1);
-    expect(last.status).toEqual(WAHASessionStatus.WORKING);
+    expect(last.status).toEqual(BASIQASessionStatus.WORKING);
     expect(last.data).toEqual({ reachoutTimelock: ACTIVE_TIMELOCK });
   });
 
   it('collapses consecutive WORKING statuses with the same data', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic(ACTIVE_TIMELOCK);
-    session.setStatusPublic(WAHASessionStatus.WORKING);
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
 
     expect(statuses).toHaveLength(2);
   });
 
   it('ignores duplicate timelock updates', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic(ACTIVE_TIMELOCK);
     session.updateReachoutTimelockPublic({ ...ACTIVE_TIMELOCK });
 
@@ -107,7 +107,7 @@ describe('WhatsappSession reachout timelock', () => {
   });
 
   it('ignores an inactive timelock when none has been seen', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic({
       enforcementType: ReachoutTimelockEnforcementType.DEFAULT,
       isActive: false,
@@ -119,7 +119,7 @@ describe('WhatsappSession reachout timelock', () => {
   });
 
   it('re-issues WORKING when the timelock is lifted by an event', () => {
-    session.setStatusPublic(WAHASessionStatus.WORKING);
+    session.setStatusPublic(BASIQASessionStatus.WORKING);
     session.updateReachoutTimelockPublic(ACTIVE_TIMELOCK);
     const lifted = { ...ACTIVE_TIMELOCK, isActive: false };
     session.updateReachoutTimelockPublic(lifted);
@@ -132,7 +132,7 @@ describe('WhatsappSession reachout timelock', () => {
     jest.useFakeTimers();
     try {
       const endsAt = Math.floor(Date.now() / 1000) + 600;
-      session.setStatusPublic(WAHASessionStatus.WORKING);
+      session.setStatusPublic(BASIQASessionStatus.WORKING);
       session.updateReachoutTimelockPublic({
         ...ACTIVE_TIMELOCK,
         timeEnforcementEnds: endsAt,
@@ -150,12 +150,12 @@ describe('WhatsappSession reachout timelock', () => {
   it('does not fire the expiry timer after the session stops', () => {
     jest.useFakeTimers();
     try {
-      session.setStatusPublic(WAHASessionStatus.WORKING);
+      session.setStatusPublic(BASIQASessionStatus.WORKING);
       session.updateReachoutTimelockPublic({
         ...ACTIVE_TIMELOCK,
         timeEnforcementEnds: Math.floor(Date.now() / 1000) + 600,
       });
-      session.setStatusPublic(WAHASessionStatus.STOPPED);
+      session.setStatusPublic(BASIQASessionStatus.STOPPED);
       const count = statuses.length;
 
       jest.advanceTimersByTime(601 * 1000);

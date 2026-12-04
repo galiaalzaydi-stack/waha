@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-export class WAHAEnvironment {
+export class BASIQAEnvironment {
   @ApiProperty({
     example: 'YYYY.MM.BUILD',
   })

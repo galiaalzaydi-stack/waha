@@ -1,10 +1,10 @@
 import { CommanderError } from 'commander';
 import { parse } from 'shell-quote';
-import { BufferedOutput } from '@waha/apps/chatwoot/cli/utils/BufferedOutput';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { ChatWootCommandsConfig } from '@waha/apps/chatwoot/dto/config.dto';
-import { BuildProgram } from '@waha/apps/chatwoot/cli/program.a';
-import { CHATWOOT_COMMAND_PREFIX } from '@waha/apps/chatwoot/env';
+import { BufferedOutput } from '@basiqa/apps/chatwoot/cli/utils/BufferedOutput';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { ChatWootCommandsConfig } from '@basiqa/apps/chatwoot/dto/config.dto';
+import { BuildProgram } from '@basiqa/apps/chatwoot/cli/program.a';
+import { CHATWOOT_COMMAND_PREFIX } from '@basiqa/apps/chatwoot/env';
 
 export async function runText(
   commands: ChatWootCommandsConfig,

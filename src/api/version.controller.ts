@@ -1,13 +1,13 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
 
-import { WAHAEnvironment } from '../structures/environment.dto';
+import { BASIQAEnvironment } from '../structures/environment.dto';
 import { VERSION } from '../version';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanServer } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanServer } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/version')
@@ -21,7 +21,7 @@ export class VersionController {
     deprecated: true,
     description: "Use 'GET /api/server/version' instead ",
   })
-  get(): WAHAEnvironment {
+  get(): BASIQAEnvironment {
     return VERSION;
   }
 }

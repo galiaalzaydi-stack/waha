@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
 
-export const TOOLS_KEY = Symbol('waha:mcp:tools');
+export const TOOLS_KEY = Symbol('basiqa:mcp:tools');
 export type ToolConfig = Parameters<McpServer['registerTool']>[1];
 
 export interface ToolDef {

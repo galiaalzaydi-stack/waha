@@ -1,11 +1,11 @@
-import { ISessionConfigRepository } from '@waha/core/storage/ISessionConfigRepository';
+import { ISessionConfigRepository } from '@basiqa/core/storage/ISessionConfigRepository';
 import {
   SQLSessionConfigMigrations,
   SQLSessionConfigSchema,
-} from '@waha/core/storage/sql/schemas';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { SessionConfig } from '@waha/structures/sessions.dto';
+} from '@basiqa/core/storage/sql/schemas';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { SessionConfig } from '@basiqa/structures/sessions.dto';
 
 class SessionConfigInfo {
   id: string;

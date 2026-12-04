@@ -12,13 +12,13 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { ChannelsInfoServiceCore } from '@waha/core/services/ChannelsInfoServiceCore';
-import { isJidNewsletter } from '@waha/core/utils/jids';
+import { ChannelsInfoServiceCore } from '@basiqa/core/services/ChannelsInfoServiceCore';
+import { isJidNewsletter } from '@basiqa/core/utils/jids';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   Channel,
   ChannelCategory,
@@ -33,18 +33,18 @@ import {
   NewsletterIdApiParam,
   NewsletterIdOrInviteCodeApiParam,
   PreviewChannelMessages,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import {
   parseChannelInviteLink,
   WhatsappSession,
 } from '../core/abc/session.abc';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/channels')
@@ -115,7 +115,7 @@ export class ChannelsController {
   @Get(':id/messages/preview')
   @SessionApiParam
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @ApiParam({
     name: 'id',
     description: 'Channel id or invite code',
@@ -199,7 +199,7 @@ export class ChannelsController {
   @HttpCode(HttpStatus.OK)
   @SessionApiParam
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @ApiOperation({ summary: 'Search for channels (by view)' })
   async searchByView(
     @WorkingSessionParam session: WhatsappSession,
@@ -212,7 +212,7 @@ export class ChannelsController {
   @HttpCode(HttpStatus.OK)
   @SessionApiParam
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @ApiOperation({ summary: 'Search for channels (by text)' })
   async searchByText(
     @WorkingSessionParam session: WhatsappSession,

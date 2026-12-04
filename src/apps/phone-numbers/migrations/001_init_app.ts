@@ -1,4 +1,4 @@
-import { migrations_001_init_cache } from '@waha/apps/phone-numbers/storage/migrations_001_init_cache';
+import { migrations_001_init_cache } from '@basiqa/apps/phone-numbers/storage/migrations_001_init_cache';
 
 const migration = migrations_001_init_cache({
   table: 'app_phone_numbers_cache',

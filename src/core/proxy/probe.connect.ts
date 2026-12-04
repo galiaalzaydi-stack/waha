@@ -2,7 +2,7 @@ import * as net from 'net';
 import * as tls from 'tls';
 import { URL } from 'url';
 
-import { ProxyScheme } from '@waha/structures/enums.dto';
+import { ProxyScheme } from '@basiqa/structures/enums.dto';
 
 import { ProxyTimeoutError } from './errors.probe';
 import { stripBrackets } from './utils.tunnel';

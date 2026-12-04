@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Auth } from '@waha/core/auth/config';
-import { parseBool } from '@waha/helpers';
+import { Auth } from '@basiqa/core/auth/config';
+import { parseBool } from '@basiqa/helpers';
 import * as Joi from 'joi';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 

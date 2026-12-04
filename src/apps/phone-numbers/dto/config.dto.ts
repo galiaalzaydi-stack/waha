@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDuration } from '@waha/nestjs/validation/IsDuration';
+import { IsDuration } from '@basiqa/nestjs/validation/IsDuration';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,

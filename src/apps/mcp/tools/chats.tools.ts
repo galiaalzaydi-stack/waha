@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
-import { TextMcpResponse } from '@waha/apps/mcp/responses';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
+import { TextMcpResponse } from '@basiqa/apps/mcp/responses';
 import {
   ChatInput,
   ChatMessageInput,
@@ -16,7 +16,7 @@ import {
   PinMessageInput,
   ReadChatMessagesInput,
   UnpinMessageInput,
-} from '@waha/apps/mcp/tools/chats.zod';
+} from '@basiqa/apps/mcp/tools/chats.zod';
 
 function FetchMediaContent(key: string | null) {
   if (key) {
@@ -32,13 +32,13 @@ function FetchMediaContent(key: string | null) {
   return {
     type: 'text' as const,
     text:
-      `To fetch media, use your existing WAHA API key in the "X-Api-Key" HTTP header ` +
+      `To fetch media, use your existing BASIQA API key in the "X-Api-Key" HTTP header ` +
       `(or append "?x-api-key=YOUR_API_KEY" to open it in a browser).`,
   };
 }
 
 export class ChatTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 

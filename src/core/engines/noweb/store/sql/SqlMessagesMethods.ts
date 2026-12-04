@@ -1,9 +1,9 @@
-import { ALL_JID } from '@waha/core/engines/noweb/session.noweb.core';
-import { SqlKVRepository } from '@waha/core/storage/sql/SqlKVRepository';
-import { AckToStatus } from '@waha/core/utils/acks';
-import { isLidUser } from '@waha/core/utils/jids';
-import { GetChatMessagesFilter } from '@waha/structures/chats.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { ALL_JID } from '@basiqa/core/engines/noweb/session.noweb.core';
+import { SqlKVRepository } from '@basiqa/core/storage/sql/SqlKVRepository';
+import { AckToStatus } from '@basiqa/core/utils/acks';
+import { isLidUser } from '@basiqa/core/utils/jids';
+import { GetChatMessagesFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 import { Knex } from 'knex';
 import { INowebLidPNRepository } from '../INowebLidPNRepository';
 

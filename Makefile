@@ -1,38 +1,38 @@
 build-all: build-plus build-chrome build-gows build-noweb
 
 build:
-	docker build . -t devlikeapro/waha
+	docker build . -t devlikeapro/basiqa
 
 build-plus:
-	docker build . -t devlikeapro/waha-plus
+	docker build . -t devlikeapro/basiqa-plus
 
 build-chrome:
-	docker build . -t devlikeapro/waha-plus:chrome --build-arg USE_BROWSER=chrome
+	docker build . -t devlikeapro/basiqa-plus:chrome --build-arg USE_BROWSER=chrome
 
 build-noweb:
-	docker build . -t devlikeapro/waha-plus:noweb --build-arg USE_BROWSER=none --build-arg WHATSAPP_DEFAULT_ENGINE=NOWEB
+	docker build . -t devlikeapro/basiqa-plus:noweb --build-arg USE_BROWSER=none --build-arg WHATSAPP_DEFAULT_ENGINE=NOWEB
 
 build-gows:
-	docker build . -t devlikeapro/waha-plus:gows --build-arg USE_BROWSER=none --build-arg WHATSAPP_DEFAULT_ENGINE=GOWS
+	docker build . -t devlikeapro/basiqa-plus:gows --build-arg USE_BROWSER=none --build-arg WHATSAPP_DEFAULT_ENGINE=GOWS
 
 test-docker:
 	docker build . --target test
 
 build-ssh:
 	# check IMAGE provided
-	@[ "${IMAGE}" ]  || ( echo "Add APP: make build-ssh image=devlikeapro/waha"; exit 1 );
+	@[ "${IMAGE}" ]  || ( echo "Add APP: make build-ssh image=devlikeapro/basiqa"; exit 1 );
 	eval $(ssh-agent) && \
 	ssh-add ~/.ssh/id_rsa && \
 	docker buildx build --ssh default=${SSH_AUTH_SOCK} . -t ${IMAGE} --build-arg USE_BROWSER=none
 
 stop:
-	docker stop waha
+	docker stop basiqa
 
 clean: stop
 	sudo rm -rf .sessions
 
 push:
-	docker push devlikeapro/waha
+	docker push devlikeapro/basiqa
 
 for-swagger:
 	export WHATSAPP_SWAGGER_CONFIG_ADVANCED=true && export WHATSAPP_SWAGGER_PASSWORD=666 && yarn start
@@ -88,8 +88,8 @@ gows:
 	(export PATH=${HOME}/go/bin:${PATH} || echo failed) && \
 	make all
 
-ORIGIN ?= waha-plus
-CORE_REMOTE ?= waha
+ORIGIN ?= basiqa-plus
+CORE_REMOTE ?= basiqa
 
 release:
 	node scripts/release.js
@@ -103,10 +103,10 @@ up-dashboard:
 	node scripts/up-dashboard.js
 
 copy-dashboard:
-	cd ../waha-hub/ui && \
-	make copy-waha
+	cd ../basiqa-hub/ui && \
+	make copy-basiqa
 
-# Run ChatWoot stack (postgres, redis, chatwoot, sidekiq) for local development - without WAHA itself
+# Run ChatWoot stack (postgres, redis, chatwoot, sidekiq) for local development - without BASIQA itself
 CHATWOOT_COMPOSE = docker compose -f docker-compose/chatwoot/docker-compose.yaml
 
 dev-chatwoot-up:
@@ -116,12 +116,12 @@ dev-chatwoot-up:
 	@echo ""
 	@echo "ChatWoot: http://localhost:3009"
 	@echo ""
-	@echo "Run WAHA on the host with:"
-	@echo "WAHA_APPS_ENABLED=True;REDIS_URL=redis://:redis@localhost:6379;WAHA_BASE_URL=http://host.docker.internal:3000;WAHA_PUBLIC_URL=http://localhost:3000;WHATSAPP_SESSIONS_POSTGRESQL_URL=postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable"
+	@echo "Run BASIQA on the host with:"
+	@echo "BASIQA_APPS_ENABLED=True;REDIS_URL=redis://:redis@localhost:6379;BASIQA_BASE_URL=http://host.docker.internal:3000;BASIQA_PUBLIC_URL=http://localhost:3000;WHATSAPP_SESSIONS_POSTGRESQL_URL=postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable"
 	@echo ""
 	@echo "In ChatWoot - inbox webhook URL must point to the host via 'host.docker.internal':"
 	@echo "  http://host.docker.internal:3000/webhooks/chatwoot/{session}/{appId}"
-	@echo "In WAHA - app config 'url': http://localhost:3009"
+	@echo "In BASIQA - app config 'url': http://localhost:3009"
 
 dev-chatwoot-down:
 	$(CHATWOOT_COMPOSE) down

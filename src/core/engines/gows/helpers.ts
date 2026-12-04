@@ -1,6 +1,6 @@
-import { messages } from '@waha/core/engines/gows/grpc/gows';
-import { MessageStatus } from '@waha/core/engines/gows/types';
-import { WAMessageAck } from '@waha/structures/enums.dto';
+import { messages } from '@basiqa/core/engines/gows/grpc/gows';
+import { MessageStatus } from '@basiqa/core/engines/gows/types';
+import { WAMessageAck } from '@basiqa/structures/enums.dto';
 
 export function optional(value: any, type) {
   if (value === null || value === undefined) {

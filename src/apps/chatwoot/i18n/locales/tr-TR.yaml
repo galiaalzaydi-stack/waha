@@ -3,11 +3,11 @@ locale.name: '🇹🇷 Türkçe (Turkish)'
 
 # Temel yerel kodu - geçerli bir BCP 47 yerel kodu olmalı
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA bunu sayı, para birimi ve tarih/saat gösterimi için kullanır
+# BASIQA bunu sayı, para birimi ve tarih/saat gösterimi için kullanır
 locale.base: 'tr-TR'
 
 app.inbox.contact.name: 'WhatsApp Entegrasyonu'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # date.toLocaleString için "options"
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ Hesap başarıyla yetkilendirilmedi!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **Yeni Sürüm Mevcut!**
 
   Mevcut sürüm: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _Bu bildirimleri devre dışı bırakmak için gönderin_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **WAHA'yı Destekleyin!**
+basiqa.core.version.used: |-
+  ❤️ **BASIQA'yı Destekleyin!**
 
-  Ücretsiz **WAHA Core** sürümünü kullanıyorsunuz. Bu projeyi faydalı buluyorsanız, lütfen geliştirilmesini desteklemeyi düşünün.
+  Ücretsiz **BASIQA Core** sürümünü kullanıyorsunuz. Bu projeyi faydalı buluyorsanız, lütfen geliştirilmesini desteklemeyi düşünün.
 
   Desteğiniz, güncellemeler, düzeltmeler ve yeni özellikler üzerinde çalışmaya devam edebilmemizin tek yoludur.
 

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { WidEnsureSuffixPlugin } from '@waha/modules/waha-wid-suffix/WidEnsureSuffixPlugin';
-import { SessionPluginsProvider } from '@waha/plugins/SessionPluginsService';
+import type { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { WidEnsureSuffixPlugin } from '@basiqa/modules/basiqa-wid-suffix/WidEnsureSuffixPlugin';
+import { SessionPluginsProvider } from '@basiqa/plugins/SessionPluginsService';
 
 @Injectable()
 export class WidSuffixPluginsProvider implements SessionPluginsProvider {

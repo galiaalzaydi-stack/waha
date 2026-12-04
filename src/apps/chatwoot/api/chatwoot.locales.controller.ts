@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { sortBy } from 'lodash';
 import { ApiOperation, ApiSecurity } from '@nestjs/swagger';
-import { i18n } from '@waha/apps/chatwoot/i18n';
+import { i18n } from '@basiqa/apps/chatwoot/i18n';
 
 interface LanguageResponse {
   name: string;

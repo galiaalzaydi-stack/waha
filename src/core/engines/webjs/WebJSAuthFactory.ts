@@ -1,17 +1,17 @@
-import { DataStore } from '@waha/core/abc/DataStore';
-import { LocalAuth } from '@waha/core/engines/webjs/LocalAuth';
-import { LocalStore } from '@waha/core/storage/LocalStore';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { LocalAuth } from '@basiqa/core/engines/webjs/LocalAuth';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
 import {
   RemoteAuth,
   RemoteAuthOptions,
   Zipper,
-} from '@waha/core/engines/webjs/RemoteAuth';
-import { StreamZipper } from '@waha/core/engines/webjs/StreamZipper';
-import { WebJSMongoAuth } from '@waha/core/engines/webjs/WebJSMongoAuth';
-import { ZipUnzipZipper } from '@waha/core/engines/webjs/ZipUnzipZipper';
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { LoggerBuilder } from '@waha/utils/logging';
+} from '@basiqa/core/engines/webjs/RemoteAuth';
+import { StreamZipper } from '@basiqa/core/engines/webjs/StreamZipper';
+import { WebJSMongoAuth } from '@basiqa/core/engines/webjs/WebJSMongoAuth';
+import { ZipUnzipZipper } from '@basiqa/core/engines/webjs/ZipUnzipZipper';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { LoggerBuilder } from '@basiqa/utils/logging';
 import { Logger } from 'pino';
 import { AuthStrategy } from 'whatsapp-web.js';
 
@@ -88,7 +88,7 @@ export class WebJSAuthFactory {
   }
 
   private getAvailableZipper(logger: Logger): Zipper {
-    if (process.env.WAHA_ZIPPER == 'ZIPUNZIP') {
+    if (process.env.BASIQA_ZIPPER == 'ZIPUNZIP') {
       logger.debug('Using ZipUnzipZipper');
       return new ZipUnzipZipper();
     }

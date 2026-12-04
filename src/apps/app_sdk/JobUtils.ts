@@ -52,19 +52,19 @@ export function HasBeenRetried(job: Job): boolean {
 }
 
 /**
- * Hide chatwoot and waha from queue name for user faced messages
+ * Hide chatwoot and basiqa from queue name for user faced messages
  */
 export function QueueNameRepr(name: string): string {
   // No "chatwoot" in the name always (it start with chatwoot)
   name = name.replace('chatwoot.', '');
-  // Replace "waha" with "whatsapp"
-  name = name.replace('waha |', 'whatsapp |');
+  // Replace "basiqa" with "whatsapp"
+  name = name.replace('basiqa |', 'whatsapp |');
   return name;
 }
 
 let base =
-  process.env.WAHA_PUBLIC_URL ||
-  process.env.WAHA_BASE_URL ||
+  process.env.BASIQA_PUBLIC_URL ||
+  process.env.BASIQA_BASE_URL ||
   'http://localhost:3000';
 // cut / at the end
 base = base.replace(/\/+$/, '');

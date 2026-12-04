@@ -1,14 +1,14 @@
 import type { WAVersion } from '@adiwajshing/baileys';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { NowebConfig } from '@waha/core/engines/noweb/session.noweb.core';
+import { NowebConfig } from '@basiqa/core/engines/noweb/session.noweb.core';
 import {
   formatWaVersion,
   isWaVersionHigher,
   parseWaVersion,
-} from '@waha/core/engines/noweb/waversion';
-import { parseBool } from '@waha/helpers';
-import esm from '@waha/vendor/esm';
+} from '@basiqa/core/engines/noweb/waversion';
+import { parseBool } from '@basiqa/helpers';
+import esm from '@basiqa/vendor/esm';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 export enum WAVersionAutoMode {
@@ -38,14 +38,14 @@ export class NowebEngineConfigService {
 
   /**
    * Resolves the WhatsApp Web version to use for NOWEB engine.
-   * Returns the built-in Baileys version when WAHA_NOWEB_WA_VERSION is not set, invalid, can not be fetched
-   * or is lower than the built-in one (unless WAHA_NOWEB_WA_VERSION_FORCE is set).
+   * Returns the built-in Baileys version when BASIQA_NOWEB_WA_VERSION is not set, invalid, can not be fetched
+   * or is lower than the built-in one (unless BASIQA_NOWEB_WA_VERSION_FORCE is set).
    */
   private async resolveWaVersion(): Promise<WAVersion> {
-    const env = this.configService.get<string>('WAHA_NOWEB_WA_VERSION', '');
-    const wahaversion = esm.b.DEFAULT_CONNECTION_CONFIG.version as WAVersion;
+    const env = this.configService.get<string>('BASIQA_NOWEB_WA_VERSION', '');
+    const basiqaversion = esm.b.DEFAULT_CONNECTION_CONFIG.version as WAVersion;
     const force = parseBool(
-      this.configService.get('WAHA_NOWEB_WA_VERSION_FORCE', 'false'),
+      this.configService.get('BASIQA_NOWEB_WA_VERSION_FORCE', 'false'),
     );
     const options = {
       signal: AbortSignal.timeout(FETCH_WA_VERSION_TIMEOUT_MS),
@@ -57,12 +57,12 @@ export class NowebEngineConfigService {
         const value = await esm.b.fetchLatestWaWebVersion(options);
         if (!value.isLatest) {
           this.logger.warn(
-            `WAHA_NOWEB_WA_VERSION='${env}' - failed to fetch the latest WhatsApp Web version: ${value.error}`,
+            `BASIQA_NOWEB_WA_VERSION='${env}' - failed to fetch the latest WhatsApp Web version: ${value.error}`,
           );
-          return wahaversion;
+          return basiqaversion;
         }
         this.logger.info(
-          `WAHA_NOWEB_WA_VERSION='${env}' - fetched the latest WhatsApp Web version: ${formatWaVersion(
+          `BASIQA_NOWEB_WA_VERSION='${env}' - fetched the latest WhatsApp Web version: ${formatWaVersion(
             value.version,
           )}`,
         );
@@ -73,12 +73,12 @@ export class NowebEngineConfigService {
         const value = await esm.b.fetchLatestBaileysVersion(options);
         if (!value.isLatest) {
           this.logger.warn(
-            `WAHA_NOWEB_WA_VERSION='${env}' - failed to fetch the latest WhatsApp Web version: ${value.error}`,
+            `BASIQA_NOWEB_WA_VERSION='${env}' - failed to fetch the latest WhatsApp Web version: ${value.error}`,
           );
-          return wahaversion;
+          return basiqaversion;
         }
         this.logger.info(
-          `WAHA_NOWEB_WA_VERSION='${env}' - fetched the latest WhatsApp Web version: ${formatWaVersion(
+          `BASIQA_NOWEB_WA_VERSION='${env}' - fetched the latest WhatsApp Web version: ${formatWaVersion(
             value.version,
           )}`,
         );
@@ -93,34 +93,34 @@ export class NowebEngineConfigService {
 
     if (!version && env) {
       this.logger.warn(
-        `WAHA_NOWEB_WA_VERSION='${env}' - invalid format, expected 'x.y.z', '${WAVersionAutoMode.WEB}' or '${WAVersionAutoMode.BAILEYS}'.`,
+        `BASIQA_NOWEB_WA_VERSION='${env}' - invalid format, expected 'x.y.z', '${WAVersionAutoMode.WEB}' or '${WAVersionAutoMode.BAILEYS}'.`,
       );
-      return wahaversion;
+      return basiqaversion;
     }
 
     if (!version && force) {
       this.logger.warn(
-        `WAHA_NOWEB_WA_VERSION_FORCE is set, but WAHA_NOWEB_WA_VERSION is not.`,
+        `BASIQA_NOWEB_WA_VERSION_FORCE is set, but BASIQA_NOWEB_WA_VERSION is not.`,
       );
-      return wahaversion;
+      return basiqaversion;
     }
 
     if (!version) {
-      return wahaversion;
+      return basiqaversion;
     }
 
     if (force && version) {
       this.logger.debug(
-        `Using WAHA_NOWEB_WA_VERSION because of WAHA_NOWEB_WA_VERSION_FORCE.`,
+        `Using BASIQA_NOWEB_WA_VERSION because of BASIQA_NOWEB_WA_VERSION_FORCE.`,
       );
       return version;
     }
 
-    if (isWaVersionHigher(wahaversion, version)) {
+    if (isWaVersionHigher(basiqaversion, version)) {
       this.logger.debug(
-        `Built-in wa.version is higher than WAHA_NOWEB_WA_VERSION, using built-in version.`,
+        `Built-in wa.version is higher than BASIQA_NOWEB_WA_VERSION, using built-in version.`,
       );
-      return wahaversion;
+      return basiqaversion;
     }
     return version;
   }

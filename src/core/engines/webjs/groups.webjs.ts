@@ -1,5 +1,5 @@
-import { WebjsClientCore } from '@waha/core/engines/webjs/WebjsClientCore';
-import { WebJSGroupMemberTag } from '@waha/core/engines/webjs/types';
+import { WebjsClientCore } from '@basiqa/core/engines/webjs/WebjsClientCore';
+import { WebJSGroupMemberTag } from '@basiqa/core/engines/webjs/types';
 import {
   GroupId,
   GroupInfo,
@@ -9,7 +9,7 @@ import {
   GroupParticipantRole,
   NormalizeJoinRequestMethod,
   GroupParticipantTag,
-} from '@waha/structures/groups.dto';
+} from '@basiqa/structures/groups.dto';
 import {
   GroupParticipantsJoinRequestAction,
   GroupParticipantType,
@@ -19,7 +19,7 @@ import {
   GroupV2ParticipantsEvent,
   GroupV2UpdateEvent,
   GroupV2ParticipantsTagEvent,
-} from '@waha/structures/groups.events.dto';
+} from '@basiqa/structures/groups.events.dto';
 import {
   GroupChat,
   GroupMembershipRequest as WEBJSGroupJoinRequest,
@@ -28,8 +28,8 @@ import {
   GroupParticipant as WEBJSGroupParticipant,
   MembershipRequestActionResult as WEBJSMembershipRequestActionResult,
 } from 'whatsapp-web.js';
-import { isPnUser } from '@waha/core/utils/jids';
-import { GetSerialized } from '@waha/core/utils/serialized';
+import { isPnUser } from '@basiqa/core/utils/jids';
+import { GetSerialized } from '@basiqa/core/utils/serialized';
 
 function ToGroupInfo(
   group: GroupChat,

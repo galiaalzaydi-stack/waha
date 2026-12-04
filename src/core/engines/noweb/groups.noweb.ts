@@ -1,11 +1,11 @@
 import type { GroupMetadata, WAMessage } from '@adiwajshing/baileys';
-import { GroupMemberTag } from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { GroupMemberTag } from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
 import type { Contact } from '@adiwajshing/baileys/lib/Types/Contact';
 import type {
   GroupParticipant as NOWEBGroupParticipant,
   ParticipantAction,
 } from '@adiwajshing/baileys/lib/Types/GroupMetadata';
-import { getGroupInviteLink } from '@waha/core/abc/session.abc';
+import { getGroupInviteLink } from '@basiqa/core/abc/session.abc';
 import {
   GroupInfo,
   GroupJoinRequest,
@@ -14,7 +14,7 @@ import {
   GroupParticipantRole,
   NormalizeJoinRequestMethod,
   GroupParticipantTag,
-} from '@waha/structures/groups.dto';
+} from '@basiqa/structures/groups.dto';
 import {
   GroupParticipantsJoinRequestAction,
   GroupParticipantType,
@@ -24,9 +24,9 @@ import {
   GroupV2ParticipantsEvent,
   GroupV2UpdateEvent,
   GroupV2ParticipantsTagEvent,
-} from '@waha/structures/groups.events.dto';
-import { isPnUser, toCusFormat } from '@waha/core/utils/jids';
-import esm from '@waha/vendor/esm';
+} from '@basiqa/structures/groups.events.dto';
+import { isPnUser, toCusFormat } from '@basiqa/core/utils/jids';
+import esm from '@basiqa/vendor/esm';
 
 export function ToGroupInfo(group: Partial<GroupMetadata>): GroupInfo {
   let participants: GroupParticipant[] = undefined;

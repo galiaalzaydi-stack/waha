@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { MessageSourcePluginsProvider } from '@waha/modules/waha-message-source/message-source.plugins';
-import { SessionPluginsModule } from '@waha/plugins/session.plugins.module';
-import { SessionPluginsService } from '@waha/plugins/SessionPluginsService';
+import { MessageSourcePluginsProvider } from '@basiqa/modules/basiqa-message-source/message-source.plugins';
+import { SessionPluginsModule } from '@basiqa/plugins/session.plugins.module';
+import { SessionPluginsService } from '@basiqa/plugins/SessionPluginsService';
 
 @Module({
   imports: [SessionPluginsModule],

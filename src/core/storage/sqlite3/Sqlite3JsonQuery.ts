@@ -1,4 +1,4 @@
-import { IJsonQuery } from '@waha/core/storage/sql/IJsonQuery';
+import { IJsonQuery } from '@basiqa/core/storage/sql/IJsonQuery';
 
 export class Sqlite3JsonQuery implements IJsonQuery {
   filter(field: string, key: string, value: any): [string, string] {

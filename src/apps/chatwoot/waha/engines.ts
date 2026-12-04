@@ -1,20 +1,20 @@
 import * as lodash from 'lodash';
 import type { proto } from '@adiwajshing/baileys';
-import { WhatsAppMessage } from '@waha/apps/chatwoot/storage';
-import { WAHAEngine } from '@waha/structures/enums.dto';
-import { getEngineName } from '@waha/version';
+import { WhatsAppMessage } from '@basiqa/apps/chatwoot/storage';
+import { BASIQAEngine } from '@basiqa/structures/enums.dto';
+import { getEngineName } from '@basiqa/version';
 import { Message as MessageInstance } from 'whatsapp-web.js/src/structures';
-import { Jid } from '@waha/core/engines/const';
+import { Jid } from '@basiqa/core/engines/const';
 import {
   isLidUser,
   isPnUser,
   jidsFromKey,
   toCusFormat,
-} from '@waha/core/utils/jids';
-import { parseMessageIdSerialized } from '@waha/core/utils/ids';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { CallData } from '@waha/structures/calls.dto';
-import { getContextInfo } from '@waha/core/utils/pwa';
+} from '@basiqa/core/utils/jids';
+import { parseMessageIdSerialized } from '@basiqa/core/utils/ids';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { CallData } from '@basiqa/structures/calls.dto';
+import { getContextInfo } from '@basiqa/core/utils/pwa';
 
 export interface QuotedMedia {
   url?: string;
@@ -334,16 +334,16 @@ class WPPHelper implements IEngineHelper {
 let engineHelper: IEngineHelper;
 
 switch (getEngineName()) {
-  case WAHAEngine.NOWEB:
+  case BASIQAEngine.NOWEB:
     engineHelper = new NOWEBHelper();
     break;
-  case WAHAEngine.GOWS:
+  case BASIQAEngine.GOWS:
     engineHelper = new GOWSHelper();
     break;
-  case WAHAEngine.WEBJS:
+  case BASIQAEngine.WEBJS:
     engineHelper = new WEBJSHelper();
     break;
-  case WAHAEngine.WPP:
+  case BASIQAEngine.WPP:
     engineHelper = new WPPHelper();
     break;
   default:

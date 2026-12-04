@@ -1,10 +1,10 @@
-import { DataStore } from '@waha/core/abc/DataStore';
+import { DataStore } from '@basiqa/core/abc/DataStore';
 import {
   addSuffix,
   changeDatabasePsql,
   PsqlConnectionConfig,
   toPsqlURL,
-} from '@waha/core/storage/psql/PsqlConnectionConfig';
+} from '@basiqa/core/storage/psql/PsqlConnectionConfig';
 import Knex from 'knex';
 import type { ConnectionOptions } from 'tls';
 
@@ -23,8 +23,8 @@ export class PsqlStore extends DataStore {
   // Use to create new databases
   private main: Knex.Knex;
 
-  // waha database
-  // Use to store the WAHA session data
+  // basiqa database
+  // Use to store the BASIQA session data
   public knex: Knex.Knex;
 
   constructor(
@@ -88,12 +88,12 @@ export class PsqlStore extends DataStore {
   }
 
   protected getMainDbName() {
-    return `waha_${this.namespace}`;
+    return `basiqa_${this.namespace}`;
   }
 
   protected getSessionDbName(name: string) {
     const slug = name.toLowerCase().replace(/[^a-z0-9-]/g, '_');
-    return `waha_${this.sessionNamespace}_${slug}`;
+    return `basiqa_${this.sessionNamespace}_${slug}`;
   }
 
   public async removeDbForSession(name) {
@@ -142,7 +142,7 @@ export class PsqlStore extends DataStore {
     });
   }
 
-  getWAHADatabase(): Knex.Knex {
+  getBASIQADatabase(): Knex.Knex {
     if (!this.knex) {
       throw new Error('Knex is not initialized, call LocalStore.init() first');
     }

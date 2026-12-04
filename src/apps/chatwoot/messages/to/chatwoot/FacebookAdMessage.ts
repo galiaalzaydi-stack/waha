@@ -1,18 +1,18 @@
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 import {
   FacebookAdTemplateData,
   TKey,
-} from '@waha/apps/chatwoot/i18n/templates';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { WhatsappToMarkdown } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/markdown';
-import { WAMessage } from '@waha/structures/responses.dto';
+} from '@basiqa/apps/chatwoot/i18n/templates';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { WhatsappToMarkdown } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/markdown';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 import type { proto } from '@adiwajshing/baileys';
 import * as lodash from 'lodash';
 
-import { fetchBuffer } from '@waha/utils/fetch';
+import { fetchBuffer } from '@basiqa/utils/fetch';
 
 export class FacebookAdMessage implements MessageToChatWootConverter {
   constructor(

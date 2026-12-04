@@ -1,19 +1,19 @@
-# https://waha.devlike.pro/docs/how-to/install/
+# https://basiqa.devlike.pro/docs/how-to/install/
 services:
   # Just to connect
-  waha-dashboard:
+  basiqa-dashboard:
     restart: unless-stopped
-    image: devlikeapro/waha-plus:latest
+    image: devlikeapro/basiqa-plus:latest
     ports:
       - '127.0.0.1:3000:3000/tcp'
     env_file:
       - .env
     environment:
-      - WAHA_WORKER_ID=waha-dashboard
+      - BASIQA_WORKER_ID=basiqa-dashboard
 
-  waha1:
+  basiqa1:
     restart: unless-stopped
-    image: devlikeapro/waha-plus:latest
+    image: devlikeapro/basiqa-plus:latest
     ports:
       - '127.0.0.1:3001:3000/tcp'
     volumes:
@@ -21,24 +21,24 @@ services:
     env_file:
       - .env
     environment:
-      - WAHA_WORKER_ID=waha1
-      - WAHA_BASE_URL=http://localhost:3001
+      - BASIQA_WORKER_ID=basiqa1
+      - BASIQA_BASE_URL=http://localhost:3001
       - WHATSAPP_DEFAULT_ENGINE=NOWEB
       # MongoDB
       - WHATSAPP_SESSIONS_MONGO_URL=mongodb://mongodb:27017
       # S3
-      - WAHA_MEDIA_STORAGE=S3
-      - WAHA_S3_REGION=eu-west-2
-      - WAHA_S3_BUCKET=waha
-      - WAHA_S3_ACCESS_KEY_ID=minioadmin
-      - WAHA_S3_SECRET_ACCESS_KEY=minioadmin
-      - WAHA_S3_ENDPOINT=http://minio:9000 # Not required if you're using AWS S3
-      - WAHA_S3_FORCE_PATH_STYLE=True # Required for Minio
-      - WAHA_S3_PROXY_FILES=True # Required for docker-compose setup
+      - BASIQA_MEDIA_STORAGE=S3
+      - BASIQA_S3_REGION=eu-west-2
+      - BASIQA_S3_BUCKET=basiqa
+      - BASIQA_S3_ACCESS_KEY_ID=minioadmin
+      - BASIQA_S3_SECRET_ACCESS_KEY=minioadmin
+      - BASIQA_S3_ENDPOINT=http://minio:9000 # Not required if you're using AWS S3
+      - BASIQA_S3_FORCE_PATH_STYLE=True # Required for Minio
+      - BASIQA_S3_PROXY_FILES=True # Required for docker-compose setup
 
-  waha2:
+  basiqa2:
     restart: unless-stopped
-    image: devlikeapro/waha-plus:latest
+    image: devlikeapro/basiqa-plus:latest
     ports:
       - '127.0.0.1:3002:3000/tcp'
     volumes:
@@ -46,23 +46,23 @@ services:
     env_file:
       - .env
     environment:
-      - WAHA_WORKER_ID=waha2
-      - WAHA_BASE_URL=http://localhost:3002
+      - BASIQA_WORKER_ID=basiqa2
+      - BASIQA_BASE_URL=http://localhost:3002
       - WHATSAPP_DEFAULT_ENGINE=NOWEB
       # MongoDB
       - WHATSAPP_SESSIONS_MONGO_URL=mongodb://mongodb:27017
       # S3
-      - WAHA_MEDIA_STORAGE=S3
-      - WAHA_S3_REGION=eu-west-2
-      - WAHA_S3_BUCKET=waha
-      - WAHA_S3_ACCESS_KEY_ID=minioadmin
-      - WAHA_S3_SECRET_ACCESS_KEY=minioadmin
-      - WAHA_S3_ENDPOINT=http://minio:9000 # Not required if you're using AWS S3
-      - WAHA_S3_FORCE_PATH_STYLE=True # Required for Minio
-      - WAHA_S3_PROXY_FILES=True # Required for docker-compose setup
+      - BASIQA_MEDIA_STORAGE=S3
+      - BASIQA_S3_REGION=eu-west-2
+      - BASIQA_S3_BUCKET=basiqa
+      - BASIQA_S3_ACCESS_KEY_ID=minioadmin
+      - BASIQA_S3_SECRET_ACCESS_KEY=minioadmin
+      - BASIQA_S3_ENDPOINT=http://minio:9000 # Not required if you're using AWS S3
+      - BASIQA_S3_FORCE_PATH_STYLE=True # Required for Minio
+      - BASIQA_S3_PROXY_FILES=True # Required for docker-compose setup
 
   # NOTE: Only if you're using MongoDB
-  # https://waha.devlike.pro/docs/how-to/storages/#sessions---mongodb
+  # https://basiqa.devlike.pro/docs/how-to/storages/#sessions---mongodb
   # Comment this block if you're not using MongoDB
   mongodb:
     image: mongo
@@ -74,7 +74,7 @@ services:
     restart: always
 
   # NOTE: Only if you're using S3 to save media files
-  # https://waha.devlike.pro/docs/how-to/storages/#media---s3
+  # https://basiqa.devlike.pro/docs/how-to/storages/#media---s3
   # Comment this block if you're using S3
   minio:
     image: quay.io/minio/minio

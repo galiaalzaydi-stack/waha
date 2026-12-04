@@ -3,11 +3,11 @@ locale.name: '🇺🇦 Українська (Ukrainian)'
 
 # Базовий код локалі - має бути чинною локаллю BCP 47
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA використовує його для форматування чисел, валют і дати/часу
+# BASIQA використовує його для форматування чисел, валют і дати/часу
 locale.base: 'uk-UA'
 
 app.inbox.contact.name: 'Інтеграція WhatsApp'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "параметри" з date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ Обліковий запис успішно деавторизовано!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **Доступна нова версія!**
 
   Поточна версія: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _Щоб вимкнути ці сповіщення, надішліть_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **Підтримайте WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **Підтримайте BASIQA!**
 
-  Ви використовуєте безкоштовну версію **WAHA Core**. Якщо ви вважаєте цей проект корисним, будь ласка, розгляньте можливість підтримати його розробку.
+  Ви використовуєте безкоштовну версію **BASIQA Core**. Якщо ви вважаєте цей проект корисним, будь ласка, розгляньте можливість підтримати його розробку.
 
   Ваша підтримка - єдиний спосіб, яким ми можемо продовжувати працювати над оновленнями, виправленнями та новими функціями.
 

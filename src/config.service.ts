@@ -1,11 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { MediaDownloadOptions } from '@waha/core/media/IMediaManager';
-import { IgnoreJidConfig } from '@waha/core/utils/jids';
+import { MediaDownloadOptions } from '@basiqa/core/media/IMediaManager';
+import { IgnoreJidConfig } from '@basiqa/core/utils/jids';
 import * as lodash from 'lodash';
 
 import { parseBool } from './helpers';
-import { Auth } from '@waha/core/auth/config';
+import { Auth } from '@basiqa/core/auth/config';
 
 @Injectable()
 export class WhatsappConfigService {
@@ -31,7 +31,7 @@ export class WhatsappConfigService {
   }
 
   get baseUrl(): string {
-    let baseUrl = this.configService.get('WAHA_BASE_URL', '');
+    let baseUrl = this.configService.get('BASIQA_BASE_URL', '');
     if (!baseUrl) {
       // combine schema+hostname+port
       baseUrl = `${this.schema}://${this.hostname}:${this.port}`;
@@ -41,19 +41,19 @@ export class WhatsappConfigService {
   }
 
   get workerId(): string {
-    return this.configService.get('WAHA_WORKER_ID', '');
+    return this.configService.get('BASIQA_WORKER_ID', '');
   }
 
   get shouldRestartWorkerSessions(): boolean {
     const value = this.configService.get(
-      'WAHA_WORKER_RESTART_SESSIONS',
+      'BASIQA_WORKER_RESTART_SESSIONS',
       'true',
     );
     return parseBool(value);
   }
 
   get autoStartDelaySeconds(): number {
-    const value = this.configService.get('WAHA_AUTO_START_DELAY_SECONDS', '0');
+    const value = this.configService.get('BASIQA_AUTO_START_DELAY_SECONDS', '0');
     try {
       return parseInt(value, 10);
     } catch (error) {
@@ -70,8 +70,8 @@ export class WhatsappConfigService {
 
   private get mediaApiConfig(): MediaDownloadOptions {
     const params = {
-      download: this.configService.get('WAHA_API_DOWNLOAD_MEDIA'),
-      mimetypes: this.configService.get('WAHA_API_DOWNLOAD_MEDIA_MIMETYPES'),
+      download: this.configService.get('BASIQA_API_DOWNLOAD_MEDIA'),
+      mimetypes: this.configService.get('BASIQA_API_DOWNLOAD_MEDIA_MIMETYPES'),
     };
     const config = lodash.defaults({}, params, this.mediaGlobalParams);
     return this.parseMediaDownloadOptions(config);
@@ -79,8 +79,8 @@ export class WhatsappConfigService {
 
   private get mediaEventsConfig(): MediaDownloadOptions {
     const params = {
-      download: this.configService.get('WAHA_EVENTS_DOWNLOAD_MEDIA'),
-      mimetypes: this.configService.get('WAHA_EVENTS_DOWNLOAD_MEDIA_MIMETYPES'),
+      download: this.configService.get('BASIQA_EVENTS_DOWNLOAD_MEDIA'),
+      mimetypes: this.configService.get('BASIQA_EVENTS_DOWNLOAD_MEDIA_MIMETYPES'),
     };
     const config = lodash.defaults({}, params, this.mediaGlobalParams);
     return this.parseMediaDownloadOptions(config);
@@ -209,7 +209,7 @@ export class WhatsappConfigService {
   }
 
   get debugModeEnabled(): boolean {
-    const value = this.configService.get('WAHA_DEBUG_MODE', 'false');
+    const value = this.configService.get('BASIQA_DEBUG_MODE', 'false');
     return parseBool(value);
   }
 
@@ -219,16 +219,16 @@ export class WhatsappConfigService {
    */
   getIgnoreChatsConfig(): IgnoreJidConfig {
     const status = parseBool(
-      this.configService.get('WAHA_SESSION_CONFIG_IGNORE_STATUS', 'false'),
+      this.configService.get('BASIQA_SESSION_CONFIG_IGNORE_STATUS', 'false'),
     );
     const groups = parseBool(
-      this.configService.get('WAHA_SESSION_CONFIG_IGNORE_GROUPS', 'false'),
+      this.configService.get('BASIQA_SESSION_CONFIG_IGNORE_GROUPS', 'false'),
     );
     const channels = parseBool(
-      this.configService.get('WAHA_SESSION_CONFIG_IGNORE_CHANNELS', 'false'),
+      this.configService.get('BASIQA_SESSION_CONFIG_IGNORE_CHANNELS', 'false'),
     );
     const broadcast = parseBool(
-      this.configService.get('WAHA_SESSION_CONFIG_IGNORE_BROADCAST', 'false'),
+      this.configService.get('BASIQA_SESSION_CONFIG_IGNORE_BROADCAST', 'false'),
     );
     return { status, groups, channels, broadcast };
   }

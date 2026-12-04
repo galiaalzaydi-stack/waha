@@ -1,17 +1,17 @@
 import { BullModule } from '@nestjs/bullmq';
 import { RedisModule } from '@liaoliaots/nestjs-redis';
-import { RMutexModule } from '@waha/modules/rmutex';
+import { RMutexModule } from '@basiqa/modules/rmutex';
 import { BullBoardModule } from '@bull-board/nestjs';
 import { ExpressAdapter } from '@bull-board/express';
-import { BullAuthMiddleware } from '@waha/apps/app_sdk/auth';
-import { AppsController } from '@waha/apps/app_sdk/api/apps.controller';
-import { AppsService } from '@waha/apps/app_sdk/services/IAppsService';
-import { AppsEnabledService } from '@waha/apps/app_sdk/services/AppsEnabledService';
-import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
-import { Auth } from '@waha/core/auth/config';
-import { AppRuntimeConfig } from '@waha/apps/app_sdk/apps/AppRuntime';
-import { GetApps } from '@waha/apps/app_sdk/apps/registry';
-import { HttpPathsRegistration } from '@waha/plugins/http.paths.module';
+import { BullAuthMiddleware } from '@basiqa/apps/app_sdk/auth';
+import { AppsController } from '@basiqa/apps/app_sdk/api/apps.controller';
+import { AppsService } from '@basiqa/apps/app_sdk/services/IAppsService';
+import { AppsEnabledService } from '@basiqa/apps/app_sdk/services/AppsEnabledService';
+import { UniqueAppResolver } from '@basiqa/apps/app_sdk/services/UniqueAppResolver';
+import { Auth } from '@basiqa/core/auth/config';
+import { AppRuntimeConfig } from '@basiqa/apps/app_sdk/apps/AppRuntime';
+import { GetApps } from '@basiqa/apps/app_sdk/apps/registry';
+import { HttpPathsRegistration } from '@basiqa/plugins/http.paths.module';
 
 const QUEUES_IMPORTS_REQUIRED = [
   HttpPathsRegistration(
@@ -23,7 +23,7 @@ const QUEUES_IMPORTS_REQUIRED = [
       url: process.env.REDIS_URL || 'redis://:redis@localhost:6379',
       maxRetriesPerRequest: null,
     },
-    prefix: `waha-${process.env.WAHA_WORKER_ID}`,
+    prefix: `basiqa-${process.env.BASIQA_WORKER_ID}`,
   }),
   RedisModule.forRoot({
     closeClient: true,
@@ -46,7 +46,7 @@ const QUEUES_IMPORTS_REQUIRED = [
     middleware: BullAuthMiddleware(),
     boardOptions: {
       uiConfig: {
-        boardTitle: 'Jobs | WAHA',
+        boardTitle: 'Jobs | BASIQA',
         boardLogo: {
           path: '/dashboard/layout/images/logo-white.svg',
           width: 35,
@@ -74,7 +74,7 @@ const QUEUES_IMPORTS = AppRuntimeConfig.HasAppsRequiringQueue()
   ? QUEUES_IMPORTS_REQUIRED
   : [];
 
-// Apps enabled in the runtime configuration (WAHA_APPS_ON / WAHA_APPS_OFF)
+// Apps enabled in the runtime configuration (BASIQA_APPS_ON / BASIQA_APPS_OFF)
 const ENABLED_APPS = GetApps().filter((app) =>
   AppRuntimeConfig.HasApp(app.name),
 );
@@ -106,7 +106,7 @@ function checkApiKey() {
   const plain = Auth.keyplain.value;
   if (!plain) {
     throw Error(
-      'WAHA_API_KEY set, please provide WAHA_API_KEY_PLAIN when WAHA_APPS_ENABLED',
+      'BASIQA_API_KEY set, please provide BASIQA_API_KEY_PLAIN when BASIQA_APPS_ENABLED',
     );
   }
 }

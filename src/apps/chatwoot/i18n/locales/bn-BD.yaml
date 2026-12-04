@@ -3,11 +3,11 @@ locale.name: '🇧🇩 বাংলা (Bengali)'
 
 # বেস লোকেল কোড - এটি একটি বৈধ BCP 47 লোকেল হতে হবে
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA এটি সংখ্যা, মুদ্রা এবং তারিখ/সময়ের ফরম্যাটিংয়ে ব্যবহার করে।
+# BASIQA এটি সংখ্যা, মুদ্রা এবং তারিখ/সময়ের ফরম্যাটিংয়ে ব্যবহার করে।
 locale.base: 'bn-BD'
 
 app.inbox.contact.name: 'হোয়াটসঅ্যাপ ইন্টিগ্রেশন'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # date.toLocaleString এর "options"
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ অ্যাকাউন্ট সফলভাবে অননুমোদিত করা হয়েছে!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **নতুন সংস্করণ উপলব্ধ!**
 
   বর্তমান সংস্করণ: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _এই বিজ্ঞপ্তিগুলি অক্ষম করতে, পাঠান_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **WAHA সমর্থন করুন!**
+basiqa.core.version.used: |-
+  ❤️ **BASIQA সমর্থন করুন!**
 
-  আপনি বিনামূল্যের **WAHA Core** সংস্করণ ব্যবহার করছেন। যদি আপনি এই প্রকল্পটি উপযোগী মনে করেন, তবে এর বিকাশকে সমর্থন করার কথা বিবেচনা করুন।
+  আপনি বিনামূল্যের **BASIQA Core** সংস্করণ ব্যবহার করছেন। যদি আপনি এই প্রকল্পটি উপযোগী মনে করেন, তবে এর বিকাশকে সমর্থন করার কথা বিবেচনা করুন।
 
   আপনার সমর্থন হল একমাত্র উপায় যা দিয়ে আমরা আপডেট, ফিক্স এবং নতুন বৈশিষ্ট্যগুলিতে কাজ চালিয়ে যেতে পারি।
 

@@ -1,6 +1,6 @@
 import type { Label } from '@adiwajshing/baileys/lib/Types/Label';
-import { ILabelsRepository } from '@waha/core/engines/noweb/store/ILabelsRepository';
-import { NowebLabelsSchema } from '@waha/core/engines/noweb/store/schemas';
+import { ILabelsRepository } from '@basiqa/core/engines/noweb/store/ILabelsRepository';
+import { NowebLabelsSchema } from '@basiqa/core/engines/noweb/store/schemas';
 
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';
 

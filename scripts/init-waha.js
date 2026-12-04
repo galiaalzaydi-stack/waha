@@ -61,12 +61,12 @@ const apiKey = generateSecret();
 const adminPassword = generateSecret();
 
 const updatedContent = exampleContent
-  .replace(/^WAHA_API_KEY=.*/m, `WAHA_API_KEY=${apiKey}`)
-  .replace(/^WAHA_API_KEY_PLAIN=.*/m, `WAHA_API_KEY_PLAIN=${apiKey}`)
-  .replace(/^WAHA_DASHBOARD_USERNAME=.*/m, 'WAHA_DASHBOARD_USERNAME=admin')
+  .replace(/^BASIQA_API_KEY=.*/m, `BASIQA_API_KEY=${apiKey}`)
+  .replace(/^BASIQA_API_KEY_PLAIN=.*/m, `BASIQA_API_KEY_PLAIN=${apiKey}`)
+  .replace(/^BASIQA_DASHBOARD_USERNAME=.*/m, 'BASIQA_DASHBOARD_USERNAME=admin')
   .replace(
-    /^WAHA_DASHBOARD_PASSWORD=.*/m,
-    `WAHA_DASHBOARD_PASSWORD=${adminPassword}`,
+    /^BASIQA_DASHBOARD_PASSWORD=.*/m,
+    `BASIQA_DASHBOARD_PASSWORD=${adminPassword}`,
   )
   .replace(/^WHATSAPP_SWAGGER_USERNAME=.*/m, 'WHATSAPP_SWAGGER_USERNAME=admin')
   .replace(
@@ -77,10 +77,10 @@ const updatedContent = exampleContent
 fs.writeFileSync(targetPath, updatedContent, { encoding: 'utf8' });
 
 const generatedEnvValues = [
-  `WAHA_API_KEY=${apiKey}`,
-  `WAHA_API_KEY_PLAIN=${apiKey}`,
-  'WAHA_DASHBOARD_USERNAME=admin',
-  `WAHA_DASHBOARD_PASSWORD=${adminPassword}`,
+  `BASIQA_API_KEY=${apiKey}`,
+  `BASIQA_API_KEY_PLAIN=${apiKey}`,
+  'BASIQA_DASHBOARD_USERNAME=admin',
+  `BASIQA_DASHBOARD_PASSWORD=${adminPassword}`,
   'WHATSAPP_SWAGGER_USERNAME=admin',
   `WHATSAPP_SWAGGER_PASSWORD=${adminPassword}`,
 ];
@@ -99,8 +99,8 @@ const lines = [
   `  - ${apiKey}`,
   '',
   'Read more:',
-  '  - https://waha.devlike.pro/docs/how-to/dashboard/#api-key',
-  '  - https://waha.devlike.pro/docs/how-to/security/',
+  '  - https://basiqa.devlike.pro/docs/how-to/dashboard/#api-key',
+  '  - https://basiqa.devlike.pro/docs/how-to/security/',
 ];
 
 console.log(lines.join('\n'));

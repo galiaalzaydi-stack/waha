@@ -1,5 +1,5 @@
 import * as grpc from '@grpc/grpc-js';
-import { messages } from '@waha/core/engines/gows/grpc/gows';
+import { messages } from '@basiqa/core/engines/gows/grpc/gows';
 
 export function BuildMessageServiceClient(
   address: string,

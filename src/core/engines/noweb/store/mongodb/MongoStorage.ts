@@ -1,20 +1,20 @@
-import { IGroupRepository } from '@waha/core/engines/noweb/store/IGroupRepository';
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { ILabelsRepository } from '@waha/core/engines/noweb/store/ILabelsRepository';
-import { INowebGroupMemberTagsRepository } from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
-import { INowebLidPNRepository } from '@waha/core/engines/noweb/store/INowebLidPNRepository';
-import { INowebStorage } from '@waha/core/engines/noweb/store/INowebStorage';
+import { IGroupRepository } from '@basiqa/core/engines/noweb/store/IGroupRepository';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { ILabelsRepository } from '@basiqa/core/engines/noweb/store/ILabelsRepository';
+import { INowebGroupMemberTagsRepository } from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { INowebLidPNRepository } from '@basiqa/core/engines/noweb/store/INowebLidPNRepository';
+import { INowebStorage } from '@basiqa/core/engines/noweb/store/INowebStorage';
 import {
   NowebLabelAssociationsMetadata,
   NowebMessagesMetadata,
-} from '@waha/core/engines/noweb/store/metadata';
-import { NOWEB_STORE_SCHEMA } from '@waha/core/engines/noweb/store/schemas';
-import { Schema } from '@waha/core/storage/Schema';
-import { MongoGroupRepository } from '@waha/core/engines/noweb/store/mongodb/MongoGroupRepository';
-import { MongoLabelAssociationsRepository } from '@waha/core/engines/noweb/store/mongodb/MongoLabelAssociationsRepository';
-import { MongoLabelsRepository } from '@waha/core/engines/noweb/store/mongodb/MongoLabelsRepository';
-import { MongoGroupMemberTagsRepository } from '@waha/core/engines/noweb/store/mongodb/MongoGroupMemberTagsRepository';
-import { MongoLidPNRepository } from '@waha/core/engines/noweb/store/mongodb/MongoLidPNRepository';
+} from '@basiqa/core/engines/noweb/store/metadata';
+import { NOWEB_STORE_SCHEMA } from '@basiqa/core/engines/noweb/store/schemas';
+import { Schema } from '@basiqa/core/storage/Schema';
+import { MongoGroupRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoGroupRepository';
+import { MongoLabelAssociationsRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoLabelAssociationsRepository';
+import { MongoLabelsRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoLabelsRepository';
+import { MongoGroupMemberTagsRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoGroupMemberTagsRepository';
+import { MongoLidPNRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoLidPNRepository';
 import { Db } from 'mongodb';
 
 import { MongoChatRepository } from './MongoChatRepository';

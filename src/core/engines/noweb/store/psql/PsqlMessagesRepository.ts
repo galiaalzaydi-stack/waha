@@ -1,12 +1,12 @@
-import { IMessagesRepository } from '@waha/core/engines/noweb/store/IMessagesRepository';
-import { NowebMessagesMetadata } from '@waha/core/engines/noweb/store/metadata';
-import { NowebMessagesSchema } from '@waha/core/engines/noweb/store/schemas';
-import { SqlMessagesMethods } from '@waha/core/engines/noweb/store/sql/SqlMessagesMethods';
-import { GetChatMessagesFilter } from '@waha/structures/chats.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { IMessagesRepository } from '@basiqa/core/engines/noweb/store/IMessagesRepository';
+import { NowebMessagesMetadata } from '@basiqa/core/engines/noweb/store/metadata';
+import { NowebMessagesSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { SqlMessagesMethods } from '@basiqa/core/engines/noweb/store/sql/SqlMessagesMethods';
+import { GetChatMessagesFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 import { NOWEBPsqlKVRepository } from './NOWEBPsqlKVRepository';
-import { INowebLidPNRepository } from '@waha/core/engines/noweb/store/INowebLidPNRepository';
+import { INowebLidPNRepository } from '@basiqa/core/engines/noweb/store/INowebLidPNRepository';
 import Knex from 'knex';
 
 export class PsqlMessagesRepository

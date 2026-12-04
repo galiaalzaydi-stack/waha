@@ -1,9 +1,9 @@
 import {
   convertProtobufToPlainObject,
   replaceLongsWithNumber,
-} from '@waha/core/engines/noweb/utils';
-import { Sqlite3KVRepository } from '@waha/core/storage/sqlite3/Sqlite3KVRepository';
-import esm from '@waha/vendor/esm';
+} from '@basiqa/core/engines/noweb/utils';
+import { Sqlite3KVRepository } from '@basiqa/core/storage/sqlite3/Sqlite3KVRepository';
+import esm from '@basiqa/vendor/esm';
 
 /**
  * Key value repository with extra metadata

@@ -1,14 +1,14 @@
 import { UnprocessableEntityException } from '@nestjs/common';
-import { BrazilianPhoneNumberRule } from '@waha/apps/brazilian-phone-numbers/rules/BrazilianPhoneNumberRule';
-import { PhoneNumbersBaseConfig } from '@waha/apps/phone-numbers/dto/config.dto';
-import { PhoneNumbersGowsPlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersGowsPlugin';
-import { PhoneNumbersNowebPlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersNowebPlugin';
-import { PhoneNumbersCorePlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
+import { BrazilianPhoneNumberRule } from '@basiqa/apps/brazilian-phone-numbers/rules/BrazilianPhoneNumberRule';
+import { PhoneNumbersBaseConfig } from '@basiqa/apps/phone-numbers/dto/config.dto';
+import { PhoneNumbersGowsPlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersGowsPlugin';
+import { PhoneNumbersNowebPlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersNowebPlugin';
+import { PhoneNumbersCorePlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
 import {
   buildPlugin as buildPhoneNumbersPlugin,
   resolveChat,
   stubLookup,
-} from '@waha/apps/phone-numbers/plugins/testing';
+} from '@basiqa/apps/phone-numbers/plugins/testing';
 
 interface BuildOptions {
   config?: Partial<PhoneNumbersBaseConfig>;

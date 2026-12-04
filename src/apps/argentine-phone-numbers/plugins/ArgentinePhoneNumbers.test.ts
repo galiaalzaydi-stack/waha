@@ -1,11 +1,11 @@
 import { UnprocessableEntityException } from '@nestjs/common';
-import { ArgentinePhoneNumberRules } from '@waha/apps/argentine-phone-numbers/rules/ArgentinePhoneNumberRules';
-import { PhoneNumbersBaseConfig } from '@waha/apps/phone-numbers/dto/config.dto';
+import { ArgentinePhoneNumberRules } from '@basiqa/apps/argentine-phone-numbers/rules/ArgentinePhoneNumberRules';
+import { PhoneNumbersBaseConfig } from '@basiqa/apps/phone-numbers/dto/config.dto';
 import {
   buildPlugin as buildPhoneNumbersPlugin,
   resolveChat,
   stubLookup,
-} from '@waha/apps/phone-numbers/plugins/testing';
+} from '@basiqa/apps/phone-numbers/plugins/testing';
 
 function buildPlugin(config: Partial<PhoneNumbersBaseConfig> = {}) {
   return buildPhoneNumbersPlugin({

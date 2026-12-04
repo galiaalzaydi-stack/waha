@@ -1,15 +1,15 @@
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 
 export class PingTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 
   @Tool('ping', {
     title: 'Ping the server',
-    description: 'Check if the WAHA server is alive and responding',
+    description: 'Check if the BASIQA server is alive and responding',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,

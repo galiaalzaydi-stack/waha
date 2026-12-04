@@ -1,11 +1,11 @@
 import { Type } from '@nestjs/common';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { AppOpenAPI } from '@waha/apps/app_sdk/apps/openapi';
-import { GetApp } from '@waha/apps/app_sdk/apps/registry';
-import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { AppOpenAPI } from '@basiqa/apps/app_sdk/apps/openapi';
+import { GetApp } from '@basiqa/apps/app_sdk/apps/registry';
+import { IAppService } from '@basiqa/apps/app_sdk/services/IAppService';
 
 export interface AppDefinition {
-  // If app requires WAHA_API_KEY_PLAIN to work
+  // If app requires BASIQA_API_KEY_PLAIN to work
   plainkey: boolean;
   // If app requires queue to work
   queue: boolean;

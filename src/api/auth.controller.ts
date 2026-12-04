@@ -13,12 +13,12 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import { ApiFileAcceptHeader } from '@waha/nestjs/ApiFileAcceptHeader';
+import { ApiFileAcceptHeader } from '@basiqa/nestjs/ApiFileAcceptHeader';
 import {
   QRCodeSessionParam,
   SessionApiParam,
   SessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
+} from '@basiqa/nestjs/params/SessionApiParam';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import { WhatsappSession } from '../core/abc/session.abc';
@@ -33,11 +33,11 @@ import {
   RequestCodeRequest,
 } from '../structures/auth.dto';
 import { Base64File } from '../structures/files.dto';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/auth')

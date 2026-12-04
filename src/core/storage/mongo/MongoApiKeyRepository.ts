@@ -1,7 +1,7 @@
 import {
   ApiKey,
   IApiKeyRepository,
-} from '@waha/core/storage/IApiKeyRepository';
+} from '@basiqa/core/storage/IApiKeyRepository';
 import { Collection } from 'mongodb';
 
 import { MongoStore } from './MongoStore';

@@ -1,6 +1,6 @@
 import { applyDecorators } from '@nestjs/common';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { ProxyConfig } from '@waha/structures/sessions.dto';
+import { ProxyConfig } from '@basiqa/structures/sessions.dto';
 import { Type } from 'class-transformer';
 import {
   IsDefined,

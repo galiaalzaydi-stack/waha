@@ -1,9 +1,9 @@
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { McpController } from '@waha/apps/mcp/api/mcp.controller';
-import { McpService } from '@waha/apps/mcp/mcp.service';
-import { McpAppService } from '@waha/apps/mcp/services/McpAppService';
-import { HttpPathsRegistration } from '@waha/plugins/http.paths.module';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { McpController } from '@basiqa/apps/mcp/api/mcp.controller';
+import { McpService } from '@basiqa/apps/mcp/mcp.service';
+import { McpAppService } from '@basiqa/apps/mcp/services/McpAppService';
+import { HttpPathsRegistration } from '@basiqa/plugins/http.paths.module';
 
 const McpAppModule: AppModule = {
   name: AppName.mcp,

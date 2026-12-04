@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import esm from '@waha/vendor/esm';
+import esm from '@basiqa/vendor/esm';
 
 @Injectable()
 export class BufferJsonReplacerInterceptor implements NestInterceptor {

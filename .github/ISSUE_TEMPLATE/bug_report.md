@@ -14,7 +14,7 @@ that you don't feel to make the text shorter!
 
 ### Version
 
-Get the WAHA version by calling `GET /api/version`
+Get the BASIQA version by calling `GET /api/version`
 
 ```json
 {
@@ -25,7 +25,7 @@ Get the WAHA version by calling `GET /api/version`
 ```
 
 Try to update to
-[the latest version](https://github.com/devlikeapro/waha/releases) before
+[the latest version](https://github.com/devlikeapro/basiqa/releases) before
 creating an issue!
 
 ## Steps
@@ -48,7 +48,7 @@ Please attach all sent requests, responses that you sent.
 ### Docker Logs
 
 Collect and attach related docker logs if you have any
-https://waha.devlike.pro/docs/how-to/deploy/#viewing-the-logs
+https://basiqa.devlike.pro/docs/how-to/deploy/#viewing-the-logs
 
 ### Screenshots
 

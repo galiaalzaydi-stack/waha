@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { WhatsappConfigService } from '@waha/config.service';
+import { WhatsappConfigService } from '@basiqa/config.service';
 import * as path from 'path';
 
 @Injectable()

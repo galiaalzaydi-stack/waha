@@ -1,17 +1,17 @@
 import { S3Client } from '@aws-sdk/client-s3';
 import { Module } from '@nestjs/common';
-import { WhatsappConfigService } from '@waha/config.service';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { S3ProxyController } from '@waha/core/media/s3/api/s3.proxy.controller';
-import { MediaS3StorageConfig } from '@waha/core/media/s3/MediaS3StorageConfig';
-import { MediaS3StorageFactory } from '@waha/core/media/s3/MediaS3StorageFactory';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { S3ProxyController } from '@basiqa/core/media/s3/api/s3.proxy.controller';
+import { MediaS3StorageConfig } from '@basiqa/core/media/s3/MediaS3StorageConfig';
+import { MediaS3StorageFactory } from '@basiqa/core/media/s3/MediaS3StorageFactory';
 import {
   MediaS3UrlResolver,
   S3ProxyUrl,
   S3Url,
-} from '@waha/core/media/s3/MediaS3UrlResolver';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+} from '@basiqa/core/media/s3/MediaS3UrlResolver';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 
 @Module({
   imports: [HttpPathsModule],

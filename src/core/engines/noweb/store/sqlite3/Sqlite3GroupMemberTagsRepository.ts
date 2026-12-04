@@ -1,8 +1,8 @@
 import {
   GroupMemberTag,
   INowebGroupMemberTagsRepository,
-} from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
-import { NowebGroupMemberTagsSchema } from '@waha/core/engines/noweb/store/schemas';
+} from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { NowebGroupMemberTagsSchema } from '@basiqa/core/engines/noweb/store/schemas';
 
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';
 

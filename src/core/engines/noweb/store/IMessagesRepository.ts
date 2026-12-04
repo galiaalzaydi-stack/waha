@@ -1,5 +1,5 @@
-import { GetChatMessagesFilter } from '@waha/structures/chats.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { GetChatMessagesFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 export interface IMessagesRepository {
   deleteAll(): Promise<void>;

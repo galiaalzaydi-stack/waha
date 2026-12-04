@@ -1,7 +1,7 @@
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const fs = require('fs-extra');
 
-import { fileExists } from '@waha/utils/files';
+import { fileExists } from '@basiqa/utils/files';
 
 import { SessionConfig } from '../../structures/sessions.dto';
 import { ISessionConfigRepository } from './ISessionConfigRepository';
@@ -11,7 +11,7 @@ import { LocalStore } from './LocalStore';
 const writeFileAtomic = require('write-file-atomic');
 
 export class LocalSessionConfigRepository extends ISessionConfigRepository {
-  FILENAME = '.waha.session.config.json';
+  FILENAME = '.basiqa.session.config.json';
   private store: LocalStore;
 
   constructor(store: LocalStore) {

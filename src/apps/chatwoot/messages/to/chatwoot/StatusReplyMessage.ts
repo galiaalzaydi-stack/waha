@@ -1,18 +1,18 @@
 import type { proto } from '@adiwajshing/baileys';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { WAHASelf, WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { WhatsappToMarkdown } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/markdown';
-import { EngineHelper, QuotedMedia } from '@waha/apps/chatwoot/waha';
-import { Jid } from '@waha/core/engines/const';
-import { WAMessage } from '@waha/structures/responses.dto';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { BASIQASelf, BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { WhatsappToMarkdown } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/markdown';
+import { EngineHelper, QuotedMedia } from '@basiqa/apps/chatwoot/basiqa';
+import { Jid } from '@basiqa/core/engines/const';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 import { Job } from 'bullmq';
 import { TextMessage } from './TextMessage';
 import { isEmptyString } from './utils/text';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
-import esm from '@waha/vendor/esm';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import esm from '@basiqa/vendor/esm';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const mime = require('mime-types');
@@ -30,11 +30,11 @@ export class StatusReplyMessage extends TextMessage {
   constructor(
     locale: Locale,
     logger: ILogger,
-    waha: WAHASelf,
+    basiqa: BASIQASelf,
     job: Job,
-    private readonly session: WAHASessionAPI,
+    private readonly session: BASIQASessionAPI,
   ) {
-    super(locale, logger, waha, job);
+    super(locale, logger, basiqa, job);
   }
 
   async convert(

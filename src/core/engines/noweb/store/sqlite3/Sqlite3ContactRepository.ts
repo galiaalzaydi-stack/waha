@@ -1,6 +1,6 @@
 import type { Contact } from '@adiwajshing/baileys';
-import { NowebContactSchema } from '@waha/core/engines/noweb/store/schemas';
-import { KnexPaginator } from '@waha/utils/Paginator';
+import { NowebContactSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { KnexPaginator } from '@basiqa/utils/Paginator';
 
 import { IContactRepository } from '../IContactRepository';
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';

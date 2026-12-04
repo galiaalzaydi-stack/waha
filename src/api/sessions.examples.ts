@@ -1,4 +1,4 @@
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
 
 export const SessionExamples = {
   basic: {
@@ -14,7 +14,7 @@ export const SessionExamples = {
       config: {
         webhooks: [
           {
-            url: 'https://example.com/webhooks/waha',
+            url: 'https://example.com/webhooks/basiqa',
             events: ['message', 'session.status'],
             hmac: {
               key: 'super-secret',
@@ -73,7 +73,7 @@ export const SessionExamples = {
         debug: true,
         webhooks: [
           {
-            url: 'https://example.com/webhooks/waha',
+            url: 'https://example.com/webhooks/basiqa',
             events: ['message', 'session.status'],
             hmac: {
               key: 'super-secret',

@@ -14,18 +14,18 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { GroupIdApiParam } from '@waha/nestjs/params/ChatIdApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+import { GroupIdApiParam } from '@basiqa/nestjs/params/ChatIdApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { CountResponse, Result } from '@waha/structures/base.dto';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { CountResponse, Result } from '@basiqa/structures/base.dto';
 import {
   ChatPictureQuery,
   ChatPictureResponse,
-} from '@waha/structures/chats.dto';
-import { ProfilePictureRequest } from '@waha/structures/profile.dto';
+} from '@basiqa/structures/chats.dto';
+import { ProfilePictureRequest } from '@basiqa/structures/profile.dto';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import { parseGroupInviteLink, WhatsappSession } from '../core/abc/session.abc';
@@ -49,11 +49,11 @@ import {
   SettingsSecurityChangeInfo,
   SubjectRequest,
 } from '../structures/groups.dto';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/groups')
@@ -227,7 +227,7 @@ export class GroupsController {
   @SessionApiParam
   @GroupIdApiParam
   @CheckPolicies(CanSession(Action.Send, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   setDescription(
     @WorkingSessionParam session: WhatsappSession,
     @Param('id') id: string,
@@ -245,7 +245,7 @@ export class GroupsController {
     description:
       'Returns "true" if the subject was properly updated. This can return "false" if the user does not have the necessary permissions.',
   })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   setSubject(
     @WorkingSessionParam session: WhatsappSession,
     @Param('id') id: string,
@@ -586,7 +586,7 @@ export class GroupsController {
       'Sets the tag shown next to your name in the group participants list. ' +
       'Members can only tag themselves. Send an empty or null tag to remove it.',
   })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   setGroupMemberTag(
     @WorkingSessionParam session: WhatsappSession,
     @Param('id') id: string,

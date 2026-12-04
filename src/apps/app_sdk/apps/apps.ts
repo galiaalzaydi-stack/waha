@@ -1,11 +1,11 @@
-import { ArgentinePhoneNumbersAppConfig } from '@waha/apps/argentine-phone-numbers/dto';
+import { ArgentinePhoneNumbersAppConfig } from '@basiqa/apps/argentine-phone-numbers/dto';
 import { Type } from '@nestjs/common';
-import { BrazilianPhoneNumbersAppConfig } from '@waha/apps/brazilian-phone-numbers/dto';
-import { CallsAppConfig } from '@waha/apps/calls/dto/config.dto';
-import { ChatWootAppConfig } from '@waha/apps/chatwoot/dto/config.dto';
-import { McpAppConfig } from '@waha/apps/mcp/dto/config.dto';
-import { MexicanPhoneNumbersAppConfig } from '@waha/apps/mexican-phone-numbers/dto';
-import { PhoneNumbersAppConfig } from '@waha/apps/phone-numbers/dto/config.dto';
+import { BrazilianPhoneNumbersAppConfig } from '@basiqa/apps/brazilian-phone-numbers/dto';
+import { CallsAppConfig } from '@basiqa/apps/calls/dto/config.dto';
+import { ChatWootAppConfig } from '@basiqa/apps/chatwoot/dto/config.dto';
+import { McpAppConfig } from '@basiqa/apps/mcp/dto/config.dto';
+import { MexicanPhoneNumbersAppConfig } from '@basiqa/apps/mexican-phone-numbers/dto';
+import { PhoneNumbersAppConfig } from '@basiqa/apps/phone-numbers/dto/config.dto';
 
 export enum AppName {
   argentinePhoneNumbers = 'argentine-phone-numbers',

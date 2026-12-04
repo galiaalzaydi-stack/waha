@@ -2,12 +2,12 @@ import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { HealthCheck } from '@nestjs/terminus';
 
-import { WAHAHealthCheckService } from '../core/abc/WAHAHealthCheckService';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanServer } from '@waha/core/auth/policies';
+import { BASIQAHealthCheckService } from '../core/abc/BASIQAHealthCheckService';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanServer } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('health')
@@ -15,7 +15,7 @@ import { Action } from '@waha/core/auth/casl.types';
 @UseGuards(PoliciesGuard)
 @CheckPolicies(CanServer(Action.Manage))
 export class HealthController {
-  constructor(private wahaHealth: WAHAHealthCheckService) {}
+  constructor(private basiqaHealth: BASIQAHealthCheckService) {}
 
   @Get()
   @HealthCheck()
@@ -25,6 +25,6 @@ export class HealthController {
       "Perform all health checks and return the server's health status.",
   })
   async check() {
-    return this.wahaHealth.check();
+    return this.basiqaHealth.check();
   }
 }

@@ -1,5 +1,5 @@
 import { Command, Help, Option } from 'commander';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 
 export function fullCommandPath(sub: Command): string {
   const parts: string[] = [];

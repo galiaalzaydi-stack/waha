@@ -8,11 +8,11 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
+} from '@basiqa/nestjs/params/SessionApiParam';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import {
@@ -20,11 +20,11 @@ import {
   EventMessageRequest,
 } from '../structures/events.dto';
 import { WAMessage } from '../structures/responses.dto';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/events')

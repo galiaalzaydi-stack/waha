@@ -3,7 +3,7 @@ import type {
   SignalDataTypeMap,
   SignalKeyStore,
 } from '@adiwajshing/baileys';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
 import { Subject } from 'rxjs';
 
 // Baileys storeLIDPNMappings (src/Signal/lid-mapping.ts) writes

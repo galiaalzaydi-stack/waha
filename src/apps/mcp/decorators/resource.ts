@@ -1,8 +1,8 @@
 import type { ResourceMetadata } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
 
-export const RESOURCES_KEY = Symbol('waha:mcp:resources');
-export const RESOURCE_TEMPLATES_KEY = Symbol('waha:mcp:resource-templates');
+export const RESOURCES_KEY = Symbol('basiqa:mcp:resources');
+export const RESOURCE_TEMPLATES_KEY = Symbol('basiqa:mcp:resource-templates');
 
 export interface ResourceDef {
   name: string;

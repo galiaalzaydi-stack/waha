@@ -1,5 +1,5 @@
-import { ensureSuffix } from '@waha/core/abc/session.abc';
-import { isJidGroup } from '@waha/core/utils/jids';
+import { ensureSuffix } from '@basiqa/core/abc/session.abc';
+import { isJidGroup } from '@basiqa/core/utils/jids';
 
 export interface ParsedMentions {
   text: string;
@@ -32,7 +32,7 @@ export function parseMentionsFromText(
   const allRegexTest = /(^|\s)@all\b/gi;
   if (allRegexTest.test(text)) {
     mentions.push('all');
-    // Remove @all from text - WAHA endpoint doesn't display it, only mentions all participants
+    // Remove @all from text - BASIQA endpoint doesn't display it, only mentions all participants
     // Create a new regex instance for replace to avoid lastIndex issues
     const allRegexReplace = /(^|\s)@all\b/gi;
     content = content.replace(allRegexReplace, '$1').trim();

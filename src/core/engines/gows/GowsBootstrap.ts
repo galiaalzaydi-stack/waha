@@ -1,5 +1,5 @@
-import { EngineBootstrap } from '@waha/core/abc/EngineBootstrap';
-import { GowsSubprocess } from '@waha/core/engines/gows/GowsSubprocess';
+import { EngineBootstrap } from '@basiqa/core/abc/EngineBootstrap';
+import { GowsSubprocess } from '@basiqa/core/engines/gows/GowsSubprocess';
 import { promises as fs } from 'fs';
 import { Logger } from 'pino';
 

@@ -6,9 +6,9 @@ const { execFileSync } = require('child_process');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const readline = require('readline');
 
-const DEV_BRANCH = process.env.WAHA_DEV_BRANCH || 'dev';
-const CORE_BRANCH = process.env.WAHA_CORE_BRANCH || 'core';
-const PLUS_BRANCH = process.env.WAHA_PLUS_BRANCH || 'plus';
+const DEV_BRANCH = process.env.BASIQA_DEV_BRANCH || 'dev';
+const CORE_BRANCH = process.env.BASIQA_CORE_BRANCH || 'core';
+const PLUS_BRANCH = process.env.BASIQA_PLUS_BRANCH || 'plus';
 
 const CORE_PREFIX = '[core]';
 const PLUS_PREFIX = '[PLUS]';

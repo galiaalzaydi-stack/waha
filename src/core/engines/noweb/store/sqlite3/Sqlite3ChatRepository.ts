@@ -1,9 +1,9 @@
 import type { Chat } from '@adiwajshing/baileys';
-import { NowebChatSchema } from '@waha/core/engines/noweb/store/schemas';
-import { SqlChatMethods } from '@waha/core/engines/noweb/store/sql/SqlChatMethods';
-import { OverviewFilter } from '@waha/structures/chats.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { KnexPaginator } from '@waha/utils/Paginator';
+import { NowebChatSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { SqlChatMethods } from '@basiqa/core/engines/noweb/store/sql/SqlChatMethods';
+import { OverviewFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { KnexPaginator } from '@basiqa/utils/Paginator';
 
 import { IChatRepository } from '../IChatRepository';
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';

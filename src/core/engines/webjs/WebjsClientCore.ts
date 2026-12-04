@@ -2,14 +2,14 @@ import {
   WebJSPresence,
   WebJSPresenceUpdate,
   WebJSGroupMemberTag,
-} from '@waha/core/engines/webjs/types';
-import { GetSerialized } from '@waha/core/utils/serialized';
-import { GetChatMessagesFilter } from '@waha/structures/chats.dto';
-import { Label } from '@waha/structures/labels.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { TextStatus } from '@waha/structures/status.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
+} from '@basiqa/core/engines/webjs/types';
+import { GetSerialized } from '@basiqa/core/utils/serialized';
+import { GetChatMessagesFilter } from '@basiqa/structures/chats.dto';
+import { Label } from '@basiqa/structures/labels.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { TextStatus } from '@basiqa/structures/status.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { EventEmitter } from 'events';
 import * as lodash from 'lodash';
 import { Logger } from 'pino';
@@ -117,7 +117,7 @@ export class WebjsClientCore extends Client {
       return this.injecting;
     }
     this.injecting = this.attachCustomEventListeners()
-      .then(() => this.injectWaha())
+      .then(() => this.injectBasiqa())
       .catch((err) => this.logger.error(err, 'Failed to inject utils'))
       .finally(() => {
         this.injecting = null;
@@ -137,7 +137,7 @@ export class WebjsClientCore extends Client {
     return result;
   }
 
-  async injectWaha() {
+  async injectBasiqa() {
     await this.pupPage.evaluate(LoadLodash);
     await this.pupPage.evaluate(LoadPaginator);
   }
@@ -372,7 +372,7 @@ export class WebjsClientCore extends Client {
   }
 
   async setPushName(name: string) {
-    await this.ensureWahaInjected();
+    await this.ensureBasiqaInjected();
     await this.pupPage.evaluate(async (pushName) => {
       // @ts-ignore
       const WAWebSetPushnameConnAction = await window.WWebJS.requireLazy(
@@ -400,7 +400,7 @@ export class WebjsClientCore extends Client {
   }
 
   async createLabel(name: string, color: number): Promise<number> {
-    await this.ensureWahaInjected();
+    await this.ensureBasiqaInjected();
     const labelId: number = (await this.pupPage.evaluate(
       async (name, color) => {
         return await window
@@ -414,7 +414,7 @@ export class WebjsClientCore extends Client {
   }
 
   async deleteLabel(label: Label) {
-    await this.ensureWahaInjected();
+    await this.ensureBasiqaInjected();
     return await this.pupPage.evaluate(async (label) => {
       return await window
         .require('WAWebBizLabelEditingAction')
@@ -427,7 +427,7 @@ export class WebjsClientCore extends Client {
   }
 
   async updateLabel(label: Label) {
-    await this.ensureWahaInjected();
+    await this.ensureBasiqaInjected();
     return await this.pupPage.evaluate(async (label) => {
       const predefinedId = window
         .require('WAWebLabelConstants')
@@ -450,7 +450,7 @@ export class WebjsClientCore extends Client {
       return await super.getChats();
     }
 
-    await this.ensureWahaInjected();
+    await this.ensureBasiqaInjected();
 
     // Get paginated chats
     pagination.limit ||= Infinity;
@@ -487,13 +487,13 @@ export class WebjsClientCore extends Client {
     return chats.map((chat) => ChatFactory.create(this, chat));
   }
 
-  protected async ensureWahaInjected() {
-    const hasWaha = await this.pupPage.evaluate(() => {
+  protected async ensureBasiqaInjected() {
+    const hasBasiqa = await this.pupPage.evaluate(() => {
       // @ts-ignore
       return Boolean(window.Paginator);
     });
-    if (!hasWaha) {
-      await this.injectWaha();
+    if (!hasBasiqa) {
+      await this.injectBasiqa();
     }
   }
 

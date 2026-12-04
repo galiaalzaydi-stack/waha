@@ -1,17 +1,17 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { BasicAuthFunction } from '@waha/core/auth/basicAuth';
+import { BasicAuthFunction } from '@basiqa/core/auth/basicAuth';
 import {
   PrometheusConfigService,
   PrometheusEnvSchema,
-} from '@waha/modules/waha-prometheus/prometheus.config';
-import { PrometheusController } from '@waha/modules/waha-prometheus/prometheus.controller';
-import { EventMetricsSubscriber } from '@waha/modules/waha-prometheus/prometheus.events.subscriber';
-import { HttpMetricsMiddleware } from '@waha/modules/waha-prometheus/prometheus.http.middleware';
-import { WahaMetrics } from '@waha/modules/waha-prometheus/prometheus.metrics';
-import { SessionMetricsCollector } from '@waha/modules/waha-prometheus/prometheus.sessions.collector';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+} from '@basiqa/modules/basiqa-prometheus/prometheus.config';
+import { PrometheusController } from '@basiqa/modules/basiqa-prometheus/prometheus.controller';
+import { EventMetricsSubscriber } from '@basiqa/modules/basiqa-prometheus/prometheus.events.subscriber';
+import { HttpMetricsMiddleware } from '@basiqa/modules/basiqa-prometheus/prometheus.http.middleware';
+import { BasiqaMetrics } from '@basiqa/modules/basiqa-prometheus/prometheus.metrics';
+import { SessionMetricsCollector } from '@basiqa/modules/basiqa-prometheus/prometheus.sessions.collector';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 
 @Module({
   imports: [
@@ -22,7 +22,7 @@ import { HttpPathsService } from '@waha/plugins/HttpPathsService';
   ],
   providers: [
     PrometheusConfigService,
-    WahaMetrics,
+    BasiqaMetrics,
     HttpMetricsMiddleware,
     SessionMetricsCollector,
     EventMetricsSubscriber,
@@ -30,9 +30,9 @@ import { HttpPathsService } from '@waha/plugins/HttpPathsService';
   controllers: [PrometheusController],
 })
 /**
- * Prometheus metrics endpoint (WAHA_PROMETHEUS_ENABLED=True).
- * Serves GET /metrics (WAHA_PROMETHEUS_PATH) with process, HTTP, session and message metrics;
- * optional basic auth via WAHA_PROMETHEUS_USERNAME and WAHA_PROMETHEUS_PASSWORD.
+ * Prometheus metrics endpoint (BASIQA_PROMETHEUS_ENABLED=True).
+ * Serves GET /metrics (BASIQA_PROMETHEUS_PATH) with process, HTTP, session and message metrics;
+ * optional basic auth via BASIQA_PROMETHEUS_USERNAME and BASIQA_PROMETHEUS_PASSWORD.
  */
 export class PrometheusModule implements NestModule {
   constructor(

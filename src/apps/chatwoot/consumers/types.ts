@@ -1,4 +1,4 @@
-import { WAHAWebhook } from '@waha/structures/webhooks.dto';
+import { BASIQAWebhook } from '@basiqa/structures/webhooks.dto';
 
 export interface InboxData {
   session: string;
@@ -8,7 +8,7 @@ export interface InboxData {
 
 export interface EventData {
   app: string;
-  event: WAHAWebhook;
+  event: BASIQAWebhook;
 }
 
 export interface ScheduledData {

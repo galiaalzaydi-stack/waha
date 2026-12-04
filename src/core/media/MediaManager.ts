@@ -1,17 +1,17 @@
 import {
   IMediaEngineProcessor,
   MediaContent,
-} from '@waha/core/media/IMediaEngineProcessor';
+} from '@basiqa/core/media/IMediaEngineProcessor';
 import {
   IMediaManager,
   MediaDownloadOptions,
-} from '@waha/core/media/IMediaManager';
+} from '@basiqa/core/media/IMediaManager';
 import {
   IMediaStorage,
   MediaData,
   MediaStorageData,
-} from '@waha/core/media/IMediaStorage';
-import { WAMedia } from '@waha/structures/media.dto';
+} from '@basiqa/core/media/IMediaStorage';
+import { WAMedia } from '@basiqa/structures/media.dto';
 import { Logger } from 'pino';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires

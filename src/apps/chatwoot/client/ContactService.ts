@@ -4,17 +4,17 @@ import ChatwootClient, {
 } from '@devlikeapro/chatwoot-sdk';
 import type { contact } from '@devlikeapro/chatwoot-sdk/dist/models/contact';
 import type { generic_id } from '@devlikeapro/chatwoot-sdk/dist/models/generic_id';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
 import {
   ChatWootAPIConfig,
   ChatWootInboxAPI,
-} from '@waha/apps/chatwoot/client/interfaces';
-import { isJidCusFormat } from '@waha/utils/wa';
+} from '@basiqa/apps/chatwoot/client/interfaces';
+import { isJidCusFormat } from '@basiqa/utils/wa';
 import * as lodash from 'lodash';
 
 import { AttributeKey } from '../const';
-import { E164Parser } from '@waha/core/utils/PhoneJidNormalizer';
-import { ContactInfo } from '@waha/apps/chatwoot/client/ContactConversationService';
+import { E164Parser } from '@basiqa/core/utils/PhoneJidNormalizer';
+import { ContactInfo } from '@basiqa/apps/chatwoot/client/ContactConversationService';
 
 export interface ContactResponse {
   data: generic_id & contact;

@@ -5,7 +5,7 @@ import {
   AppAbility,
   server,
   session,
-} from '@waha/core/auth/casl.types';
+} from '@basiqa/core/auth/casl.types';
 
 type GetSession = (req: any) => unknown;
 

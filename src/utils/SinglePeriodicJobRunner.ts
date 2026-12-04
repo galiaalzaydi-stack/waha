@@ -1,4 +1,4 @@
-import { runDetached } from '@waha/utils/detached';
+import { runDetached } from '@basiqa/utils/detached';
 import { Logger } from 'pino';
 
 type FunctionNoArgs = () => Promise<any>;

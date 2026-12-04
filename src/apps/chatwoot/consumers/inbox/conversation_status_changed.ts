@@ -1,17 +1,17 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { ChatWootInboxMessageConsumer } from '@waha/apps/chatwoot/consumers/inbox/base';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { ChatWootInboxMessageConsumer } from '@basiqa/apps/chatwoot/consumers/inbox/base';
 import { Job } from 'bullmq';
 import { DIContainer } from '../../di/DIContainer';
 import { TKey } from '../../i18n/templates';
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { AttributeKey } from '@waha/apps/chatwoot/const';
-import { ConversationSelector } from '@waha/apps/chatwoot/services/ConversationSelector';
-import { GetAllChatIDs } from '@waha/apps/chatwoot/client/ids';
-import { SessionManager } from '@waha/core/abc/manager.abc';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { AttributeKey } from '@basiqa/apps/chatwoot/const';
+import { ConversationSelector } from '@basiqa/apps/chatwoot/services/ConversationSelector';
+import { GetAllChatIDs } from '@basiqa/apps/chatwoot/client/ids';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
 import { PinoLogger } from 'nestjs-pino';
-import { RMutexService } from '@waha/modules/rmutex';
+import { RMutexService } from '@basiqa/modules/rmutex';
 
 @Processor(QueueName.INBOX_CONVERSATION_STATUS_CHANGED, {
   concurrency: JOB_CONCURRENCY,

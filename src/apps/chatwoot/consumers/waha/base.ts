@@ -1,70 +1,70 @@
 import { conversation_message_create } from '@devlikeapro/chatwoot-sdk';
 import type { generic_id } from '@devlikeapro/chatwoot-sdk/dist/models/generic_id';
 import type { message } from '@devlikeapro/chatwoot-sdk/dist/models/message';
-import { AppConsumer } from '@waha/apps/app_sdk/AppConsumer';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { JobLoggerWrapper } from '@waha/apps/app_sdk/JobLoggerWrapper';
-import { HasBeenRetried } from '@waha/apps/app_sdk/JobUtils';
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
-import { MessageType, SendAttachment } from '@waha/apps/chatwoot/client/types';
-import { WhatsAppChatIdKey } from '@waha/apps/chatwoot/consumers/mutex';
-import { EventData } from '@waha/apps/chatwoot/consumers/types';
-import { WhatsAppContactInfo } from '@waha/apps/chatwoot/contacts/WhatsAppContactInfo';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { ChatWootAppNotFoundError } from '@waha/apps/chatwoot/errors';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { WAHASelf, WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
+import { AppConsumer } from '@basiqa/apps/app_sdk/AppConsumer';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { JobLoggerWrapper } from '@basiqa/apps/app_sdk/JobLoggerWrapper';
+import { HasBeenRetried } from '@basiqa/apps/app_sdk/JobUtils';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
+import { MessageType, SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import { WhatsAppChatIdKey } from '@basiqa/apps/chatwoot/consumers/mutex';
+import { EventData } from '@basiqa/apps/chatwoot/consumers/types';
+import { WhatsAppContactInfo } from '@basiqa/apps/chatwoot/contacts/WhatsAppContactInfo';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { ChatWootAppNotFoundError } from '@basiqa/apps/chatwoot/errors';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { BASIQASelf, BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import {
   AppRepository,
   ChatwootMessage,
   MessageMappingService,
   WhatsAppMessage,
-} from '@waha/apps/chatwoot/storage';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { parseMessageIdSerialized } from '@waha/core/utils/ids';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { WAHAEvents } from '@waha/structures/enums.dto';
-import { MessageSource } from '@waha/structures/responses.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
+} from '@basiqa/apps/chatwoot/storage';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { parseMessageIdSerialized } from '@basiqa/core/utils/ids';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
+import { MessageSource } from '@basiqa/structures/responses.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { isJidBroadcast, isJidGroup, toCusFormat } from '@waha/core/utils/jids';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
-import { EnsureSeconds } from '@waha/utils/timehelper';
-import { CHATWOOT_MESSAGE_CALENDAR_THRESHOLD_SECONDS } from '@waha/apps/chatwoot/env';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { isJidBroadcast, isJidGroup, toCusFormat } from '@basiqa/core/utils/jids';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
+import { EnsureSeconds } from '@basiqa/utils/timehelper';
+import { CHATWOOT_MESSAGE_CALENDAR_THRESHOLD_SECONDS } from '@basiqa/apps/chatwoot/env';
 import {
   ChatWootConfig,
   ChatWootOutgoingMode,
-} from '@waha/apps/chatwoot/dto/config.dto';
-import { clearContent } from '@waha/apps/chatwoot/consumers/utils';
-import { SetExternalEcho } from '@waha/apps/chatwoot/api/webhook.guards';
+} from '@basiqa/apps/chatwoot/dto/config.dto';
+import { clearContent } from '@basiqa/apps/chatwoot/consumers/utils';
+import { SetExternalEcho } from '@basiqa/apps/chatwoot/api/webhook.guards';
 
 export function ListenEventsForChatWoot(config: ChatWootConfig) {
   const events = [
-    WAHAEvents.MESSAGE_ANY,
-    WAHAEvents.MESSAGE_REACTION,
-    WAHAEvents.MESSAGE_EDITED,
-    WAHAEvents.MESSAGE_REVOKED,
-    WAHAEvents.SESSION_STATUS,
-    WAHAEvents.CALL_RECEIVED,
-    WAHAEvents.CALL_ACCEPTED,
-    WAHAEvents.CALL_REJECTED,
+    BASIQAEvents.MESSAGE_ANY,
+    BASIQAEvents.MESSAGE_REACTION,
+    BASIQAEvents.MESSAGE_EDITED,
+    BASIQAEvents.MESSAGE_REVOKED,
+    BASIQAEvents.SESSION_STATUS,
+    BASIQAEvents.CALL_RECEIVED,
+    BASIQAEvents.CALL_ACCEPTED,
+    BASIQAEvents.CALL_REJECTED,
   ];
   const conversations = config.conversations;
   if (conversations.markAsRead || conversations.syncMessageStatus) {
-    events.push(WAHAEvents.MESSAGE_ACK);
+    events.push(BASIQAEvents.MESSAGE_ACK);
   }
   return events;
 }
 
 /**
- * Base class for ChatWoot WAHA consumers
- * Contains common logic for all WAHA consumers
+ * Base class for ChatWoot BASIQA consumers
+ * Contains common logic for all BASIQA consumers
  */
-export abstract class ChatWootWAHABaseConsumer extends AppConsumer {
+export abstract class ChatWootBASIQABaseConsumer extends AppConsumer {
   protected appRepository: AppRepository;
 
   constructor(
@@ -100,7 +100,7 @@ export abstract class ChatWootWAHABaseConsumer extends AppConsumer {
    * Gets the DIContainer for the specified app.
    */
   protected async DIContainer(job: Job, appId: string): Promise<DIContainer> {
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     this.appRepository = new AppRepository(knex);
     const logger = new JobLoggerWrapper(job, this.logger);
     const app = await this.appRepository.findEnabledAppById(appId);
@@ -114,7 +114,7 @@ export abstract class ChatWootWAHABaseConsumer extends AppConsumer {
   abstract GetChatId(event: any): string;
 
   abstract Process(
-    job: Job<EventData, any, WAHAEvents>,
+    job: Job<EventData, any, BASIQAEvents>,
     messageInfo: IMessageInfo,
   ): Promise<any>;
 
@@ -122,7 +122,7 @@ export abstract class ChatWootWAHABaseConsumer extends AppConsumer {
     return true;
   }
 
-  async processJob(job: Job<EventData, any, WAHAEvents>): Promise<any> {
+  async processJob(job: Job<EventData, any, BASIQAEvents>): Promise<any> {
     const event = job.data.event as any;
     if (!this.ShouldProcess(event)) {
       return;
@@ -234,9 +234,9 @@ export abstract class MessageBaseHandler<
     protected repo: ContactConversationService,
     protected logger: ILogger,
     protected info: IMessageInfo,
-    protected session: WAHASessionAPI,
+    protected session: BASIQASessionAPI,
     protected l: Locale,
-    protected waha: WAHASelf,
+    protected basiqa: BASIQASelf,
     protected outgoingMode: ChatWootOutgoingMode,
   ) {}
 

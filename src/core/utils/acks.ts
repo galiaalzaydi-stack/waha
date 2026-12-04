@@ -1,4 +1,4 @@
-import { WAMessageAck, WAMessageAckName } from '@waha/structures/enums.dto';
+import { WAMessageAck, WAMessageAckName } from '@basiqa/structures/enums.dto';
 
 export function StatusToAck(status: number): WAMessageAck {
   return status - 1;

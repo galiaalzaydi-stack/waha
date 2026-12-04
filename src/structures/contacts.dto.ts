@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { Transform } from 'class-transformer';
 import { IsBoolean, IsEnum, IsOptional, IsString } from 'class-validator';
 

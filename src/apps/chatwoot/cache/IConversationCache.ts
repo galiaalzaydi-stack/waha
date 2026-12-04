@@ -1,4 +1,4 @@
-import { ContactIds } from '@waha/apps/chatwoot/client/ConversationService';
+import { ContactIds } from '@basiqa/apps/chatwoot/client/ConversationService';
 
 export interface IConversationCache {
   get(key: string): ContactIds | null;

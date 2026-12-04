@@ -11,23 +11,23 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WhatsappConfigService } from '@waha/config.service';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
-import { WAHAEnvironment } from '@waha/structures/environment.dto';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
+import { BASIQAEnvironment } from '@basiqa/structures/environment.dto';
 import {
   EnvironmentQuery,
   ServerStatusResponse,
   StopRequest,
   StopResponse,
-} from '@waha/structures/server.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
-import { VERSION } from '@waha/version';
+} from '@basiqa/structures/server.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
+import { VERSION } from '@basiqa/version';
 import * as lodash from 'lodash';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanServer } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanServer } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/server')
@@ -43,7 +43,7 @@ export class ServerController {
   @Get('version')
   @ApiOperation({ summary: 'Get the version of the server' })
   @CheckPolicies(CanServer(Action.Retrieve))
-  get(): WAHAEnvironment {
+  get(): BASIQAEnvironment {
     return VERSION;
   }
 
@@ -51,14 +51,14 @@ export class ServerController {
   @ApiOperation({ summary: 'Get the server environment' })
   @CheckPolicies(CanServer(Action.Manage))
   environment(
-    @Query(new WAHAValidationPipe()) query: EnvironmentQuery,
+    @Query(new BASIQAValidationPipe()) query: EnvironmentQuery,
     // eslint-disable-next-line @typescript-eslint/ban-types
   ): object {
     let result = process.env;
     if (!query.all) {
       result = lodash.pickBy(result, (value, key) => {
         return (
-          key.startsWith('WAHA_') ||
+          key.startsWith('BASIQA_') ||
           key.startsWith('WHATSAPP_') ||
           key === 'DEBUG'
         );
@@ -98,7 +98,7 @@ export class ServerController {
       'so you can use this endpoint to restart the server',
   })
   @CheckPolicies(CanServer(Action.Manage))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async stop(@Body() request: StopRequest): Promise<StopResponse> {
     const timeout = 1_000;
     if (request.force) {

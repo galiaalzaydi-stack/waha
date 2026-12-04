@@ -1,4 +1,4 @@
-import { isJidGroup } from '@waha/core/utils/jids';
+import { isJidGroup } from '@basiqa/core/utils/jids';
 import { UnprocessableEntityException } from '@nestjs/common';
 
 const ALL = 'all';

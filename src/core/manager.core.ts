@@ -8,47 +8,47 @@ import {
 import {
   AppsService,
   IAppsService,
-} from '@waha/apps/app_sdk/services/IAppsService';
-import { EngineBootstrap } from '@waha/core/abc/EngineBootstrap';
-import { GowsEngineConfigService } from '@waha/core/config/GowsEngineConfigService';
-import { NowebEngineConfigService } from '@waha/core/config/NowebEngineConfigService';
-import { WPPEngineConfigService } from '@waha/core/config/WPPEngineConfigService';
-import { WebJSEngineConfigService } from '@waha/core/config/WebJSEngineConfigService';
-import { WhatsappSessionGoWSCore } from '@waha/core/engines/gows/session.gows.core';
-import { WhatsappSessionNoWebCore } from '@waha/core/engines/noweb/session.noweb.core';
-import { WhatsappSessionWPPCore } from '@waha/core/engines/wpp/session.wpp.core';
-import { WhatsappSessionWebJSCore } from '@waha/core/engines/webjs/session.webjs.core';
-import { getProxyConfig, getProxyUrl } from '@waha/core/proxy/proxy.helpers';
-import { MediaManager } from '@waha/core/media/MediaManager';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { LocalSessionAuthRepository } from '@waha/core/storage/LocalSessionAuthRepository';
-import { LocalSessionConfigRepository } from '@waha/core/storage/LocalSessionConfigRepository';
-import { LocalStoreCore } from '@waha/core/storage/LocalStoreCore';
-import { MongoApiKeyRepository } from '@waha/core/storage/mongo/MongoApiKeyRepository';
-import { MongoSessionAuthRepository } from '@waha/core/storage/mongo/MongoSessionAuthRepository';
-import { MongoSessionConfigRepository } from '@waha/core/storage/mongo/MongoSessionConfigRepository';
-import { MongoSessionMeRepository } from '@waha/core/storage/mongo/MongoSessionMeRepository';
-import { MongoSessionWorkerRepository } from '@waha/core/storage/mongo/MongoSessionWorkerRepository';
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
-import { parsePsql } from '@waha/core/storage/psql/PsqlConnectionConfig';
-import { PsqlApiKeyRepository } from '@waha/core/storage/psql/PsqlApiKeyRepository';
-import { PsqlSessionAuthRepository } from '@waha/core/storage/psql/PsqlSessionAuthRepository';
-import { PsqlSessionConfigRepository } from '@waha/core/storage/psql/PsqlSessionConfigRepository';
-import { PsqlSessionMeRepository } from '@waha/core/storage/psql/PsqlSessionMeRepository';
-import { PsqlSessionWorkerRepository } from '@waha/core/storage/psql/PsqlSessionWorkerRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { Sqlite3ApiKeyRepository } from '@waha/core/storage/sqlite3/Sqlite3ApiKeyRepository';
-import { Sqlite3SessionMeRepository } from '@waha/core/storage/sqlite3/Sqlite3SessionMeRepository';
-import { Sqlite3SessionWorkerRepository } from '@waha/core/storage/sqlite3/Sqlite3SessionWorkerRepository';
-import { WAHAWebhookSessionStatus } from '@waha/structures/webhooks.dto';
-import { DefaultMap } from '@waha/utils/DefaultMap';
-import { getPinoLogLevel, LoggerBuilder } from '@waha/utils/logging';
-import { promiseTimeout, sleep } from '@waha/utils/promiseTimeout';
-import { runDetached } from '@waha/utils/detached';
-import { complete } from '@waha/utils/reactive/complete';
-import { SwitchObservable } from '@waha/utils/reactive/SwitchObservable';
-import { getNamespace, getSessionNamespace } from '@waha/config';
-import { getEngineName, VERSION } from '@waha/version';
+} from '@basiqa/apps/app_sdk/services/IAppsService';
+import { EngineBootstrap } from '@basiqa/core/abc/EngineBootstrap';
+import { GowsEngineConfigService } from '@basiqa/core/config/GowsEngineConfigService';
+import { NowebEngineConfigService } from '@basiqa/core/config/NowebEngineConfigService';
+import { WPPEngineConfigService } from '@basiqa/core/config/WPPEngineConfigService';
+import { WebJSEngineConfigService } from '@basiqa/core/config/WebJSEngineConfigService';
+import { WhatsappSessionGoWSCore } from '@basiqa/core/engines/gows/session.gows.core';
+import { WhatsappSessionNoWebCore } from '@basiqa/core/engines/noweb/session.noweb.core';
+import { WhatsappSessionWPPCore } from '@basiqa/core/engines/wpp/session.wpp.core';
+import { WhatsappSessionWebJSCore } from '@basiqa/core/engines/webjs/session.webjs.core';
+import { getProxyConfig, getProxyUrl } from '@basiqa/core/proxy/proxy.helpers';
+import { MediaManager } from '@basiqa/core/media/MediaManager';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { LocalSessionAuthRepository } from '@basiqa/core/storage/LocalSessionAuthRepository';
+import { LocalSessionConfigRepository } from '@basiqa/core/storage/LocalSessionConfigRepository';
+import { LocalStoreCore } from '@basiqa/core/storage/LocalStoreCore';
+import { MongoApiKeyRepository } from '@basiqa/core/storage/mongo/MongoApiKeyRepository';
+import { MongoSessionAuthRepository } from '@basiqa/core/storage/mongo/MongoSessionAuthRepository';
+import { MongoSessionConfigRepository } from '@basiqa/core/storage/mongo/MongoSessionConfigRepository';
+import { MongoSessionMeRepository } from '@basiqa/core/storage/mongo/MongoSessionMeRepository';
+import { MongoSessionWorkerRepository } from '@basiqa/core/storage/mongo/MongoSessionWorkerRepository';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
+import { parsePsql } from '@basiqa/core/storage/psql/PsqlConnectionConfig';
+import { PsqlApiKeyRepository } from '@basiqa/core/storage/psql/PsqlApiKeyRepository';
+import { PsqlSessionAuthRepository } from '@basiqa/core/storage/psql/PsqlSessionAuthRepository';
+import { PsqlSessionConfigRepository } from '@basiqa/core/storage/psql/PsqlSessionConfigRepository';
+import { PsqlSessionMeRepository } from '@basiqa/core/storage/psql/PsqlSessionMeRepository';
+import { PsqlSessionWorkerRepository } from '@basiqa/core/storage/psql/PsqlSessionWorkerRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { Sqlite3ApiKeyRepository } from '@basiqa/core/storage/sqlite3/Sqlite3ApiKeyRepository';
+import { Sqlite3SessionMeRepository } from '@basiqa/core/storage/sqlite3/Sqlite3SessionMeRepository';
+import { Sqlite3SessionWorkerRepository } from '@basiqa/core/storage/sqlite3/Sqlite3SessionWorkerRepository';
+import { BASIQAWebhookSessionStatus } from '@basiqa/structures/webhooks.dto';
+import { DefaultMap } from '@basiqa/utils/DefaultMap';
+import { getPinoLogLevel, LoggerBuilder } from '@basiqa/utils/logging';
+import { promiseTimeout, sleep } from '@basiqa/utils/promiseTimeout';
+import { runDetached } from '@basiqa/utils/detached';
+import { complete } from '@basiqa/utils/reactive/complete';
+import { SwitchObservable } from '@basiqa/utils/reactive/SwitchObservable';
+import { getNamespace, getSessionNamespace } from '@basiqa/config';
+import { getEngineName, VERSION } from '@basiqa/version';
 import * as lodash from 'lodash';
 import { MongoClient } from 'mongodb';
 import { PinoLogger } from 'nestjs-pino';
@@ -57,9 +57,9 @@ import { map } from 'rxjs/operators';
 
 import { WhatsappConfigService } from '../config.service';
 import {
-  WAHAEngine,
-  WAHAEvents,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQASessionStatus,
 } from '../structures/enums.dto';
 import {
   ProxyConfig,
@@ -72,7 +72,7 @@ import { populateSessionInfo, SessionManager } from './abc/manager.abc';
 
 import { SessionParams, WhatsappSession } from './abc/session.abc';
 import { EngineConfigService } from './config/EngineConfigService';
-import { SessionPluginsService } from '@waha/plugins/SessionPluginsService';
+import { SessionPluginsService } from '@basiqa/plugins/SessionPluginsService';
 
 const ALL = '*';
 
@@ -90,7 +90,7 @@ export class SessionManagerCore
 
   protected events2: DefaultMap<
     string,
-    DefaultMap<WAHAEvents, SwitchObservable<any>>
+    DefaultMap<BASIQAEvents, SwitchObservable<any>>
   >;
 
   constructor(
@@ -114,7 +114,7 @@ export class SessionManagerCore
 
     this.events2 = new DefaultMap(
       (session: string) =>
-        new DefaultMap<WAHAEvents, SwitchObservable<any>>(
+        new DefaultMap<BASIQAEvents, SwitchObservable<any>>(
           (key) =>
             new SwitchObservable((obs$) => {
               return obs$.pipe(retry(), share());
@@ -157,7 +157,7 @@ export class SessionManagerCore
       this.log.info('Using Postgres storage for session info.');
       const config = parsePsql(postgresUrl);
       const engine = getEngineName();
-      config.application_name = `WAHA(${engine}) ${VERSION.version} - Manager`;
+      config.application_name = `BASIQA(${engine}) ${VERSION.version} - Manager`;
       this.store = new PsqlStore(config, getNamespace(), getSessionNamespace());
       await this.store.init();
       this.sessionAuthRepository = new PsqlSessionAuthRepository(this.store);
@@ -169,7 +169,7 @@ export class SessionManagerCore
         this.store,
       );
       this.apiKeyRepository = new PsqlApiKeyRepository(this.store);
-      const knex = this.store.getWAHADatabase();
+      const knex = this.store.getBASIQADatabase();
       await this.appsService.migrate(knex);
     } else {
       this.log.info('Using local storage for session info.');
@@ -184,7 +184,7 @@ export class SessionManagerCore
         this.store,
       );
       this.apiKeyRepository = new Sqlite3ApiKeyRepository(this.store);
-      const knex = this.store.getWAHADatabase();
+      const knex = this.store.getBASIQADatabase();
       await this.appsService.migrate(knex);
     }
 
@@ -223,8 +223,8 @@ export class SessionManagerCore
   private listenEvents() {
     this.events2
       .get(ALL)
-      .get(WAHAEvents.SESSION_STATUS)
-      .subscribe(async (data: WAHAWebhookSessionStatus) => {
+      .get(BASIQAEvents.SESSION_STATUS)
+      .subscribe(async (data: BASIQAWebhookSessionStatus) => {
         if (data.me) {
           await this.sessionMeRepository.upsertMe(data.session, data.me);
         }
@@ -258,17 +258,17 @@ export class SessionManagerCore
     this.log.info(`STOPPED sessions have been restarted.`);
   }
 
-  protected getEngine(engine: WAHAEngine): typeof WhatsappSession {
-    if (engine === WAHAEngine.WEBJS) {
+  protected getEngine(engine: BASIQAEngine): typeof WhatsappSession {
+    if (engine === BASIQAEngine.WEBJS) {
       this.SESSION_STOP_TIMEOUT = 3_000;
       return WhatsappSessionWebJSCore;
-    } else if (engine === WAHAEngine.WPP) {
+    } else if (engine === BASIQAEngine.WPP) {
       this.SESSION_STOP_TIMEOUT = 3_000;
       return WhatsappSessionWPPCore;
-    } else if (engine === WAHAEngine.NOWEB) {
+    } else if (engine === BASIQAEngine.NOWEB) {
       this.SESSION_STOP_TIMEOUT = 1_000;
       return WhatsappSessionNoWebCore;
-    } else if (engine === WAHAEngine.GOWS) {
+    } else if (engine === BASIQAEngine.GOWS) {
       this.SESSION_STOP_TIMEOUT = 10;
       return WhatsappSessionGoWSCore;
     } else {
@@ -389,13 +389,13 @@ export class SessionManagerCore
         await this.appsService.beforeSessionStart(session, this.store);
       } catch (e) {
         logger.error(`Apps Error: ${e}`);
-        session.status = WAHASessionStatus.FAILED;
+        session.status = BASIQASessionStatus.FAILED;
       }
 
       session.plugins.attach();
 
       // start session
-      if (session.status !== WAHASessionStatus.FAILED) {
+      if (session.status !== BASIQASessionStatus.FAILED) {
         await session.start();
         logger.info('Session has been started.');
         // Apps
@@ -412,8 +412,8 @@ export class SessionManagerCore
 
   private updateSessions() {
     const sessions = Object.values(this.sessions);
-    for (const eventName in WAHAEvents) {
-      const event = WAHAEvents[eventName];
+    for (const eventName in BASIQAEvents) {
+      const event = BASIQAEvents[eventName];
       const streams = [];
       for (const session of sessions) {
         const stream$ = session
@@ -429,7 +429,7 @@ export class SessionManagerCore
     }
   }
 
-  getSessionEvent(session: string, event: WAHAEvents): Observable<any> {
+  getSessionEvent(session: string, event: BASIQAEvents): Observable<any> {
     return this.events2.get(session).get(event);
   }
 
@@ -543,7 +543,7 @@ export class SessionManagerCore
       await this.sessionConfigRepository.getConfigBySessions(names);
     const meBySession = await this.sessionMeRepository.getMeBySessions(names);
     const sessions = names.map((sessionName) => {
-      const status = WAHASessionStatus.STOPPED;
+      const status = BASIQASessionStatus.STOPPED;
       return {
         name: sessionName,
         status: status,

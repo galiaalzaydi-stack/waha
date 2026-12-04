@@ -1,10 +1,10 @@
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 export async function ServerStatus(ctx: CommandContext) {
   ctx.logger.info('Getting server version and status');
-  const version = await ctx.waha.serverVersion();
-  const status = await ctx.waha.serverStatus();
+  const version = await ctx.basiqa.serverVersion();
+  const status = await ctx.basiqa.serverStatus();
   const text = ctx.l.key(TKey.APP_SERVER_VERSION_AND_STATUS).render({
     version: JSON.stringify(version, null, 2),
     status: JSON.stringify(status, null, 2),
@@ -18,5 +18,5 @@ export async function ServerReboot(ctx: CommandContext, force: boolean) {
   ctx.logger.info(`Rebooting server (${type})`);
   const text = ctx.l.key(tkey).render();
   await ctx.conversation.incoming(text);
-  await ctx.waha.serverReboot(false);
+  await ctx.basiqa.serverReboot(false);
 }

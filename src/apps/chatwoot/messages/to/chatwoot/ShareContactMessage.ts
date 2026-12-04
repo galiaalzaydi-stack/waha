@@ -1,13 +1,13 @@
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { parseVCardV3, SimpleVCardInfo } from '@waha/core/vcard';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { parseVCardV3, SimpleVCardInfo } from '@basiqa/core/vcard';
 import * as lodash from 'lodash';
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
 
 export class ShareContactMessage implements MessageToChatWootConverter {
   constructor(

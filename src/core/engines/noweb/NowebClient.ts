@@ -1,12 +1,12 @@
 import type makeWASocket from '@adiwajshing/baileys';
 import type { QueryIds } from '@adiwajshing/baileys';
 import type { NewsletterMetadata } from '@adiwajshing/baileys/lib/Types';
-import { toNewsletterMetadata } from '@waha/core/engines/noweb/noweb.newsletter';
+import { toNewsletterMetadata } from '@basiqa/core/engines/noweb/noweb.newsletter';
 import {
   ChannelPagination,
   ChannelSearchByText,
   ChannelSearchByView,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 
 enum NewsletterMexQueryIds {
   NEWSLETTERS_DIRECTORY_LIST = '6190824427689257',

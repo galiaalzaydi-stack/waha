@@ -1,12 +1,12 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
-import { WahaMetrics } from '@waha/modules/waha-prometheus/prometheus.metrics';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+import { BasiqaMetrics } from '@basiqa/modules/basiqa-prometheus/prometheus.metrics';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 import { NextFunction, Request, Response } from 'express';
 
 @Injectable()
 export class HttpMetricsMiddleware implements NestMiddleware {
   constructor(
-    private metrics: WahaMetrics,
+    private metrics: BasiqaMetrics,
     private httpPaths: HttpPathsService,
   ) {}
 

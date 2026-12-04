@@ -1,4 +1,4 @@
-import { ChatWootAPIConfig } from '@waha/apps/chatwoot/client/interfaces';
+import { ChatWootAPIConfig } from '@basiqa/apps/chatwoot/client/interfaces';
 import {
   IsBoolean,
   IsEnum,
@@ -9,9 +9,9 @@ import {
 } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDynamicObject } from '@waha/nestjs/validation/IsDynamicObject';
-import { ConversationSort } from '@waha/apps/chatwoot/services/ConversationSelector';
-import { ConversationStatus } from '@waha/apps/chatwoot/client/types';
+import { IsDynamicObject } from '@basiqa/nestjs/validation/IsDynamicObject';
+import { ConversationSort } from '@basiqa/apps/chatwoot/services/ConversationSelector';
+import { ConversationStatus } from '@basiqa/apps/chatwoot/client/types';
 
 export const DEFAULT_LOCALE = 'en-US';
 

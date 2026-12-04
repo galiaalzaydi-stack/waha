@@ -3,7 +3,7 @@ import {
   NestMiddleware,
   UnauthorizedException,
 } from '@nestjs/common';
-import { IApiKeyAuth, NoAuth } from '@waha/core/auth/auth';
+import { IApiKeyAuth, NoAuth } from '@basiqa/core/auth/auth';
 import * as passport from 'passport';
 
 @Injectable()

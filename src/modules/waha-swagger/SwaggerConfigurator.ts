@@ -1,12 +1,12 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { DECORATORS } from '@nestjs/swagger/dist/constants';
-import { GetAppsApiTags } from '@waha/apps/app_sdk/api/tags';
-import { WhatsappConfigService } from '@waha/config.service';
-import { BasicAuthFunction } from '@waha/core/auth/basicAuth';
-import { SwaggerConfigService } from '@waha/modules/waha-swagger/swagger.config';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
-import { VERSION } from '@waha/version';
+import { GetAppsApiTags } from '@basiqa/apps/app_sdk/api/tags';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { BasicAuthFunction } from '@basiqa/core/auth/basicAuth';
+import { SwaggerConfigService } from '@basiqa/modules/basiqa-swagger/swagger.config';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
+import { VERSION } from '@basiqa/version';
 import * as lodash from 'lodash';
 
 export class SwaggerConfigurator {
@@ -17,7 +17,7 @@ export class SwaggerConfigurator {
   }
 
   get title() {
-    return this.config.title || 'WAHA - WhatsApp HTTP API';
+    return this.config.title || 'BASIQA - WhatsApp HTTP API';
   }
 
   get description() {
@@ -31,16 +31,16 @@ export class SwaggerConfigurator {
       '<br/>' +
       'Learn more:' +
       '<ul>' +
-      '<li><a href="https://waha.devlike.pro/" target="_blank">Documentation</a></li>' +
-      '<li><a href="https://waha.devlike.pro/docs/how-to/engines/#features" target="_blank">Supported features in engines</a></li>' +
-      '<li><a href="https://github.com/devlikeapro/waha" target="_blank">GitHub - WAHA Core</a></li>' +
-      '<li><a href="https://github.com/devlikeapro/waha-plu' + // Separate line to pass pre-commit check
-      's" target="_blank">GitHub - WAHA Plus</a></li>' +
+      '<li><a href="https://basiqa.devlike.pro/" target="_blank">Documentation</a></li>' +
+      '<li><a href="https://basiqa.devlike.pro/docs/how-to/engines/#features" target="_blank">Supported features in engines</a></li>' +
+      '<li><a href="https://github.com/devlikeapro/basiqa" target="_blank">GitHub - BASIQA Core</a></li>' +
+      '<li><a href="https://github.com/devlikeapro/basiqa-plu' + // Separate line to pass pre-commit check
+      's" target="_blank">GitHub - BASIQA Plus</a></li>' +
       '</ul>' +
-      '<p>Support the project and get WAHA Plus version!</p>' +
+      '<p>Support the project and get BASIQA Plus version!</p>' +
       '<ul>' +
-      '<li><a href="https://waha.devlike.pro/docs/how-to/plu' + // Separate line to pass pre-commit check
-      's-version/" target="_blank">WAHA Plus</a></li>' +
+      '<li><a href="https://basiqa.devlike.pro/docs/how-to/plu' + // Separate line to pass pre-commit check
+      's-version/" target="_blank">BASIQA Plus</a></li>' +
       '<li><a href="https://patreon.com/wa_http_api/" target="_blank">Patreon</a></li>' +
       '<li><a href="https://boosty.to/wa-http-api/" target="_blank">Boosty</a></li>' +
       '<li><a href="https://portal.devlike.pro/" target="_blank">Patron Portal</a></li>' +
@@ -49,7 +49,7 @@ export class SwaggerConfigurator {
   }
 
   get externalDocUrl() {
-    return this.config.externalDocUrl || 'https://waha.devlike.pro/';
+    return this.config.externalDocUrl || 'https://basiqa.devlike.pro/';
   }
 
   configure(webhooks: any[]) {

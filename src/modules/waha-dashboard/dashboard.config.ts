@@ -1,27 +1,27 @@
 import { Injectable } from '@nestjs/common';
-import { Auth } from '@waha/core/auth/config';
-import { parseBool } from '@waha/helpers';
+import { Auth } from '@basiqa/core/auth/config';
+import { parseBool } from '@basiqa/helpers';
 import * as Joi from 'joi';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 enum Env {
-  WAHA_DASHBOARD_ENABLED = 'WAHA_DASHBOARD_ENABLED',
-  WAHA_DASHBOARD_USERNAME = 'WAHA_DASHBOARD_USERNAME',
-  WAHA_DASHBOARD_PASSWORD = 'WAHA_DASHBOARD_PASSWORD',
+  BASIQA_DASHBOARD_ENABLED = 'BASIQA_DASHBOARD_ENABLED',
+  BASIQA_DASHBOARD_USERNAME = 'BASIQA_DASHBOARD_USERNAME',
+  BASIQA_DASHBOARD_PASSWORD = 'BASIQA_DASHBOARD_PASSWORD',
 }
 
 const DASHBOARD_URI = '/dashboard';
 
 export const DashboardEnvSchema = Joi.object({
-  [Env.WAHA_DASHBOARD_ENABLED]: Joi.boolean()
+  [Env.BASIQA_DASHBOARD_ENABLED]: Joi.boolean()
     .truthy('1', 'yes')
     .falsy('0', 'no'),
-  [Env.WAHA_DASHBOARD_USERNAME]: Joi.string().allow(''),
-  [Env.WAHA_DASHBOARD_PASSWORD]: Joi.string().allow(''),
+  [Env.BASIQA_DASHBOARD_USERNAME]: Joi.string().allow(''),
+  [Env.BASIQA_DASHBOARD_PASSWORD]: Joi.string().allow(''),
 });
 
 export function isDashboardEnabled(env: NodeJS.ProcessEnv): boolean {
-  const value = env[Env.WAHA_DASHBOARD_ENABLED];
+  const value = env[Env.BASIQA_DASHBOARD_ENABLED];
   if (!value) {
     return true;
   }
@@ -49,7 +49,7 @@ export class DashboardConfigService {
     }
     if ((user && !password) || (!user && password)) {
       this.logger.warn(
-        'Set up both WAHA_DASHBOARD_USERNAME and WAHA_DASHBOARD_PASSWORD ' +
+        'Set up both BASIQA_DASHBOARD_USERNAME and BASIQA_DASHBOARD_PASSWORD ' +
           'to enable dashboard authentication.',
       );
       return null;

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { parseDurationMs } from '@waha/nestjs/validation/IsDuration';
+import { parseDurationMs } from '@basiqa/nestjs/validation/IsDuration';
 
 import { WebJSConfig } from '../../core/engines/webjs/session.webjs.core';
 
@@ -10,7 +10,7 @@ export class WebJSEngineConfigService {
 
   getConfig(): WebJSConfig {
     let webVersion = this.configService.get<string>(
-      'WAHA_WEBJS_WEB_VERSION',
+      'BASIQA_WEBJS_WEB_VERSION',
       undefined,
     );
     if (webVersion === '2.2412.54-videofix') {
@@ -29,7 +29,7 @@ export class WebJSEngineConfigService {
 
   getCacheType(): 'local' | 'none' {
     const cacheType = this.configService
-      .get<string>('WAHA_WEBJS_CACHE_TYPE', 'none')
+      .get<string>('BASIQA_WEBJS_CACHE_TYPE', 'none')
       .toLowerCase();
     if (cacheType != 'local' && cacheType != 'none') {
       throw new Error(
@@ -41,7 +41,7 @@ export class WebJSEngineConfigService {
   }
 
   getPuppeterArgs(): string[] {
-    const args = this.configService.get<string>('WAHA_WEBJS_PUPPETER_ARGS', '');
+    const args = this.configService.get<string>('BASIQA_WEBJS_PUPPETER_ARGS', '');
     return args
       .split(' ')
       .map((arg) => arg.trim())
@@ -53,13 +53,13 @@ export class WebJSEngineConfigService {
    */
   getBackupIntervalMs(): number {
     const value = this.configService.get<string>(
-      'WAHA_WEBJS_BACKUP_INTERVAL',
+      'BASIQA_WEBJS_BACKUP_INTERVAL',
       '60s',
     );
     const interval = parseDurationMs(value);
     if (interval === null || interval < 60_000) {
       throw new Error(
-        'WAHA_WEBJS_BACKUP_INTERVAL must be a duration of at least 60s, like "60s" or "5m"',
+        'BASIQA_WEBJS_BACKUP_INTERVAL must be a duration of at least 60s, like "60s" or "5m"',
       );
     }
     return interval;

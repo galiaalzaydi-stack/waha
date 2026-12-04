@@ -1,18 +1,18 @@
 import { UnprocessableEntityException } from '@nestjs/common';
-import { parseMessageCapping } from '@waha/core/abc/capping';
+import { parseMessageCapping } from '@basiqa/core/abc/capping';
 import {
   getChannelInviteLink,
   getPublicUrlFromDirectPath,
   WhatsappSession,
-} from '@waha/core/abc/session.abc';
+} from '@basiqa/core/abc/session.abc';
 import {
   getDestination,
   getFromToParticipant,
-} from '@waha/core/engines/noweb/session.noweb.core';
+} from '@basiqa/core/engines/noweb/session.noweb.core';
 import {
   ReceiptEvent,
   TagReceiptNodeToReceiptEvent,
-} from '@waha/core/engines/webjs/ack.webjs';
+} from '@basiqa/core/engines/webjs/ack.webjs';
 import {
   getParticipants,
   ToGroupMembershipApprovalRequired,
@@ -25,33 +25,33 @@ import {
   ToGroupV2UpdateEvent,
   ToGroupParticipantTag,
   ToGroupV2ParticipantsTagEvent,
-} from '@waha/core/engines/webjs/groups.webjs';
+} from '@basiqa/core/engines/webjs/groups.webjs';
 import {
   WebjsChannelMessage,
   WebjsClientCore,
-} from '@waha/core/engines/webjs/WebjsClientCore';
+} from '@basiqa/core/engines/webjs/WebjsClientCore';
 import {
   CallErrorEvent,
   PAGE_CALL_ERROR_EVENT,
-} from '@waha/core/engines/webjs/WPage';
-import { WAMimeType } from '@waha/core/media/WAMimeType';
-import { detectMimetype } from '@waha/utils/files';
-import { NotImplementedByEngineError } from '@waha/core/exceptions';
+} from '@basiqa/core/engines/webjs/WPage';
+import { WAMimeType } from '@basiqa/core/media/WAMimeType';
+import { detectMimetype } from '@basiqa/utils/files';
+import { NotImplementedByEngineError } from '@basiqa/core/exceptions';
 import {
   IMediaEngineProcessor,
   MediaContent,
-} from '@waha/core/media/IMediaEngineProcessor';
-import { MediaDownloadOptions } from '@waha/core/media/IMediaManager';
-import { LottieMediaProcessorWrapper } from '@waha/core/media/LottieMediaProcessorWrapper';
-import { QR } from '@waha/core/QR';
-import { StatusToAck } from '@waha/core/utils/acks';
+} from '@basiqa/core/media/IMediaEngineProcessor';
+import { MediaDownloadOptions } from '@basiqa/core/media/IMediaManager';
+import { LottieMediaProcessorWrapper } from '@basiqa/core/media/LottieMediaProcessorWrapper';
+import { QR } from '@basiqa/core/QR';
+import { StatusToAck } from '@basiqa/core/utils/acks';
 import {
   parseMessageIdSerialized,
   SerializeMessageKey,
-} from '@waha/core/utils/ids';
-import { DistinctAck, DistinctMessages } from '@waha/core/utils/reactive';
-import { splitAt } from '@waha/helpers';
-import { PairingCodeResponse } from '@waha/structures/auth.dto';
+} from '@basiqa/core/utils/ids';
+import { DistinctAck, DistinctMessages } from '@basiqa/core/utils/reactive';
+import { splitAt } from '@basiqa/helpers';
+import { PairingCodeResponse } from '@basiqa/structures/auth.dto';
 import {
   Channel,
   ChannelListResult,
@@ -63,7 +63,7 @@ import {
   CreateChannelRequest,
   ListChannelsQuery,
   PreviewChannelMessages,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 import {
   ChatSortField,
   ChatSummary,
@@ -73,7 +73,7 @@ import {
   OverviewFilter,
   ReadChatMessagesQuery,
   ReadChatMessagesResponse,
-} from '@waha/structures/chats.dto';
+} from '@basiqa/structures/chats.dto';
 import {
   ChatRequest,
   CheckNumberStatusQuery,
@@ -95,23 +95,23 @@ import {
   SendSeenRequest,
   SendSeenType,
   WANumberExistResult,
-} from '@waha/structures/chatting.dto';
-import { toVcardV3 } from '@waha/core/vcard';
+} from '@basiqa/structures/chatting.dto';
+import { toVcardV3 } from '@basiqa/core/vcard';
 import {
   ContactQuery,
   ContactRequest,
   ContactUpdateBody,
-} from '@waha/structures/contacts.dto';
+} from '@basiqa/structures/contacts.dto';
 import {
   ACK_UNKNOWN,
   SECOND,
-  WAHAEngine,
-  WAHAEvents,
-  WAHAPresenceStatus,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQAPresenceStatus,
+  BASIQASessionStatus,
   WAMessageAck,
-} from '@waha/structures/enums.dto';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
+} from '@basiqa/structures/enums.dto';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
 import {
   CreateGroupRequest,
   GroupJoinRequest,
@@ -124,30 +124,30 @@ import {
   SettingsMembershipApproval,
   SettingsSecurityChangeInfo,
   GroupParticipantTag,
-} from '@waha/structures/groups.dto';
-import { Label, LabelDTO, LabelID } from '@waha/structures/labels.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
-import { WAMedia } from '@waha/structures/media.dto';
-import { ReplyToMessage } from '@waha/structures/message.dto';
-import { PaginationParams, SortOrder } from '@waha/structures/pagination.dto';
+} from '@basiqa/structures/groups.dto';
+import { Label, LabelDTO, LabelID } from '@basiqa/structures/labels.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
+import { WAMedia } from '@basiqa/structures/media.dto';
+import { ReplyToMessage } from '@basiqa/structures/message.dto';
+import { PaginationParams, SortOrder } from '@basiqa/structures/pagination.dto';
 import {
-  WAHAChatPresences,
-  WAHAPresenceData,
-} from '@waha/structures/presence.dto';
+  BASIQAChatPresences,
+  BASIQAPresenceData,
+} from '@basiqa/structures/presence.dto';
 import {
   MessageSource,
   WALocation,
   WAMessage,
   WAMessageReaction,
-} from '@waha/structures/responses.dto';
-import { BrowserTraceQuery } from '@waha/structures/server.debug.dto';
+} from '@basiqa/structures/responses.dto';
+import { BrowserTraceQuery } from '@basiqa/structures/server.debug.dto';
 import {
   MeInfo,
   MessageCappingData,
   ReachoutTimelockData,
   ReachoutTimelockEnforcementType,
-} from '@waha/structures/sessions.dto';
-import { EnsureSeconds } from '@waha/utils/timehelper';
+} from '@basiqa/structures/sessions.dto';
+import { EnsureSeconds } from '@basiqa/utils/timehelper';
 import {
   BROADCAST_ID,
   DeleteStatusRequest,
@@ -155,20 +155,20 @@ import {
   TextStatus,
   VideoStatus,
   VoiceStatus,
-} from '@waha/structures/status.dto';
+} from '@basiqa/structures/status.dto';
 import {
   EnginePayload,
-  PollVote as WAHAPollVote,
+  PollVote as BASIQAPollVote,
   PollVotePayload,
   WAMessageAckBody,
   WAMessageEditedBody,
   WAMessageRevokedBody,
-} from '@waha/structures/webhooks.dto';
-import { PaginatorInMemory } from '@waha/utils/Paginator';
-import { promiseTimeout, sleep, waitUntil } from '@waha/utils/promiseTimeout';
-import { SingleDelayedJobRunner } from '@waha/utils/SingleDelayedJobRunner';
-import { SinglePeriodicJobRunner } from '@waha/utils/SinglePeriodicJobRunner';
-import { TmpDir } from '@waha/utils/tmpdir';
+} from '@basiqa/structures/webhooks.dto';
+import { PaginatorInMemory } from '@basiqa/utils/Paginator';
+import { promiseTimeout, sleep, waitUntil } from '@basiqa/utils/promiseTimeout';
+import { SingleDelayedJobRunner } from '@basiqa/utils/SingleDelayedJobRunner';
+import { SinglePeriodicJobRunner } from '@basiqa/utils/SinglePeriodicJobRunner';
+import { TmpDir } from '@basiqa/utils/tmpdir';
 import * as lodash from 'lodash';
 import * as path from 'path';
 import { Browser, ProtocolError } from 'puppeteer';
@@ -207,8 +207,8 @@ import {
   Message as MessageInstance,
   Call as CallInstance,
 } from 'whatsapp-web.js/src/structures';
-import { SendSeenMessageIds } from '@waha/core/utils/convertors';
-import { GetSerialized } from '@waha/core/utils/serialized';
+import { SendSeenMessageIds } from '@basiqa/core/utils/convertors';
+import { GetSerialized } from '@basiqa/core/utils/serialized';
 
 import {
   WAJSPresenceChatStateType,
@@ -225,18 +225,18 @@ import {
   isLidUser,
   normalizeJid,
   toCusFormat,
-} from '@waha/core/utils/jids';
-import { CallData } from '@waha/structures/calls.dto';
-import { Jid } from '@waha/core/engines/const';
+} from '@basiqa/core/utils/jids';
+import { CallData } from '@basiqa/structures/calls.dto';
+import { Jid } from '@basiqa/core/engines/const';
 import {
-  WAHA_CLIENT_BROWSER_NAME,
-  WAHA_CLIENT_DEVICE_NAME,
-} from '@waha/core/env';
-import { removeSingletonFiles } from '@waha/core/utils/chrome';
-import { killProcessesByPatterns } from '@waha/core/utils/processes';
-import { IsChrome } from '@waha/version';
+  BASIQA_CLIENT_BROWSER_NAME,
+  BASIQA_CLIENT_DEVICE_NAME,
+} from '@basiqa/core/env';
+import { removeSingletonFiles } from '@basiqa/core/utils/chrome';
+import { killProcessesByPatterns } from '@basiqa/core/utils/processes';
+import { IsChrome } from '@basiqa/version';
 
-import { Activity } from '@waha/core/abc/session.hooks.activity';
+import { Activity } from '@basiqa/core/abc/session.hooks.activity';
 
 export interface WebJSConfig {
   webVersion?: string;
@@ -252,7 +252,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
 
   authFactory = new WebJSAuthFactory();
 
-  engine = WAHAEngine.WEBJS;
+  engine = BASIQAEngine.WEBJS;
   protected engineConfig?: WebJSConfig;
 
   private startDelayedJob: SingleDelayedJobRunner;
@@ -310,12 +310,12 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     const args = this.getBrowserArgsForPuppeteer();
     args.push(...this.engineConfig.puppeteerArgs);
     // add at the start
-    args.unshift(`--a-waha-timestamp=${new Date()}`);
-    args.unshift(`--a-waha-session=${this.name}`);
+    args.unshift(`--a-basiqa-timestamp=${new Date()}`);
+    args.unshift(`--a-basiqa-session=${this.name}`);
     const deviceName =
-      this.sessionConfig?.client?.deviceName ?? WAHA_CLIENT_DEVICE_NAME;
+      this.sessionConfig?.client?.deviceName ?? BASIQA_CLIENT_DEVICE_NAME;
     const browserName =
-      this.sessionConfig?.client?.browserName ?? WAHA_CLIENT_BROWSER_NAME;
+      this.sessionConfig?.client?.browserName ?? BASIQA_CLIENT_BROWSER_NAME;
     return {
       puppeteer: {
         protocolTimeout: 300_000,
@@ -338,7 +338,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
   }
 
   protected getUserDataDir(): string {
-    const base = process.env.WAHA_LOCAL_STORE_BASE_DIR || './.sessions';
+    const base = process.env.BASIQA_LOCAL_STORE_BASE_DIR || './.sessions';
     return `${base}/webjs/default/session-${this.name}`;
   }
 
@@ -482,13 +482,13 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
 
   async start() {
     await killProcessesByPatterns(
-      [IsChrome ? 'chrome' : 'chromium', `--a-waha-session=${this.name}`],
+      [IsChrome ? 'chrome' : 'chromium', `--a-basiqa-session=${this.name}`],
       'SIGKILL',
       this.logger,
     );
     await removeSingletonFiles(this.getUserDataDir());
 
-    this.status = WAHASessionStatus.STARTING;
+    this.status = BASIQASessionStatus.STARTING;
     await this.init().catch((err) => {
       this.logger.error('Failed to start the client');
       this.logger.error(err, err.stack);
@@ -501,21 +501,21 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     this.shouldRestart = false;
     this.startDelayedJob.cancel();
     await this.end();
-    this.status = WAHASessionStatus.STOPPED;
+    this.status = BASIQASessionStatus.STOPPED;
     this.stopEvents();
     this.mediaManager.close();
   }
 
   protected failed() {
     // We'll restart the client if it's in the process of unpairing
-    this.status = WAHASessionStatus.FAILED;
+    this.status = BASIQASessionStatus.FAILED;
     this.restartClient();
   }
 
   /**
    * Certain Puppeteer ProtocolErrors (e.g. Network.getResponseBody) are harmless.
    * Ignore them so we do not thrash the session state machine.
-   * https://github.com/devlikeapro/waha/issues/1918
+   * https://github.com/devlikeapro/basiqa/issues/1918
    */
   private shouldIgnoreProtocolError(error: ProtocolError): boolean {
     const message = error?.message ?? String(error ?? '');
@@ -637,7 +637,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
 
   private startWhatsNewModalJob() {
     // The "What's New" modal can block app init right after QR login, so the session never leaves STARTING
-    // https://github.com/devlikeapro/waha/issues/2217
+    // https://github.com/devlikeapro/basiqa/issues/2217
     this.whatsNewModalJob.start(async () => {
       let hidden = false;
       try {
@@ -652,7 +652,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         return;
       }
       // The cool-off is stored user-scoped, so keep re-checking until it holds after login
-      if (this.status === WAHASessionStatus.WORKING) {
+      if (this.status === BASIQASessionStatus.WORKING) {
         this.whatsNewModalJob.stop();
       }
     });
@@ -688,7 +688,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       // Convert to image and save
       this.qr.save(qr);
       this.printQR(this.qr);
-      this.status = WAHASessionStatus.SCAN_QR_CODE;
+      this.status = BASIQASessionStatus.SCAN_QR_CODE;
       this.lastQRDate = new Date();
     });
 
@@ -698,12 +698,12 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     });
 
     this.whatsapp.on(Events.AUTHENTICATED, async (args) => {
-      this.status = WAHASessionStatus.WORKING;
+      this.status = BASIQASessionStatus.WORKING;
       this.qr.save('');
       this.logger.info({ args: args }, `Session has been authenticated!`);
 
       // Try to get client info from puppeter if nothing set
-      // Fix https://github.com/devlikeapro/waha/issues/1735
+      // Fix https://github.com/devlikeapro/basiqa/issues/1735
       await sleep(3_000);
       if (!this.whatsapp.info) {
         // try to load client info few times with a delay
@@ -799,7 +799,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
   public async browserTrace(query: BrowserTraceQuery): Promise<string> {
     const tmpdir = new TmpDir(
       this.logger,
-      `waha-browser-trace-${this.name}-`,
+      `basiqa-browser-trace-${this.name}-`,
       (10 * query.seconds + 120) * 1000,
     );
     const page = this.whatsapp.pupPage;
@@ -1221,7 +1221,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
   private checkBrowserIsChrome() {
     if (!IsChrome) {
       const msg =
-        'Use "devlikeapro/waha:chrome" docker image to send video in WEBJS';
+        'Use "devlikeapro/basiqa:chrome" docker image to send video in WEBJS';
       throw new UnprocessableEntityException(msg);
     }
   }
@@ -2219,26 +2219,26 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
   /**
    * Presences methods
    */
-  public async setPresence(presence: WAHAPresenceStatus, chatId?: string) {
+  public async setPresence(presence: BASIQAPresenceStatus, chatId?: string) {
     let chat: Chat;
     switch (presence) {
-      case WAHAPresenceStatus.ONLINE:
+      case BASIQAPresenceStatus.ONLINE:
         await this.whatsapp.sendPresenceAvailable();
         break;
-      case WAHAPresenceStatus.OFFLINE:
+      case BASIQAPresenceStatus.OFFLINE:
         await this.whatsapp.sendPresenceUnavailable();
         break;
-      case WAHAPresenceStatus.TYPING:
+      case BASIQAPresenceStatus.TYPING:
         await this.hooks.activity.promise('setPresence');
         chat = await this.whatsapp.getChatById(chatId);
         await chat.sendStateTyping();
         break;
-      case WAHAPresenceStatus.RECORDING:
+      case BASIQAPresenceStatus.RECORDING:
         await this.hooks.activity.promise('setPresence');
         chat = await this.whatsapp.getChatById(chatId);
         await chat.sendStateRecording();
         break;
-      case WAHAPresenceStatus.PAUSED:
+      case BASIQAPresenceStatus.PAUSED:
         await this.hooks.activity.promise('setPresence');
         chat = await this.whatsapp.getChatById(chatId);
         await chat.clearState();
@@ -2251,15 +2251,15 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     this.presence = presence;
   }
 
-  public getPresences(): Promise<WAHAChatPresences[]> {
+  public getPresences(): Promise<BASIQAChatPresences[]> {
     throw new NotImplementedByEngineError();
   }
 
   @Activity()
-  public async getPresence(id: string): Promise<WAHAChatPresences> {
+  public async getPresence(id: string): Promise<BASIQAChatPresences> {
     const chatId = toCusFormat(id);
     const presences = await this.whatsapp.getPresence(chatId);
-    return this.toWahaPresences(chatId, presences);
+    return this.toBasiqaPresences(chatId, presences);
   }
 
   @Activity()
@@ -2268,24 +2268,24 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     await this.whatsapp.subscribePresence(chatId);
   }
 
-  private toWahaPresences(
+  private toBasiqaPresences(
     chatId: string,
     data: WebJSPresence[],
-  ): WAHAChatPresences {
-    const presences: WAHAPresenceData[] = data.map((presence) => {
-      let status: WAHAPresenceStatus = WAHAPresenceStatus.OFFLINE;
+  ): BASIQAChatPresences {
+    const presences: BASIQAPresenceData[] = data.map((presence) => {
+      let status: BASIQAPresenceStatus = BASIQAPresenceStatus.OFFLINE;
       switch (presence.state) {
         case WAJSPresenceChatStateType.AVAILABLE:
-          status = WAHAPresenceStatus.ONLINE;
+          status = BASIQAPresenceStatus.ONLINE;
           break;
         case WAJSPresenceChatStateType.UNAVAILABLE:
-          status = WAHAPresenceStatus.OFFLINE;
+          status = BASIQAPresenceStatus.OFFLINE;
           break;
         case WAJSPresenceChatStateType.TYPING:
-          status = WAHAPresenceStatus.TYPING;
+          status = BASIQAPresenceStatus.TYPING;
           break;
         case WAJSPresenceChatStateType.RECORDING_AUDIO:
-          status = WAHAPresenceStatus.RECORDING;
+          status = BASIQAPresenceStatus.RECORDING;
       }
       return {
         participant: presence.participant,
@@ -2410,7 +2410,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       );
     }
     const all$ = merge(...events);
-    this.events2.get(WAHAEvents.ENGINE_EVENT).switch(all$);
+    this.events2.get(BASIQAEvents.ENGINE_EVENT).switch(all$);
 
     //
     // Messages
@@ -2423,11 +2423,11 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         this.processIncomingMessage(msg, this.media.events),
       ),
       // Deduplicate messages by ID to prevent duplicate webhooks
-      // @see https://github.com/devlikeapro/waha/issues/1564
+      // @see https://github.com/devlikeapro/basiqa/issues/1564
       DistinctMessages(),
       share(),
     );
-    this.events2.get(WAHAEvents.MESSAGE).switch(messagesFromOthers$);
+    this.events2.get(BASIQAEvents.MESSAGE).switch(messagesFromOthers$);
 
     const messageCreate$ = fromEvent(this.whatsapp, Events.MESSAGE_CREATE);
     const messagesFromAll$ = messageCreate$.pipe(
@@ -2437,11 +2437,11 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         this.processIncomingMessage(msg, this.media.events),
       ),
       // Deduplicate messages by ID to prevent duplicate webhooks
-      // @see https://github.com/devlikeapro/waha/issues/1564
+      // @see https://github.com/devlikeapro/basiqa/issues/1564
       DistinctMessages(),
       share(),
     );
-    this.events2.get(WAHAEvents.MESSAGE_ANY).switch(messagesFromAll$);
+    this.events2.get(BASIQAEvents.MESSAGE_ANY).switch(messagesFromAll$);
 
     const messageCiphertext$ = fromEvent(
       this.whatsapp,
@@ -2457,7 +2457,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       ),
       share(),
     );
-    this.events2.get(WAHAEvents.MESSAGE_WAITING).switch(messagesWaiting$);
+    this.events2.get(BASIQAEvents.MESSAGE_WAITING).switch(messagesWaiting$);
 
     const messageRevoked$ = fromEvent(
       this.whatsapp,
@@ -2488,7 +2488,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.MESSAGE_REVOKED).switch(messagesRevoked$);
+    this.events2.get(BASIQAEvents.MESSAGE_REVOKED).switch(messagesRevoked$);
 
     const messageReaction$ = fromEvent(this.whatsapp, 'message_reaction');
     const messagesReaction$ = messageReaction$.pipe(
@@ -2496,7 +2496,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       concatMap((reaction: Reaction) => this.processMessageReaction(reaction)),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.MESSAGE_REACTION).switch(messagesReaction$);
+    this.events2.get(BASIQAEvents.MESSAGE_REACTION).switch(messagesReaction$);
 
     const messageEdit$ = fromEvent(
       this.whatsapp,
@@ -2517,14 +2517,14 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.MESSAGE_EDITED).switch(messagesEdit$);
+    this.events2.get(BASIQAEvents.MESSAGE_EDITED).switch(messagesEdit$);
 
     const pollVote$ = fromEvent(this.whatsapp, Events.VOTE_UPDATE);
     const pollVotes$ = pollVote$.pipe(
       map(this.toPollVotePayload.bind(this)),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.POLL_VOTE).switch(pollVotes$);
+    this.events2.get(BASIQAEvents.POLL_VOTE).switch(pollVotes$);
 
     const messageAckWEBJS$ = fromEvent(
       this.whatsapp,
@@ -2553,16 +2553,16 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     const messageAckDMFinal$ = messagesAckDM$.pipe(DistinctAck());
     const messageAckGroupsFinal$ = messageAckGroups$.pipe(DistinctAck());
 
-    this.events2.get(WAHAEvents.MESSAGE_ACK).switch(messageAckDMFinal$);
+    this.events2.get(BASIQAEvents.MESSAGE_ACK).switch(messageAckDMFinal$);
     this.events2
-      .get(WAHAEvents.MESSAGE_ACK_GROUP)
+      .get(BASIQAEvents.MESSAGE_ACK_GROUP)
       .switch(messageAckGroupsFinal$);
 
     //
     // Others
     //
     const stateChanged$ = fromEvent(this.whatsapp, Events.STATE_CHANGED);
-    this.events2.get(WAHAEvents.STATE_CHANGE).switch(stateChanged$);
+    this.events2.get(BASIQAEvents.STATE_CHANGE).switch(stateChanged$);
 
     //
     // Presence
@@ -2572,11 +2572,11 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       'presence.update',
     ).pipe(
       map((data: WebJSPresenceUpdate) =>
-        this.toWahaPresences(data.id, data.presences),
+        this.toBasiqaPresences(data.id, data.presences),
       ),
       filter((presence) => this.jids.include(presence.id)),
     );
-    this.events2.get(WAHAEvents.PRESENCE_UPDATE).switch(presenceUpdate$);
+    this.events2.get(BASIQAEvents.PRESENCE_UPDATE).switch(presenceUpdate$);
 
     //
     // Groups
@@ -2585,25 +2585,25 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       this.whatsapp,
       Events.GROUP_JOIN,
     );
-    this.events2.get(WAHAEvents.GROUP_JOIN).switch(groupJoin$); // v1
+    this.events2.get(BASIQAEvents.GROUP_JOIN).switch(groupJoin$); // v1
     const groupV2Join$ = groupJoin$.pipe(
       mergeMap((evt) =>
         ToGroupV2JoinEvent(this.whatsapp, this.getSessionMeInfo().id, evt),
       ),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.GROUP_V2_JOIN).switch(groupV2Join$);
+    this.events2.get(BASIQAEvents.GROUP_V2_JOIN).switch(groupV2Join$);
 
     const groupLeave$ = fromEvent<GroupNotification>(
       this.whatsapp,
       Events.GROUP_LEAVE,
     );
-    this.events2.get(WAHAEvents.GROUP_LEAVE).switch(groupLeave$); // v1
+    this.events2.get(BASIQAEvents.GROUP_LEAVE).switch(groupLeave$); // v1
     const groupV2Leave$ = groupLeave$.pipe(
       map((evt) => ToGroupV2LeaveEvent(this.getSessionMeInfo().id, evt)),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.GROUP_V2_LEAVE).switch(groupV2Leave$);
+    this.events2.get(BASIQAEvents.GROUP_V2_LEAVE).switch(groupV2Leave$);
 
     const groupAdminChanged$ = fromEvent(
       this.whatsapp,
@@ -2615,7 +2615,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       groupAdminChanged$,
     ).pipe(map(ToGroupV2ParticipantsEvent), filter(Boolean));
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS)
       .switch(groupV2Participants);
 
     const groupV2ParticipantsJoinRequest$ = fromEvent<GroupNotification>(
@@ -2623,7 +2623,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       Events.GROUP_MEMBERSHIP_REQUEST,
     ).pipe(map(ToGroupV2ParticipantsJoinRequestEvent), filter(Boolean));
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS_JOIN_REQUEST)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS_JOIN_REQUEST)
       .switch(groupV2ParticipantsJoinRequest$);
 
     const groupV2ParticipantsTag$ = fromEvent<WebJSGroupMemberTag>(
@@ -2634,7 +2634,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       map(ToGroupV2ParticipantsTagEvent),
     );
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS_TAG)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS_TAG)
       .switch(groupV2ParticipantsTag$);
 
     const groupUpdate$ = fromEvent<GroupNotification>(
@@ -2645,7 +2645,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
       mergeMap((evt) => ToGroupV2UpdateEvent(this.whatsapp, evt)),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.GROUP_V2_UPDATE).switch(groupV2Update$);
+    this.events2.get(BASIQAEvents.GROUP_V2_UPDATE).switch(groupV2Update$);
 
     //
     // Chats
@@ -2670,7 +2670,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.CHAT_ARCHIVE).switch(chatsArchived$);
+    this.events2.get(BASIQAEvents.CHAT_ARCHIVE).switch(chatsArchived$);
 
     //
     // Calls
@@ -2689,9 +2689,9 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.CALL_RECEIVED).switch(calls$);
+    this.events2.get(BASIQAEvents.CALL_RECEIVED).switch(calls$);
     this.events2
-      .get(WAHAEvents.CALL_REJECTED)
+      .get(BASIQAEvents.CALL_REJECTED)
       .switch(this.callRejected$.asObservable());
   }
 
@@ -2756,7 +2756,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
   ): Promise<WAMessageReaction> {
     if (this.lastQRDate) {
       // If it's timestamp before last qr - ignore it
-      // Fixes: https://github.com/devlikeapro/waha/issues/494
+      // Fixes: https://github.com/devlikeapro/basiqa/issues/494
       if (reaction.timestamp < this.lastQRDate.getTime() / 1000) {
         return null;
       }
@@ -2827,7 +2827,7 @@ export class WhatsappSessionWebJSCore extends WhatsappSession {
     const selectedOptions =
       vote?.selectedOptions?.map((option) => option?.name).filter(Boolean) ??
       [];
-    const pollVote: WAHAPollVote = {
+    const pollVote: BASIQAPollVote = {
       ...getDestination(voteKey, meId),
       selectedOptions: selectedOptions,
       timestamp: vote?.interractedAtTs,

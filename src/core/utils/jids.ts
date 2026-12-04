@@ -1,5 +1,5 @@
 import type { WAMessageKey } from '@adiwajshing/baileys';
-import { ensureSuffix } from '@waha/core/abc/session.abc';
+import { ensureSuffix } from '@basiqa/core/abc/session.abc';
 
 export function isJidNewsletter(jid: string) {
   return jid?.endsWith('@newsletter');

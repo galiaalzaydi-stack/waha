@@ -1,4 +1,4 @@
-import { GowsAuth } from '@waha/core/engines/gows/store/GowsAuth';
+import { GowsAuth } from '@basiqa/core/engines/gows/store/GowsAuth';
 
 export class GowsAuthSimple implements GowsAuth {
   private _address: string;

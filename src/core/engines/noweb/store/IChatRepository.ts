@@ -1,6 +1,6 @@
 import type { Chat } from '@adiwajshing/baileys';
-import { OverviewFilter } from '@waha/structures/chats.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { OverviewFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 export interface IChatRepository {
   getAll(): Promise<Chat[]>;

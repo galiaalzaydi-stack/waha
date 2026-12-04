@@ -1,5 +1,5 @@
-import { MessageSource } from '@waha/structures/responses.dto';
-import { SessionInfo } from '@waha/structures/sessions.dto';
+import { MessageSource } from '@basiqa/structures/responses.dto';
+import { SessionInfo } from '@basiqa/structures/sessions.dto';
 import {
   AsyncSeriesBailHook,
   AsyncSeriesHook,

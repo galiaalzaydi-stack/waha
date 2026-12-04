@@ -2,10 +2,10 @@ import {
   NotImplementedException,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { getEngineName } from '@waha/config';
-import { ProxyScheme } from '@waha/structures/enums.dto';
+import { getEngineName } from '@basiqa/config';
+import { ProxyScheme } from '@basiqa/structures/enums.dto';
 
-export const DOCS_URL = 'https://waha.devlike.pro/';
+export const DOCS_URL = 'https://basiqa.devlike.pro/';
 
 const engine = getEngineName();
 

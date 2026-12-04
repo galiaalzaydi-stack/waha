@@ -1,11 +1,11 @@
 import { Controller, UseGuards } from '@nestjs/common';
 import { ApiSecurity } from '@nestjs/swagger';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
-import { PhoneNumbersCacheController } from '@waha/apps/phone-numbers/api/PhoneNumbersCacheController';
-import { PhoneNumbersAppService } from '@waha/apps/phone-numbers/services/PhoneNumbersAppService';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { UniqueAppResolver } from '@basiqa/apps/app_sdk/services/UniqueAppResolver';
+import { PhoneNumbersCacheController } from '@basiqa/apps/phone-numbers/api/PhoneNumbersCacheController';
+import { PhoneNumbersAppService } from '@basiqa/apps/phone-numbers/services/PhoneNumbersAppService';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
 
 @ApiSecurity('api_key')
 @Controller('api/apps/phone-numbers/:session')

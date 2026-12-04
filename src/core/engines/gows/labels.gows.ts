@@ -1,7 +1,7 @@
-import { Label, LabelChatAssociation } from '@waha/structures/labels.dto';
+import { Label, LabelChatAssociation } from '@basiqa/structures/labels.dto';
 
 import * as gows from './types';
-import { toCusFormat } from '@waha/core/utils/jids';
+import { toCusFormat } from '@basiqa/core/utils/jids';
 
 /**
  * Converts a GOWS LabelEdit event to a Label DTO

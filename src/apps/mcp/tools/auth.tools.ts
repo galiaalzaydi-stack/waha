@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
 import {
   AuthPasskeyChallengeInput,
   AuthPasskeyConfirmationInput,
@@ -10,7 +10,7 @@ import {
   AuthQRInput,
   AuthRequestCodeInput,
   ScreenshotInput,
-} from '@waha/apps/mcp/tools/auth.zod';
+} from '@basiqa/apps/mcp/tools/auth.zod';
 
 function AuthContent(key: string | null): any {
   const open = key
@@ -26,7 +26,7 @@ If the user wants to open the QR code or screenshot in a browser, ${open}.
 }
 
 export class AuthTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 
@@ -110,7 +110,7 @@ export class AuthTools extends McpController {
       'Get the pending passkey (WebAuthn) challenge for a session in PASSKEY_REQUIRED status. ' +
       'Fails with 422 when nothing is pending. ' +
       'You cannot sign the challenge yourself - the assertion has to be produced by an authenticator ' +
-      'on the https://web.whatsapp.com origin (the WAHA browser extension, or the DevTools fallback). ' +
+      'on the https://web.whatsapp.com origin (the BASIQA browser extension, or the DevTools fallback). ' +
       'Hand the challenge to the user, then submit the result with auth-passkey-submit.',
     inputSchema: AuthPasskeyChallengeInput,
     annotations: {

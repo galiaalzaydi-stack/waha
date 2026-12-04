@@ -1,14 +1,14 @@
-import { safeJoin } from '@waha/utils/files';
+import { safeJoin } from '@basiqa/utils/files';
 import * as fs from 'fs/promises';
 import Knex from 'knex';
 import * as path from 'path';
 
 import { LocalStore } from './LocalStore';
-import { KNEX_SQLITE_CLIENT } from '@waha/core/env';
+import { KNEX_SQLITE_CLIENT } from '@basiqa/core/env';
 
 export class LocalStoreCore extends LocalStore {
   protected readonly baseDirectory: string =
-    process.env.WAHA_LOCAL_STORE_BASE_DIR || './.sessions';
+    process.env.BASIQA_LOCAL_STORE_BASE_DIR || './.sessions';
 
   private readonly namespace: string;
   private readonly sessionNamespace: string;
@@ -44,7 +44,7 @@ export class LocalStoreCore extends LocalStore {
   }
 
   /**
-   * Get the directory where the main WAHA database (SQLite) is stored
+   * Get the directory where the main BASIQA database (SQLite) is stored
    */
   getMainDirectory() {
     return safeJoin(this.baseDirectory, this.namespace);
@@ -69,7 +69,7 @@ export class LocalStoreCore extends LocalStore {
     return safeJoin(this.getEngineDirectory(), name);
   }
 
-  getWAHADatabase(): Knex.Knex {
+  getBASIQADatabase(): Knex.Knex {
     if (!this.knex) {
       throw new Error('Knex is not initialized, call LocalStore.init() first');
     }
@@ -78,7 +78,7 @@ export class LocalStoreCore extends LocalStore {
 
   buildKnex(): Knex.Knex {
     const mainDir = this.getMainDirectory();
-    const database = path.join(mainDir, 'waha.sqlite3');
+    const database = path.join(mainDir, 'basiqa.sqlite3');
     return Knex({
       client: KNEX_SQLITE_CLIENT,
       connection: { filename: database },

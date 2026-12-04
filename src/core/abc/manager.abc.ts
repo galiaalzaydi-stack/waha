@@ -4,28 +4,28 @@ import {
   OnApplicationBootstrap,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { IAppsService } from '@waha/apps/app_sdk/services/IAppsService';
-import { WhatsappConfigService } from '@waha/config.service';
+import { IAppsService } from '@basiqa/apps/app_sdk/services/IAppsService';
+import { WhatsappConfigService } from '@basiqa/config.service';
 import {
   EngineBootstrap,
   NoopEngineBootstrap,
-} from '@waha/core/abc/EngineBootstrap';
-import { GowsEngineConfigService } from '@waha/core/config/GowsEngineConfigService';
-import { GowsBootstrap } from '@waha/core/engines/gows/GowsBootstrap';
-import { ISessionMeRepository } from '@waha/core/storage/ISessionMeRepository';
-import { ISessionWorkerRepository } from '@waha/core/storage/ISessionWorkerRepository';
-import { IgnoreJidConfig } from '@waha/core/utils/jids';
-import { WAHAWebhook } from '@waha/structures/webhooks.dto';
-import { waitUntil } from '@waha/utils/promiseTimeout';
-import { VERSION } from '@waha/version';
+} from '@basiqa/core/abc/EngineBootstrap';
+import { GowsEngineConfigService } from '@basiqa/core/config/GowsEngineConfigService';
+import { GowsBootstrap } from '@basiqa/core/engines/gows/GowsBootstrap';
+import { ISessionMeRepository } from '@basiqa/core/storage/ISessionMeRepository';
+import { ISessionWorkerRepository } from '@basiqa/core/storage/ISessionWorkerRepository';
+import { IgnoreJidConfig } from '@basiqa/core/utils/jids';
+import { BASIQAWebhook } from '@basiqa/structures/webhooks.dto';
+import { waitUntil } from '@basiqa/utils/promiseTimeout';
+import { VERSION } from '@basiqa/version';
 import * as lodash from 'lodash';
 import { PinoLogger } from 'nestjs-pino';
 import { merge, Observable, of } from 'rxjs';
 
 import {
-  WAHAEngine,
-  WAHAEvents,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQASessionStatus,
 } from '../../structures/enums.dto';
 import {
   ProxyConfig,
@@ -37,7 +37,7 @@ import {
 import { ISessionAuthRepository } from '../storage/ISessionAuthRepository';
 import { ISessionConfigRepository } from '../storage/ISessionConfigRepository';
 import { WhatsappSession } from './session.abc';
-import { IApiKeyRepository } from '@waha/core/storage/IApiKeyRepository';
+import { IApiKeyRepository } from '@basiqa/core/storage/IApiKeyRepository';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const AsyncLock = require('async-lock');
@@ -90,17 +90,17 @@ export abstract class SessionManager
     return this.lock.acquire(name, fn);
   }
 
-  protected abstract getEngine(engine: WAHAEngine): typeof WhatsappSession;
+  protected abstract getEngine(engine: BASIQAEngine): typeof WhatsappSession;
 
   protected abstract get EngineClass(): typeof WhatsappSession;
 
-  public getSessionEvent(session: string, event: WAHAEvents): Observable<any> {
+  public getSessionEvent(session: string, event: BASIQAEvents): Observable<any> {
     return of();
   }
 
   public getSessionEvents(
     session: string,
-    events: WAHAEvents[],
+    events: BASIQAEvents[],
   ): Observable<any> {
     return merge(
       ...events.map((event) => this.getSessionEvent(session, event)),
@@ -165,7 +165,7 @@ export abstract class SessionManager
   }
 
   async getWorkingSession(sessionName: string): Promise<WhatsappSession> {
-    return this.waitUntilStatus(sessionName, [WAHASessionStatus.WORKING]);
+    return this.waitUntilStatus(sessionName, [BASIQASessionStatus.WORKING]);
   }
 
   /**
@@ -173,7 +173,7 @@ export abstract class SessionManager
    */
   async waitUntilStatus(
     sessionName: string,
-    expected: WAHASessionStatus[],
+    expected: BASIQASessionStatus[],
   ): Promise<WhatsappSession> {
     if (!sessionName) {
       throw new UnprocessableEntityException({
@@ -233,9 +233,9 @@ export abstract class SessionManager
     return;
   }
 
-  protected getEngineBootstrap(engine: WAHAEngine): EngineBootstrap {
+  protected getEngineBootstrap(engine: BASIQAEngine): EngineBootstrap {
     const logger = this.log.logger.child({ engine: engine.toLowerCase() });
-    if (engine === WAHAEngine.GOWS) {
+    if (engine === BASIQAEngine.GOWS) {
       const config = this.gowsConfigService.getBootstrapConfig();
       return new GowsBootstrap(logger, config);
     }
@@ -250,10 +250,10 @@ export abstract class SessionManager
 }
 
 export function populateSessionInfo(
-  event: WAHAEvents,
+  event: BASIQAEvents,
   session: WhatsappSession,
 ) {
-  return (payload: any): WAHAWebhook => {
+  return (payload: any): BASIQAWebhook => {
     const id = payload._eventId;
     const timestampMs = payload._timestampMs;
     const data = { ...payload };

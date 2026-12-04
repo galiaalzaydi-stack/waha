@@ -3,7 +3,7 @@ import { IsString, Matches, MaxLength } from 'class-validator';
 
 // Affect almost all Databases - Sqlite, MongoDB, Postgres.
 const DB_NAME_LIMIT = 64;
-const DB_NAME_MAX_PREFIX_LEN = 'waha_noweb'.length;
+const DB_NAME_MAX_PREFIX_LEN = 'basiqa_noweb'.length;
 
 export function SessionName() {
   return applyDecorators(

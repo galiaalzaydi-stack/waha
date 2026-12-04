@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { SessionRuntimeInfoPlugin } from '@waha/modules/waha-session-runtime-info/SessionRuntimeInfoPlugin';
-import { SessionPluginsProvider } from '@waha/plugins/SessionPluginsService';
+import type { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { SessionRuntimeInfoPlugin } from '@basiqa/modules/basiqa-session-runtime-info/SessionRuntimeInfoPlugin';
+import { SessionPluginsProvider } from '@basiqa/plugins/SessionPluginsService';
 
 @Injectable()
 export class SessionRuntimeInfoPluginsProvider

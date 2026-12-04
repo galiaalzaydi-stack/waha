@@ -1,9 +1,9 @@
 import * as lodash from 'lodash';
-import { QueueManager } from '@waha/apps/chatwoot/services/QueueManager';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
-import { QueueRegistry } from '@waha/apps/chatwoot/services/QueueRegistry';
-import { QueueNameRepr } from '@waha/apps/app_sdk/JobUtils';
+import { QueueManager } from '@basiqa/apps/chatwoot/services/QueueManager';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
+import { QueueRegistry } from '@basiqa/apps/chatwoot/services/QueueRegistry';
+import { QueueNameRepr } from '@basiqa/apps/app_sdk/JobUtils';
 
 export interface QueueCommandContext {
   queues: {

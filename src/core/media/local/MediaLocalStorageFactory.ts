@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { IMediaStorage } from '@waha/core/media/IMediaStorage';
-import { MediaLocalStorage } from '@waha/core/media/local/MediaLocalStorage';
-import { MediaLocalStorageConfig } from '@waha/core/media/local/MediaLocalStorageConfig';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
+import { IMediaStorage } from '@basiqa/core/media/IMediaStorage';
+import { MediaLocalStorage } from '@basiqa/core/media/local/MediaLocalStorage';
+import { MediaLocalStorageConfig } from '@basiqa/core/media/local/MediaLocalStorageConfig';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
 import { Logger } from 'pino';
 
 @Injectable()

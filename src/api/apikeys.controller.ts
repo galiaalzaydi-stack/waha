@@ -10,18 +10,18 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { Action } from '@waha/core/auth/casl.types';
-import { CanServer, CanSession, FromBody } from '@waha/core/auth/policies';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { ApiKeyService } from '@waha/core/services/ApiKeyService';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { Action } from '@basiqa/core/auth/casl.types';
+import { CanServer, CanSession, FromBody } from '@basiqa/core/auth/policies';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { ApiKeyService } from '@basiqa/core/services/ApiKeyService';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   ApiKeyDTO,
   ApiKeyRequest,
   ScopedApiKeyRequest,
-} from '@waha/structures/apikeys.dto';
+} from '@basiqa/structures/apikeys.dto';
 
 @ApiSecurity('api_key')
 @Controller('api/keys')
@@ -37,7 +37,7 @@ export class ApiKeysController {
 
   @Post('/')
   @ApiOperation({ summary: 'Create a new API key' })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async create(@Body() body: ApiKeyRequest): Promise<ApiKeyDTO> {
     return this.service.create(body);
   }
@@ -53,7 +53,7 @@ export class ApiKeysController {
     summary: 'Create or get a media-download-only API key for a session',
   })
   @CheckPolicies(CanSession(Action.Read, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async media(@Body() body: ScopedApiKeyRequest): Promise<ApiKeyDTO> {
     return this.service.createOrGetMediaKey(body.session);
   }
@@ -63,14 +63,14 @@ export class ApiKeysController {
     summary: 'Create or get a control-only API key for a session',
   })
   @CheckPolicies(CanSession(Action.Control, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async control(@Body() body: ScopedApiKeyRequest): Promise<ApiKeyDTO> {
     return this.service.createOrGetControlKey(body.session);
   }
 
   @Put('/:id')
   @ApiOperation({ summary: 'Update an API key' })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async update(
     @Param('id') id: string,
     @Body() body: ApiKeyRequest,

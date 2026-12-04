@@ -1,5 +1,5 @@
 import { UnprocessableEntityException } from '@nestjs/common';
-import { PhoneNumbersAppService } from '@waha/apps/phone-numbers/services/PhoneNumbersAppService';
+import { PhoneNumbersAppService } from '@basiqa/apps/phone-numbers/services/PhoneNumbersAppService';
 
 describe('PhoneNumbersAppService.validate', () => {
   const service = new PhoneNumbersAppService(null as any);

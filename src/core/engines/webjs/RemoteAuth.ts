@@ -1,5 +1,5 @@
-import { sleep } from '@waha/utils/promiseTimeout';
-import { SinglePeriodicJobRunner } from '@waha/utils/SinglePeriodicJobRunner';
+import { sleep } from '@basiqa/utils/promiseTimeout';
+import { SinglePeriodicJobRunner } from '@basiqa/utils/SinglePeriodicJobRunner';
 import * as path from 'path';
 import pino, { Logger } from 'pino';
 import { AuthStrategy, Client, Events, Store } from 'whatsapp-web.js';

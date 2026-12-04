@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
 import {
   DeleteStatusInput,
   ImageStatusInput,
@@ -9,14 +9,14 @@ import {
   TextStatusInput,
   VideoStatusInput,
   VoiceStatusInput,
-} from '@waha/apps/mcp/tools/status.zod';
+} from '@basiqa/apps/mcp/tools/status.zod';
 
 const FileNote =
   'Use file.url for remote HTTP/HTTPS URLs. ' +
   'For local file paths - encode as base64 and pass via file.data instead.';
 
 export class StatusTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 

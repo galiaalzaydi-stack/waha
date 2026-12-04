@@ -1,4 +1,4 @@
-import type { WhatsappSession } from '@waha/core/abc/session.abc';
+import type { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import { Logger } from 'pino';
 
 /**

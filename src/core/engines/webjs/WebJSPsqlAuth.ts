@@ -1,5 +1,5 @@
 import { sleep } from '@nestjs/terminus/dist/utils';
-import { PsqlFileRepository } from '@waha/core/storage/psql/PsqlFileRepository';
+import { PsqlFileRepository } from '@basiqa/core/storage/psql/PsqlFileRepository';
 import Knex from 'knex';
 import { Logger } from 'pino';
 import { Store } from 'whatsapp-web.js';

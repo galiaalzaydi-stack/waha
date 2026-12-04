@@ -1,6 +1,6 @@
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { CallsAppService } from '@waha/apps/calls/services/CallsAppService';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { CallsAppService } from '@basiqa/apps/calls/services/CallsAppService';
 
 const CallsAppModule: AppModule = {
   name: AppName.calls,

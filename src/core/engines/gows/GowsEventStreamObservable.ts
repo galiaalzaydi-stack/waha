@@ -1,8 +1,8 @@
 import * as grpc from '@grpc/grpc-js';
-import { rand } from '@waha/core/auth/config';
-import { messages } from '@waha/core/engines/gows/grpc/gows';
-import { EnginePayload } from '@waha/structures/webhooks.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
+import { rand } from '@basiqa/core/auth/config';
+import { messages } from '@basiqa/core/engines/gows/grpc/gows';
+import { EnginePayload } from '@basiqa/structures/webhooks.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { Logger } from 'pino';
 import { Observable } from 'rxjs';
 

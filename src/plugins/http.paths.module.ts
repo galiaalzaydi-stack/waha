@@ -2,7 +2,7 @@ import { Inject, Module, Type } from '@nestjs/common';
 import {
   HttpPathContribution,
   HttpPathsService,
-} from '@waha/plugins/HttpPathsService';
+} from '@basiqa/plugins/HttpPathsService';
 
 @Module({
   providers: [HttpPathsService],

@@ -1,52 +1,52 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { EventData } from '@waha/apps/chatwoot/consumers/types';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { EventData } from '@basiqa/apps/chatwoot/consumers/types';
 import {
   ChatWootMessagePartial,
-  ChatWootWAHABaseConsumer,
+  ChatWootBASIQABaseConsumer,
   IMessageInfo,
   MessageBaseHandler,
-} from '@waha/apps/chatwoot/consumers/waha/base';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { WAHAEvents } from '@waha/structures/enums.dto';
+} from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
 import {
-  WAHAWebhookMessageEdited,
+  BASIQAWebhookMessageEdited,
   WAMessageEditedBody,
-} from '@waha/structures/webhooks.dto';
+} from '@basiqa/structures/webhooks.dto';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
-import { WAHASessionAPI } from '../../../app_sdk/waha/WAHASelf';
+import { BASIQASessionAPI } from '../../../app_sdk/basiqa/BASIQASelf';
 import {
   MessageEdited,
   MessageToChatWootConverter,
   resolveProtoMessage,
-} from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
+} from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
 
-@Processor(QueueName.WAHA_MESSAGE_EDITED, { concurrency: JOB_CONCURRENCY })
-export class WAHAMessageEditedConsumer extends ChatWootWAHABaseConsumer {
+@Processor(QueueName.BASIQA_MESSAGE_EDITED, { concurrency: JOB_CONCURRENCY })
+export class BASIQAMessageEditedConsumer extends ChatWootBASIQABaseConsumer {
   constructor(
     protected readonly manager: SessionManager,
     log: PinoLogger,
     rmutex: RMutexService,
   ) {
-    super(manager, log, rmutex, 'WAHAMessageEditedConsumer');
+    super(manager, log, rmutex, 'BASIQAMessageEditedConsumer');
   }
 
-  GetChatId(event: WAHAWebhookMessageEdited): string {
+  GetChatId(event: BASIQAWebhookMessageEdited): string {
     return EngineHelper.ChatID(event.payload);
   }
 
   async Process(
-    job: Job<EventData, any, WAHAEvents>,
+    job: Job<EventData, any, BASIQAEvents>,
     info: IMessageInfo,
   ): Promise<any> {
     const container = await this.DIContainer(job, job.data.app);
-    const event: WAHAWebhookMessageEdited = job.data.event as any;
-    const session = new WAHASessionAPI(event.session, container.WAHASelf());
+    const event: BASIQAWebhookMessageEdited = job.data.event as any;
+    const session = new BASIQASessionAPI(event.session, container.BASIQASelf());
     const handler = new MessageEditedHandler(
       job,
       container.MessageMappingService(),
@@ -55,7 +55,7 @@ export class WAHAMessageEditedConsumer extends ChatWootWAHABaseConsumer {
       info,
       session,
       container.Locale(),
-      container.WAHASelf(),
+      container.BASIQASelf(),
       container.OutgoingMode(),
     );
     return await handler.handle(event.payload);

@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   PasskeyAssertionRequest,
   RequestCodeRequest,
-} from '@waha/structures/auth.dto';
+} from '@basiqa/structures/auth.dto';
 
 export const AuthQRInput = z.object({
   session: z.string(),

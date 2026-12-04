@@ -1,7 +1,7 @@
 import {
   ISessionWorkerRepository,
   SessionWorkerInfo,
-} from '@waha/core/storage/ISessionWorkerRepository';
+} from '@basiqa/core/storage/ISessionWorkerRepository';
 import { Collection } from 'mongodb';
 
 import { MongoStore } from './MongoStore';

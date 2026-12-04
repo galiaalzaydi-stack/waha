@@ -1,7 +1,7 @@
 import type { GroupMetadata } from '@adiwajshing/baileys/lib/Types/GroupMetadata';
-import { IGroupRepository } from '@waha/core/engines/noweb/store/IGroupRepository';
-import { NowebGroupsSchema } from '@waha/core/engines/noweb/store/schemas';
-import { KnexPaginator } from '@waha/utils/Paginator';
+import { IGroupRepository } from '@basiqa/core/engines/noweb/store/IGroupRepository';
+import { NowebGroupsSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { KnexPaginator } from '@basiqa/utils/Paginator';
 
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';
 

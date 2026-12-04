@@ -5,12 +5,12 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import { Action } from '@waha/core/auth/casl.types';
-import { CanSession } from '@waha/core/auth/policies';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { ProxyService } from '@waha/core/proxy/proxy.service';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+import { Action } from '@basiqa/core/auth/casl.types';
+import { CanSession } from '@basiqa/core/auth/policies';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { ProxyService } from '@basiqa/core/proxy/proxy.service';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   ProxyConnectRequest,
   ProxyConnectResult,
@@ -23,7 +23,7 @@ import {
   ProxySource,
   ProxyWebSocketRequest,
   ProxyWebSocketResult,
-} from '@waha/structures/proxy.dto';
+} from '@basiqa/structures/proxy.dto';
 
 @ApiSecurity('api_key')
 @Controller('api/proxy')
@@ -39,7 +39,7 @@ export class ProxyController {
     description: 'Shows the proxy URL, without credentials.',
   })
   @ApiOkResponse({ type: ProxyInfo })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   info(@Body() request: ProxyRequest): ProxyInfo {
     return this.proxyService.info(request.proxy, ProxySource.REQUEST);
   }
@@ -50,7 +50,7 @@ export class ProxyController {
     description: 'Connects to the proxy server to confirm it is reachable.',
   })
   @ApiOkResponse({ type: ProxyConnectResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   connect(@Body() request: ProxyConnectRequest): Promise<ProxyConnectResult> {
     return this.proxyService.connect(request.proxy, request);
   }
@@ -63,7 +63,7 @@ export class ProxyController {
       'Confirms the proxy accepts the credentials and reaches the internet.',
   })
   @ApiOkResponse({ type: ProxyHttpResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   http(@Body() request: ProxyHttpRequest): Promise<ProxyHttpResult> {
     return this.proxyService.http(request.proxy, request);
   }
@@ -74,7 +74,7 @@ export class ProxyController {
     description: 'Reads the IP address the internet sees behind the proxy.',
   })
   @ApiOkResponse({ type: ProxyExitIpResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   exitIp(@Body() request: ProxyExitIpRequest): Promise<ProxyExitIpResult> {
     return this.proxyService.exitIp(request.proxy, request);
   }
@@ -87,7 +87,7 @@ export class ProxyController {
       'Catches proxies that drop long-lived connections.',
   })
   @ApiOkResponse({ type: ProxyWebSocketResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   websocket(
     @Body() request: ProxyWebSocketRequest,
   ): Promise<ProxyWebSocketResult> {

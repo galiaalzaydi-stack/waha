@@ -3,11 +3,11 @@ locale.name: '🇮🇩 Bahasa Indonesia (Indonesian)'
 
 # Kode locale dasar - harus berupa locale BCP 47 yang valid
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA menggunakannya untuk format angka, mata uang, dan tanggal/waktu
+# BASIQA menggunakannya untuk format angka, mata uang, dan tanggal/waktu
 locale.base: 'id-ID'
 
 app.inbox.contact.name: 'Integrasi WhatsApp'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "opsi" dari date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ Akun berhasil tidak diotorisasi!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **Versi Baru Tersedia!**
 
   Versi saat ini: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _Untuk menonaktifkan notifikasi ini, kirim_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **Dukung WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **Dukung BASIQA!**
 
-  Anda menggunakan versi **WAHA Core** gratis. Jika Anda merasa proyek ini bermanfaat, harap pertimbangkan untuk mendukung pengembangannya.
+  Anda menggunakan versi **BASIQA Core** gratis. Jika Anda merasa proyek ini bermanfaat, harap pertimbangkan untuk mendukung pengembangannya.
 
   Dukungan Anda adalah satu-satunya cara kami dapat terus bekerja pada pembaruan, perbaikan, dan fitur baru.
 

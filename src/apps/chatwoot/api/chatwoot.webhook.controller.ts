@@ -6,14 +6,14 @@ import {
   Post,
 } from '@nestjs/common';
 import { ApiOperation } from '@nestjs/swagger';
-import { IsCommandsChat } from '@waha/apps/chatwoot/client/ids';
-import { EventName, MessageType } from '@waha/apps/chatwoot/client/types';
-import { InboxData } from '@waha/apps/chatwoot/consumers/types';
-import { ChatWootQueueService } from '@waha/apps/chatwoot/services/ChatWootQueueService';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { AppRepository } from '@waha/apps/app_sdk/storage/AppRepository';
-import { CommandPrefix } from '@waha/apps/chatwoot/cli';
-import { IsExternalEcho } from '@waha/apps/chatwoot/api/webhook.guards';
+import { IsCommandsChat } from '@basiqa/apps/chatwoot/client/ids';
+import { EventName, MessageType } from '@basiqa/apps/chatwoot/client/types';
+import { InboxData } from '@basiqa/apps/chatwoot/consumers/types';
+import { ChatWootQueueService } from '@basiqa/apps/chatwoot/services/ChatWootQueueService';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { AppRepository } from '@basiqa/apps/app_sdk/storage/AppRepository';
+import { CommandPrefix } from '@basiqa/apps/chatwoot/cli';
+import { IsExternalEcho } from '@basiqa/apps/chatwoot/api/webhook.guards';
 
 @Controller('webhooks/chatwoot/')
 export class ChatwootWebhookController {
@@ -68,7 +68,7 @@ export class ChatwootWebhookController {
     };
 
     // Skip if app is disabled or does not exist
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const app = await repo.findEnabledAppById(id);
     if (!app || app.session !== session) {

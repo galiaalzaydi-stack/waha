@@ -1,9 +1,9 @@
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { MessageStatus } from '@waha/apps/chatwoot/client/types';
-import { MessageMappingService } from '@waha/apps/chatwoot/storage/MessageMappingService';
-import { WhatsAppAckRepository } from '@waha/apps/chatwoot/storage/WhatsAppAckRepository';
-import { ChatwootMessage } from '@waha/apps/chatwoot/storage/types';
-import { WAMessageAck } from '@waha/structures/enums.dto';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { MessageStatus } from '@basiqa/apps/chatwoot/client/types';
+import { MessageMappingService } from '@basiqa/apps/chatwoot/storage/MessageMappingService';
+import { WhatsAppAckRepository } from '@basiqa/apps/chatwoot/storage/WhatsAppAckRepository';
+import { ChatwootMessage } from '@basiqa/apps/chatwoot/storage/types';
+import { WAMessageAck } from '@basiqa/structures/enums.dto';
 
 export type ChatwootMessageStatusKey = Pick<
   ChatwootMessage,

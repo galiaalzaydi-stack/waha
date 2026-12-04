@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { SessionRuntimeInfoPluginsProvider } from '@waha/modules/waha-session-runtime-info/session-runtime-info.plugins';
-import { SessionPluginsModule } from '@waha/plugins/session.plugins.module';
-import { SessionPluginsService } from '@waha/plugins/SessionPluginsService';
+import { SessionRuntimeInfoPluginsProvider } from '@basiqa/modules/basiqa-session-runtime-info/session-runtime-info.plugins';
+import { SessionPluginsModule } from '@basiqa/plugins/session.plugins.module';
+import { SessionPluginsService } from '@basiqa/plugins/SessionPluginsService';
 
 @Module({
   imports: [SessionPluginsModule],

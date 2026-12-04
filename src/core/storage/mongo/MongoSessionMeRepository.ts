@@ -1,5 +1,5 @@
-import { ISessionMeRepository } from '@waha/core/storage/ISessionMeRepository';
-import { MeInfo, SessionConfig } from '@waha/structures/sessions.dto';
+import { ISessionMeRepository } from '@basiqa/core/storage/ISessionMeRepository';
+import { MeInfo, SessionConfig } from '@basiqa/structures/sessions.dto';
 import { Collection } from 'mongodb';
 
 import { MongoStore } from './MongoStore';

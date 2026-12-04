@@ -3,11 +3,11 @@ locale.name: '🇮🇷 فارسی (Persian)'
 
 # کد محلی پایه - باید یک محلی معتبر BCP 47 باشد
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA از آن برای نمایش اعداد، ارز و تاریخ/زمان استفاده می‌کند
+# BASIQA از آن برای نمایش اعداد، ارز و تاریخ/زمان استفاده می‌کند
 locale.base: 'fa-IR'
 
 app.inbox.contact.name: 'ادغام واتساپ'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # گزینه‌های "options" از date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ حساب با موفقیت غیرمجاز شد!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **نسخه جدید در دسترس است!**
 
   نسخه فعلی: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _برای غیرفعال کردن این اعلان‌ها، ارسال کنید_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **از WAHA پشتیبانی کنید!**
+basiqa.core.version.used: |-
+  ❤️ **از BASIQA پشتیبانی کنید!**
 
-  شما از نسخه رایگان **WAHA Core** استفاده می‌کنید. اگر این پروژه را مفید می‌دانید، لطفاً حمایت از توسعه آن را در نظر بگیرید.
+  شما از نسخه رایگان **BASIQA Core** استفاده می‌کنید. اگر این پروژه را مفید می‌دانید، لطفاً حمایت از توسعه آن را در نظر بگیرید.
 
   حمایت شما تنها راهی است که ما می‌توانیم به کار بر روی به‌روزرسانی‌ها، رفع اشکالات و ویژگی‌های جدید ادامه دهیم.
 

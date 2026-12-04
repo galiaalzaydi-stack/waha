@@ -1,7 +1,7 @@
 import * as path from 'node:path';
 
 import { Knex } from 'knex';
-import { AppRuntimeConfig } from '@waha/apps/app_sdk/apps/AppRuntime';
+import { AppRuntimeConfig } from '@basiqa/apps/app_sdk/apps/AppRuntime';
 
 function migrateSDK(knex: Knex): Promise<any> {
   const config = {

@@ -1,4 +1,4 @@
-import { Schema } from '@waha/core/storage/Schema';
+import { Schema } from '@basiqa/core/storage/Schema';
 import Knex from 'knex';
 
 export class Sqlite3SchemaValidation {

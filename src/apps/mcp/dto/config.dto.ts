@@ -6,7 +6,7 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import { SessionActionsDTO } from '@waha/structures/apikeys.dto';
+import { SessionActionsDTO } from '@basiqa/structures/apikeys.dto';
 
 export class McpAppConfig {
   @ApiProperty({

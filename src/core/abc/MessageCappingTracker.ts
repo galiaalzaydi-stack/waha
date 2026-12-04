@@ -1,4 +1,4 @@
-import { MessageCappingData } from '@waha/structures/sessions.dto';
+import { MessageCappingData } from '@basiqa/structures/sessions.dto';
 import * as lodash from 'lodash';
 import { Logger } from 'pino';
 import { Observable, Subject } from 'rxjs';

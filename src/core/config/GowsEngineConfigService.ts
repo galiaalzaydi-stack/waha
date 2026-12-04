@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { WhatsappConfigService } from '@waha/config.service';
-import { BootstrapConfig } from '@waha/core/engines/gows/GowsBootstrap';
-import { GowsConfig } from '@waha/core/engines/gows/session.gows.core';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { BootstrapConfig } from '@basiqa/core/engines/gows/GowsBootstrap';
+import { GowsConfig } from '@basiqa/core/engines/gows/session.gows.core';
 
 @Injectable()
 export class GowsEngineConfigService {
@@ -13,14 +13,14 @@ export class GowsEngineConfigService {
 
   getBootstrapConfig(): BootstrapConfig {
     return {
-      path: this.configService.get('WAHA_GOWS_PATH'),
+      path: this.configService.get('BASIQA_GOWS_PATH'),
       socket: this.getSocket(),
       pprof: this.whatsappConfigService.debugModeEnabled,
     };
   }
 
   getSocket() {
-    return this.configService.get('WAHA_GOWS_SOCKET', '/tmp/gows.sock');
+    return this.configService.get('BASIQA_GOWS_SOCKET', '/tmp/gows.sock');
   }
 
   getConfig(): GowsConfig {

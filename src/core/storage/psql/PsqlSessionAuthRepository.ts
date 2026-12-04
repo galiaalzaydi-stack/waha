@@ -1,5 +1,5 @@
-import { ISessionAuthRepository } from '@waha/core/storage/ISessionAuthRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+import { ISessionAuthRepository } from '@basiqa/core/storage/ISessionAuthRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 
 export class PsqlSessionAuthRepository implements ISessionAuthRepository {
   constructor(private store: PsqlStore) {}

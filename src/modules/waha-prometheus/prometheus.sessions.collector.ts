@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { SessionManager } from '@waha/core/abc/manager.abc';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
 import {
   SessionCountRow,
-  WahaMetrics,
-} from '@waha/modules/waha-prometheus/prometheus.metrics';
-import { getEngineName } from '@waha/version';
+  BasiqaMetrics,
+} from '@basiqa/modules/basiqa-prometheus/prometheus.metrics';
+import { getEngineName } from '@basiqa/version';
 
 @Injectable()
 export class SessionMetricsCollector {
@@ -13,7 +13,7 @@ export class SessionMetricsCollector {
 
   constructor(
     private moduleRef: ModuleRef,
-    private metrics: WahaMetrics,
+    private metrics: BasiqaMetrics,
   ) {}
 
   private getManager(): SessionManager {

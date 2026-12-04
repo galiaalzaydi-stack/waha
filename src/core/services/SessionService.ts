@@ -3,10 +3,10 @@ import { UnprocessableEntityException } from '@nestjs/common/exceptions/unproces
 import {
   AppsService,
   IAppsService,
-} from '@waha/apps/app_sdk/services/IAppsService';
-import { generatePrefixedId } from '@waha/utils/ids';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+} from '@basiqa/apps/app_sdk/services/IAppsService';
+import { generatePrefixedId } from '@basiqa/utils/ids';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import {
   MeInfo,
   SessionCreateRequest,
@@ -14,7 +14,7 @@ import {
   SessionInfo,
   SessionLogoutRequest,
   SessionUpdateRequest,
-} from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/sessions.dto';
 
 @Injectable()
 export class SessionService {

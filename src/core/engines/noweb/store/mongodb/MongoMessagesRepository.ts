@@ -1,7 +1,7 @@
-import { ALL_JID } from '@waha/core/engines/noweb/session.noweb.core';
-import { AckToStatus } from '@waha/core/utils/acks';
-import { GetChatMessagesFilter } from '@waha/structures/chats.dto';
-import { PaginationParams, SortOrder } from '@waha/structures/pagination.dto';
+import { ALL_JID } from '@basiqa/core/engines/noweb/session.noweb.core';
+import { AckToStatus } from '@basiqa/core/utils/acks';
+import { GetChatMessagesFilter } from '@basiqa/structures/chats.dto';
+import { PaginationParams, SortOrder } from '@basiqa/structures/pagination.dto';
 import { FindCursor } from 'mongodb';
 
 import { IMessagesRepository } from '../../../../../core/engines/noweb/store/IMessagesRepository';

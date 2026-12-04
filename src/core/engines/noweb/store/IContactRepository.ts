@@ -1,5 +1,5 @@
 import type { Contact } from '@adiwajshing/baileys';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 export interface IContactRepository {
   getAll(pagination?: PaginationParams): Promise<Contact[]>;

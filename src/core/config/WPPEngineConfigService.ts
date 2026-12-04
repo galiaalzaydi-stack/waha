@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { WPPConfig } from '@waha/core/engines/wpp/WppConfig';
+import { WPPConfig } from '@basiqa/core/engines/wpp/WppConfig';
 
 @Injectable()
 export class WPPEngineConfigService {
@@ -8,12 +8,12 @@ export class WPPEngineConfigService {
 
   getConfig(): WPPConfig {
     let webVersion = this.configService.get<string>(
-      'WAHA_WPP_WEB_VERSION',
+      'BASIQA_WPP_WEB_VERSION',
       undefined,
     );
     if (!webVersion) {
       webVersion = this.configService.get<string>(
-        'WAHA_WEBJS_WEB_VERSION',
+        'BASIQA_WEBJS_WEB_VERSION',
         undefined,
       );
     }
@@ -24,9 +24,9 @@ export class WPPEngineConfigService {
   }
 
   getPuppeterArgs(): string[] {
-    let args = this.configService.get<string>('WAHA_WPP_PUPPETER_ARGS', '');
+    let args = this.configService.get<string>('BASIQA_WPP_PUPPETER_ARGS', '');
     if (!args) {
-      args = this.configService.get<string>('WAHA_WEBJS_PUPPETER_ARGS', '');
+      args = this.configService.get<string>('BASIQA_WEBJS_PUPPETER_ARGS', '');
     }
     return args
       .split(' ')

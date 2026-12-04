@@ -9,25 +9,25 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { CountResponse } from '@waha/structures/base.dto';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { CountResponse } from '@basiqa/structures/base.dto';
 import {
   LidsListQueryParams,
   LidToPhoneNumber,
-} from '@waha/structures/lids.dto';
-import { PaginationParams, SortOrder } from '@waha/structures/pagination.dto';
+} from '@basiqa/structures/lids.dto';
+import { PaginationParams, SortOrder } from '@basiqa/structures/pagination.dto';
 
 import { SessionManager } from '../core/abc/manager.abc';
-import { isLidUser } from '@waha/core/utils/jids';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { isLidUser } from '@basiqa/core/utils/jids';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/lids')

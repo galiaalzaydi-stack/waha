@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { HealthCheckResult, HealthCheckService } from '@nestjs/terminus';
 import type { HealthIndicatorFunction } from '@nestjs/terminus/dist/health-indicator';
-import { MediaLocalStorageConfig } from '@waha/core/media/local/MediaLocalStorageConfig';
+import { MediaLocalStorageConfig } from '@basiqa/core/media/local/MediaLocalStorageConfig';
 import * as path from 'path';
 
 import { WhatsappConfigService } from '../../config.service';
 import { SessionManager } from '../abc/manager.abc';
-import { WAHAHealthCheckService } from '../abc/WAHAHealthCheckService';
+import { BASIQAHealthCheckService } from '../abc/BASIQAHealthCheckService';
 import { LocalStore } from '../storage/LocalStore';
 import { MongoStore } from '../storage/mongo/MongoStore';
 import { CheckFreeDiskSpaceIndicator } from './CheckFreeDiskSpaceIndicator';
@@ -15,7 +15,7 @@ import { MongoStoreHealthIndicator } from './MongoStoreHealthIndicator';
 const MB = 1024 * 1024;
 
 @Injectable()
-export class WAHAHealthCheckServiceCore extends WAHAHealthCheckService {
+export class BASIQAHealthCheckServiceCore extends BASIQAHealthCheckService {
   constructor(
     protected sessionManager: SessionManager,
     protected health: HealthCheckService,

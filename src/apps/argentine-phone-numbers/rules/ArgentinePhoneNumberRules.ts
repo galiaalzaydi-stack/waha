@@ -1,5 +1,5 @@
-import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
-import { RegexpPhoneNumberRule } from '@waha/apps/phone-numbers/rules/RegexpPhoneNumberRule';
+import { PhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
+import { RegexpPhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/RegexpPhoneNumberRule';
 
 /**
  * Argentina: mobiles have a 9 after the country code, callers send either form - check the supplied one first.

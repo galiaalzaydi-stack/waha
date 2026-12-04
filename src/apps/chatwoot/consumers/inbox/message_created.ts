@@ -1,44 +1,44 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { MessageAttachment } from '@waha/apps/chatwoot/client/types';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { MessageAttachment } from '@basiqa/apps/chatwoot/client/types';
 import {
   ChatWootInboxMessageConsumer,
   LookupAndCheckChatId,
-} from '@waha/apps/chatwoot/consumers/inbox/base';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
+} from '@basiqa/apps/chatwoot/consumers/inbox/base';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import {
   ChatwootMessage,
   MessageMapping,
   MessageMappingService,
-} from '@waha/apps/chatwoot/storage';
-import { MarkdownToWhatsApp } from '@waha/apps/chatwoot/messages/to/whatsapp/markdown';
-import { parseMentionsFromText } from '@waha/apps/chatwoot/messages/to/whatsapp/mentions';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+} from '@basiqa/apps/chatwoot/storage';
+import { MarkdownToWhatsApp } from '@basiqa/apps/chatwoot/messages/to/whatsapp/markdown';
+import { parseMentionsFromText } from '@basiqa/apps/chatwoot/messages/to/whatsapp/mentions';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import {
   MessageFileRequest,
   MessageImageRequest,
   MessageTextRequest,
   MessageVideoRequest,
   MessageVoiceRequest,
-} from '@waha/structures/chatting.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
+} from '@basiqa/structures/chatting.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
 import { SerializeWhatsAppKey } from '../../client/ids';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 import {
   ChatWootConfig,
   LinkPreview,
-} from '@waha/apps/chatwoot/dto/config.dto';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { isJidGroup } from '@waha/core/utils/jids';
-import { MessageStatusService } from '@waha/apps/chatwoot/services/MessageStatusService';
+} from '@basiqa/apps/chatwoot/dto/config.dto';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { isJidGroup } from '@basiqa/core/utils/jids';
+import { MessageStatusService } from '@basiqa/apps/chatwoot/services/MessageStatusService';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const mime = require('mime-types');
@@ -58,8 +58,8 @@ export class ChatWootInboxMessageCreatedConsumer extends ChatWootInboxMessageCon
   }
 
   protected async Process(container: DIContainer, body, job: Job) {
-    const waha = container.WAHASelf();
-    const session = new WAHASessionAPI(job.data.session, waha);
+    const basiqa = container.BASIQASelf();
+    const session = new BASIQASessionAPI(job.data.session, basiqa);
     const handler = new MessageHandler(
       container.MessageMappingService(),
       container.Logger(),
@@ -76,7 +76,7 @@ export class MessageHandler {
   constructor(
     private mappingService: MessageMappingService,
     private logger: ILogger,
-    private session: WAHASessionAPI,
+    private session: BASIQASessionAPI,
     private config: ChatWootConfig,
     private l: Locale,
     private statusService: MessageStatusService,

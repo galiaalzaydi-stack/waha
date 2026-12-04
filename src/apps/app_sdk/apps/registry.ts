@@ -1,13 +1,13 @@
-import ArgentinePhoneNumbersAppModule from '@waha/apps/argentine-phone-numbers/app.module';
+import ArgentinePhoneNumbersAppModule from '@basiqa/apps/argentine-phone-numbers/app.module';
 import { ApiTags } from '@nestjs/swagger';
-import BrazilianPhoneNumbersAppModule from '@waha/apps/brazilian-phone-numbers/app.module';
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { AppApiTag } from '@waha/apps/app_sdk/apps/openapi';
-import CallsAppModule from '@waha/apps/calls/app.module';
-import ChatWootAppModule from '@waha/apps/chatwoot/app.module';
-import McpAppModule from '@waha/apps/mcp/app.module';
-import MexicanPhoneNumbersAppModule from '@waha/apps/mexican-phone-numbers/app.module';
-import PhoneNumbersAppModule from '@waha/apps/phone-numbers/app.module';
+import BrazilianPhoneNumbersAppModule from '@basiqa/apps/brazilian-phone-numbers/app.module';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { AppApiTag } from '@basiqa/apps/app_sdk/apps/openapi';
+import CallsAppModule from '@basiqa/apps/calls/app.module';
+import ChatWootAppModule from '@basiqa/apps/chatwoot/app.module';
+import McpAppModule from '@basiqa/apps/mcp/app.module';
+import MexicanPhoneNumbersAppModule from '@basiqa/apps/mexican-phone-numbers/app.module';
+import PhoneNumbersAppModule from '@basiqa/apps/phone-numbers/app.module';
 
 /**
  * Registry of available apps.

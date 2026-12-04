@@ -1,4 +1,4 @@
-import { Contact, VCardContact } from '@waha/structures/chatting.dto';
+import { Contact, VCardContact } from '@basiqa/structures/chatting.dto';
 import * as ICAL from 'ical.js';
 
 export function toVcardV3(data: Contact | VCardContact): string {

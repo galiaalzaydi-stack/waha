@@ -1,14 +1,14 @@
 /**
- * Core constants for the WAHA application
+ * Core constants for the BASIQA application
  */
 
 /**
- * URL for the WAHA changelog
+ * URL for the BASIQA changelog
  */
 export const CHANGELOG_URL =
-  'https://waha.devlike.pro/docs/overview/changelog/';
+  'https://basiqa.devlike.pro/docs/overview/changelog/';
 
 /**
- * URL for supporting the WAHA project
+ * URL for supporting the BASIQA project
  */
-export const SUPPORT_US_URL = 'https://waha.devlike.pro/support-us/';
+export const SUPPORT_US_URL = 'https://basiqa.devlike.pro/support-us/';

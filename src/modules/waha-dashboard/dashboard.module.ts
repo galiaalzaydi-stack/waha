@@ -1,14 +1,14 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { BasicAuthFunction } from '@waha/core/auth/basicAuth';
+import { BasicAuthFunction } from '@basiqa/core/auth/basicAuth';
 import {
   DashboardConfigService,
   DashboardEnvSchema,
   getDashboardUri,
-} from '@waha/modules/waha-dashboard/dashboard.config';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+} from '@basiqa/modules/basiqa-dashboard/dashboard.config';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 import { join } from 'path';
 
 @Module({
@@ -17,7 +17,7 @@ import { join } from 'path';
       validationSchema: DashboardEnvSchema,
     }),
     ServeStaticModule.forRoot({
-      // compiled to dist/modules/waha-dashboard; assets are copied to dist/dashboard by nest-cli.json
+      // compiled to dist/modules/basiqa-dashboard; assets are copied to dist/dashboard by nest-cli.json
       rootPath: join(__dirname, '..', '..', 'dashboard'),
       serveRoot: getDashboardUri(),
     }),
@@ -27,9 +27,9 @@ import { join } from 'path';
   exports: [DashboardConfigService],
 })
 /**
- * Dashboard UI (WAHA_DASHBOARD_ENABLED, default true).
+ * Dashboard UI (BASIQA_DASHBOARD_ENABLED, default true).
  * Serves the dashboard static files at /dashboard;
- * optional basic auth via WAHA_DASHBOARD_USERNAME and WAHA_DASHBOARD_PASSWORD.
+ * optional basic auth via BASIQA_DASHBOARD_USERNAME and BASIQA_DASHBOARD_PASSWORD.
  */
 export class DashboardModule implements NestModule {
   constructor(

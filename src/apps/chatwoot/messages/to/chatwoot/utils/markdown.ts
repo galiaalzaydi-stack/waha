@@ -1,4 +1,4 @@
-import { UrlProtection } from '@waha/apps/chatwoot/messages/to/markdown';
+import { UrlProtection } from '@basiqa/apps/chatwoot/messages/to/markdown';
 
 const boldPattern = new RegExp(
   `(?<![\\p{L}\\p{N}_*])\\*(?!\\*)(?=\\S)(.+?)(?<=\\S)\\*(?![\\p{L}\\p{N}_*])`,

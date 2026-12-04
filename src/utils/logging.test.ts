@@ -1,4 +1,4 @@
-import { redactApiKeyInUrl } from '@waha/utils/logging';
+import { redactApiKeyInUrl } from '@basiqa/utils/logging';
 
 describe('redactApiKeyInUrl', () => {
   it('keeps the path and the other params, without the api key', () => {

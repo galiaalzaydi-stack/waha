@@ -4,7 +4,7 @@ import {
   QRCodeSessionPipe,
   SessionPipe,
   WorkingSessionPipe,
-} from '@waha/nestjs/pipes/SessionPipe';
+} from '@basiqa/nestjs/pipes/SessionPipe';
 
 /**
  * Decorator for a method that uses SessionPipe above

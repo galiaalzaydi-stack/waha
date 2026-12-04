@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { User } from '@waha/core/auth/apiKey.strategy';
-import { SessionManager } from '@waha/core/abc/manager.abc';
+import { User } from '@basiqa/core/auth/apiKey.strategy';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
 
 @Injectable()
 export class ApiKeyAuthService {

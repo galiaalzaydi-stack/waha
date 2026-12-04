@@ -1,9 +1,9 @@
-import { TmpDir } from '@waha/utils/tmpdir';
+import { TmpDir } from '@basiqa/utils/tmpdir';
 import { spawn } from 'child_process';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { Logger } from 'pino';
-import { IMediaConverter } from '@waha/core/media/IMediaConverter';
+import { IMediaConverter } from '@basiqa/core/media/IMediaConverter';
 
 function IsMP3(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 3) return false;
@@ -121,7 +121,7 @@ class Ffmpeg implements IMediaConverter {
   private readonly tmpdir: TmpDir;
 
   // Cleanup mp3 metadata and convert to wav
-  // https://github.com/devlikeapro/waha/issues/1393
+  // https://github.com/devlikeapro/basiqa/issues/1393
   private VoiceCleanupMp3 = new Command(
     'ffmpeg -hide_banner -loglevel error -nostdin -y -i input.mp3 -vn -sn -dn -map 0:a:0 -map_metadata -1 -ac 1 -ar 48000 -c:a pcm_s16le input.wav',
     'input.mp3',
@@ -158,7 +158,7 @@ class Ffmpeg implements IMediaConverter {
     session: string,
     private logger: Logger,
   ) {
-    this.tmpdir = new TmpDir(logger, `waha-ffmpeg-${session}-`);
+    this.tmpdir = new TmpDir(logger, `basiqa-ffmpeg-${session}-`);
   }
 
   protected async process(cmd: ICommand, content: Buffer): Promise<Buffer> {

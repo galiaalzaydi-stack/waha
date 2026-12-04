@@ -1,11 +1,11 @@
 import * as Mustache from 'mustache';
 import * as lodash from 'lodash';
-import { TemplatePayloads, TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TemplatePayloads, TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 import Long from 'long';
-import { ensureNumber } from '@waha/core/engines/noweb/utils';
-import { EnsureMilliseconds } from '@waha/utils/timehelper';
-import { TZ } from '@waha/apps/chatwoot/env';
-import { isToday, isYesterday, isSameYear } from '@waha/utils/datehelper';
+import { ensureNumber } from '@basiqa/core/engines/noweb/utils';
+import { EnsureMilliseconds } from '@basiqa/utils/timehelper';
+import { TZ } from '@basiqa/apps/chatwoot/env';
+import { isToday, isYesterday, isSameYear } from '@basiqa/utils/datehelper';
 
 export class Locale {
   constructor(public readonly strings: Record<string, string>) {}

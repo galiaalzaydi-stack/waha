@@ -2,7 +2,7 @@ import {
   formatWaVersion,
   isWaVersionHigher,
   parseWaVersion,
-} from '@waha/core/engines/noweb/waversion';
+} from '@basiqa/core/engines/noweb/waversion';
 
 describe('parseWaVersion', () => {
   it('parses a valid version', () => {

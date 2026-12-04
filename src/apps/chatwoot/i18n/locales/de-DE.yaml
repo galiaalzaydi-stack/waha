@@ -3,11 +3,11 @@ locale.name: '🇩🇪 Deutsch (German)'
 
 # Basis-Gebietsschema-Code - muss eine gültige BCP 47 Locale sein
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA nutzt ihn zur Darstellung von Zahlen, Währungen sowie Datum und Uhrzeit
+# BASIQA nutzt ihn zur Darstellung von Zahlen, Währungen sowie Datum und Uhrzeit
 locale.base: 'de-DE'
 
 app.inbox.contact.name: 'WhatsApp Integration'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "Optionen" von date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -329,7 +329,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ Konto erfolgreich abgemeldet!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **Neue Version verfügbar!**
 
   Aktuelle Version: **{{{currentVersion}}}**
@@ -339,10 +339,10 @@ waha.new.version.available: |-
 
   _Um diese Benachrichtigungen zu deaktivieren, senden Sie_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **Unterstützen Sie WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **Unterstützen Sie BASIQA!**
 
-  Sie verwenden die kostenlose **WAHA Core** Version. Wenn Sie dieses Projekt nützlich finden, erwägen Sie bitte, seine Entwicklung zu unterstützen.
+  Sie verwenden die kostenlose **BASIQA Core** Version. Wenn Sie dieses Projekt nützlich finden, erwägen Sie bitte, seine Entwicklung zu unterstützen.
 
   Ihre Unterstützung ist der einzige Weg, wie wir weiterhin an Updates, Fehlerbehebungen und neuen Funktionen arbeiten können.
 

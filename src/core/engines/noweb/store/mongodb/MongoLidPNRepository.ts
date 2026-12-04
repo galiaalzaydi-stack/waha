@@ -1,8 +1,8 @@
 import {
   INowebLidPNRepository,
   LidToPN,
-} from '@waha/core/engines/noweb/store/INowebLidPNRepository';
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
+} from '@basiqa/core/engines/noweb/store/INowebLidPNRepository';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
 
 import { MongoRepository } from './MongoRepository';
 

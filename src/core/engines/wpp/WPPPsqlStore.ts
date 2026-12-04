@@ -1,5 +1,5 @@
-import { PsqlFileRepository } from '@waha/core/storage/psql/PsqlFileRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+import { PsqlFileRepository } from '@basiqa/core/storage/psql/PsqlFileRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 import Knex from 'knex';
 import { Logger } from 'pino';
 

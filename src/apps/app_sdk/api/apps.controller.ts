@@ -15,24 +15,24 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { UniqueAppResolver } from '@basiqa/apps/app_sdk/services/UniqueAppResolver';
 import {
   AppsService,
   IAppsService,
-} from '@waha/apps/app_sdk/services/IAppsService';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
+} from '@basiqa/apps/app_sdk/services/IAppsService';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
 import {
   CanServer,
   CanSession,
   FromBody,
   FromParam,
   FromQuery,
-} from '@waha/core/auth/policies';
-import { Action, session as SessionName } from '@waha/core/auth/casl.types';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+} from '@basiqa/core/auth/policies';
+import { Action, session as SessionName } from '@basiqa/core/auth/casl.types';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 
 import { GetApp } from '../apps/registry';
 import { App } from '../dto/app.dto';
@@ -53,9 +53,9 @@ export class AppsController {
   @Get('/')
   @ApiOperation({ summary: 'List all apps for a session' })
   @CheckPolicies(CanSession(Action.App, FromQuery('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async list(
-    @Query(new WAHAValidationPipe()) query: ListAppsQuery,
+    @Query(new BASIQAValidationPipe()) query: ListAppsQuery,
   ): Promise<App[]> {
     return this.appsService.list(this.manager, query.session);
   }
@@ -63,7 +63,7 @@ export class AppsController {
   @Post('/')
   @ApiOperation({ summary: 'Create a new app' })
   @CheckPolicies(CanSession(Action.App, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async create(@Body() app: App): Promise<App> {
     const result = await this.appsService.create(this.manager, app);
     const isRunning = this.manager.isRunning(app.session);
@@ -80,7 +80,7 @@ export class AppsController {
   @Get('/:id')
   @ApiOperation({ summary: 'Get app by ID' })
   @CheckPolicies(CanServer(Action.Retrieve))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async get(@Param('id') id: string, @Req() req: any): Promise<App> {
     const app = await this.appsService.get(this.manager, id);
     if (!app) {
@@ -95,7 +95,7 @@ export class AppsController {
   @Put('/:id')
   @ApiOperation({ summary: 'Update an existing app' })
   @CheckPolicies(CanServer(Action.Retrieve))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async update(
     @Param('id') id: string,
     @Body() app: App,
@@ -131,7 +131,7 @@ export class AppsController {
   @Delete('/:id')
   @ApiOperation({ summary: 'Delete an app' })
   @CheckPolicies(CanServer(Action.Retrieve))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async delete(@Param('id') id: string, @Req() req: any): Promise<void> {
     const existing = await this.appsService.get(this.manager, id);
     if (!existing) {
@@ -154,7 +154,7 @@ export class AppsController {
       "Delete the app's stored data (database rows, caches) while keeping the app configured.",
   })
   @CheckPolicies(CanServer(Action.Retrieve))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async purge(@Param('id') id: string, @Req() req: any): Promise<App> {
     const existing = await this.appsService.get(this.manager, id);
     if (!existing) {
@@ -174,7 +174,7 @@ export class AppsController {
   })
   @ApiParam({ name: 'app', enum: AppName })
   @CheckPolicies(CanSession(Action.App, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async purgeUniqueApp(
     @Param('app') appName: string,
     @Param('session') session: string,

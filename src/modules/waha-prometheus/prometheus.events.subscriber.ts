@@ -4,10 +4,10 @@ import {
   OnModuleDestroy,
 } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { PrometheusConfigService } from '@waha/modules/waha-prometheus/prometheus.config';
-import { WahaMetrics } from '@waha/modules/waha-prometheus/prometheus.metrics';
-import { WAHAEvents } from '@waha/structures/enums.dto';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { PrometheusConfigService } from '@basiqa/modules/basiqa-prometheus/prometheus.config';
+import { BasiqaMetrics } from '@basiqa/modules/basiqa-prometheus/prometheus.metrics';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
 import { Subscription } from 'rxjs';
 
 @Injectable()
@@ -18,7 +18,7 @@ export class EventMetricsSubscriber
 
   constructor(
     private moduleRef: ModuleRef,
-    private metrics: WahaMetrics,
+    private metrics: BasiqaMetrics,
     private config: PrometheusConfigService,
   ) {}
 
@@ -34,7 +34,7 @@ export class EventMetricsSubscriber
           this.metrics.incrementEvent(session, eventName);
           const fromMe = event?.payload?.fromMe;
           if (
-            eventName === WAHAEvents.MESSAGE_ANY &&
+            eventName === BASIQAEvents.MESSAGE_ANY &&
             typeof fromMe === 'boolean'
           ) {
             this.metrics.incrementMessage(session, fromMe);
@@ -44,7 +44,7 @@ export class EventMetricsSubscriber
     }
     this.subscriptions.push(
       manager
-        .getSessionEvent('*', WAHAEvents.SESSION_STATUS)
+        .getSessionEvent('*', BASIQAEvents.SESSION_STATUS)
         .subscribe((event) => {
           const session = event?.session;
           if (!session) {

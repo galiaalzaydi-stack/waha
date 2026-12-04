@@ -3,7 +3,7 @@
 # Set source and output file
 SOURCE_DIR="src"
 OUTPUT_DIR="$HOME/Downloads/chatgpt"
-OUTPUT_FILE="$OUTPUT_DIR/waha.ts"
+OUTPUT_FILE="$OUTPUT_DIR/basiqa.ts"
 
 # Create or clear the output file
 rm -f "$OUTPUT_FILE"

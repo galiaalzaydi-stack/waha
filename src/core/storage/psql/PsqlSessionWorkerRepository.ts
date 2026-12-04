@@ -1,13 +1,13 @@
 import {
   ISessionWorkerRepository,
   SessionWorkerInfo,
-} from '@waha/core/storage/ISessionWorkerRepository';
+} from '@basiqa/core/storage/ISessionWorkerRepository';
 import {
   SQLSessionWorkerMigrations,
   SQLSessionWorkerSchema,
-} from '@waha/core/storage/sql/schemas';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+} from '@basiqa/core/storage/sql/schemas';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 
 export class PsqlSessionWorkerRepository
   extends PsqlKVRepository<SessionWorkerInfo>

@@ -1,5 +1,5 @@
-import { Button, ButtonType } from '@waha/structures/chatting.buttons.dto';
-import esm from '@waha/vendor/esm';
+import { Button, ButtonType } from '@basiqa/structures/chatting.buttons.dto';
+import esm from '@basiqa/vendor/esm';
 
 function toName(type: ButtonType) {
   switch (type) {

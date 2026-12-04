@@ -7,5 +7,5 @@ assignees: ''
 ---
 
 👉 Kindly use
-[GitHub Discussions](https://github.com/devlikeapro/waha/discussions) to ask
+[GitHub Discussions](https://github.com/devlikeapro/basiqa/discussions) to ask
 questions!

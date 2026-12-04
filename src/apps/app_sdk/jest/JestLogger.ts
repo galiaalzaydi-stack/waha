@@ -1,4 +1,4 @@
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
 
 export function JestLogger(): ILogger {
   return {

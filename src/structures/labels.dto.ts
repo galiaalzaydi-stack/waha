@@ -1,7 +1,7 @@
 import { UnprocessableEntityException } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
-import { TrimString } from '@waha/nestjs/validation/TrimString';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { TrimString } from '@basiqa/nestjs/validation/TrimString';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { Transform } from 'class-transformer';
 import {
   IsHexColor,

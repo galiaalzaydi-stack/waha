@@ -1,7 +1,7 @@
-import { Field, Schema } from '@waha/core/storage/Schema';
-import { IJsonQuery } from '@waha/core/storage/sql/IJsonQuery';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { KnexPaginator } from '@waha/utils/Paginator';
+import { Field, Schema } from '@basiqa/core/storage/Schema';
+import { IJsonQuery } from '@basiqa/core/storage/sql/IJsonQuery';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { KnexPaginator } from '@basiqa/utils/Paginator';
 import { Knex } from 'knex';
 import * as lodash from 'lodash';
 

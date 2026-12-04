@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
-import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { CallsAppConfig } from '@waha/apps/calls/dto/config.dto';
-import { CallsPlugin } from '@waha/apps/calls/services/CallsPlugin';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
+import { IAppService } from '@basiqa/apps/app_sdk/services/IAppService';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { CallsAppConfig } from '@basiqa/apps/calls/dto/config.dto';
+import { CallsPlugin } from '@basiqa/apps/calls/services/CallsPlugin';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 
 @Injectable()
 export class CallsAppService implements IAppService {

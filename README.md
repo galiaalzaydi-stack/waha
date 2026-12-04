@@ -1,16 +1,16 @@
-# WAHA
+# BASIQA
 
 <p align="center">
   <img src="./logo.png" style='border-radius: 50%' width='150'/>
 </p>
 
-**WAHA** - **W**hats**A**pp **H**TTP **A**PI (REST API) that you can install on your own server and run in less than 5 minutes!
+**BASIQA** - **W**hats**A**pp **H**TTP **A**PI (REST API) that you can install on your own server and run in less than 5 minutes!
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/devlikeapro/waha)](https://hub.docker.com/r/devlikeapro/waha)
+[![Docker Pulls](https://img.shields.io/docker/pulls/devlikeapro/basiqa)](https://hub.docker.com/r/devlikeapro/basiqa)
 
-- Documentation: [https://waha.devlike.pro/](https://waha.devlike.pro/)
-- Dashboard Example: [https://waha.devlike.pro/dashboard](https://waha.devlike.pro/dashboard)
-- Swagger Example: [https://waha.devlike.pro/swagger](https://waha.devlike.pro/swagger)
+- Documentation: [https://basiqa.devlike.pro/](https://basiqa.devlike.pro/)
+- Dashboard Example: [https://basiqa.devlike.pro/dashboard](https://basiqa.devlike.pro/dashboard)
+- Swagger Example: [https://basiqa.devlike.pro/swagger](https://basiqa.devlike.pro/swagger)
 
 # Tables of Contents
 
@@ -50,18 +50,18 @@ Assuming you have installed [Docker](https://docs.docker.com/get-docker/), let's
 
 
 ```bash
-docker pull devlikeapro/waha
+docker pull devlikeapro/basiqa
 ```
 
-Looking for **WAHA Plus**? It's now part of the main `devlikeapro/waha` image - all Plus features are included.
-Read more: [WAHA 2026.6 - Plus is now Core](https://waha.devlike.pro/blog/waha-2026-6/)
+Looking for **BASIQA Plus**? It's now part of the main `devlikeapro/basiqa` image - all Plus features are included.
+Read more: [BASIQA 2026.6 - Plus is now Core](https://basiqa.devlike.pro/blog/basiqa-2026-6/)
 
 ### 2. Run WhatsApp HTTP API
 
 Run WhatsApp HTTP API:
 
 ```bash
-docker run -it --rm -p 3000:3000/tcp --name waha devlikeapro/waha
+docker run -it --rm -p 3000:3000/tcp --name basiqa devlikeapro/basiqa
 
 # It prints logs and the last line must be
 # WhatsApp HTTP API is running on: http://[::1]:3000
@@ -134,7 +134,7 @@ curl -d "{\"chatId\": \"${PHONE}@c.us\", \"text\": \"Hello from WhatsApp HTTP AP
 ```
 
 ## What is next?
-[Go and read the full documentation!](https://waha.devlike.pro/docs/overview/introduction/)
+[Go and read the full documentation!](https://basiqa.devlike.pro/docs/overview/introduction/)
 
 # Development
 

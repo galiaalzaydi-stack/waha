@@ -1,40 +1,40 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { EventData } from '@waha/apps/chatwoot/consumers/types';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { EventData } from '@basiqa/apps/chatwoot/consumers/types';
 import {
   ChatWootMessagePartial,
-  ChatWootWAHABaseConsumer,
+  ChatWootBASIQABaseConsumer,
   IMessageInfo,
-} from '@waha/apps/chatwoot/consumers/waha/base';
-import { MessageBaseHandler } from '@waha/apps/chatwoot/consumers/waha/base';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { parseMessageIdSerialized } from '@waha/core/utils/ids';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { WAHAEngine, WAHAEvents } from '@waha/structures/enums.dto';
-import { WAMessageReaction, WAReaction } from '@waha/structures/responses.dto';
-import { WAHAWebhookMessageReaction } from '@waha/structures/webhooks.dto';
+} from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { MessageBaseHandler } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { parseMessageIdSerialized } from '@basiqa/core/utils/ids';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BASIQAEngine, BASIQAEvents } from '@basiqa/structures/enums.dto';
+import { WAMessageReaction, WAReaction } from '@basiqa/structures/responses.dto';
+import { BASIQAWebhookMessageReaction } from '@basiqa/structures/webhooks.dto';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
 
-@Processor(QueueName.WAHA_MESSAGE_REACTION, { concurrency: JOB_CONCURRENCY })
-export class WAHAMessageReactionConsumer extends ChatWootWAHABaseConsumer {
+@Processor(QueueName.BASIQA_MESSAGE_REACTION, { concurrency: JOB_CONCURRENCY })
+export class BASIQAMessageReactionConsumer extends ChatWootBASIQABaseConsumer {
   constructor(
     protected readonly manager: SessionManager,
     log: PinoLogger,
     rmutex: RMutexService,
   ) {
-    super(manager, log, rmutex, 'WAHAMessageReactionConsumer');
+    super(manager, log, rmutex, 'BASIQAMessageReactionConsumer');
   }
 
-  GetChatId(event: WAHAWebhookMessageReaction): string {
+  GetChatId(event: BASIQAWebhookMessageReaction): string {
     if (
-      event.environment?.engine == WAHAEngine.WEBJS ||
-      event.environment?.engine == WAHAEngine.WPP
+      event.environment?.engine == BASIQAEngine.WEBJS ||
+      event.environment?.engine == BASIQAEngine.WPP
     ) {
       // chat in "to" field for WEBJS for message.reaction
       // probably we need to set it to "from"
@@ -45,12 +45,12 @@ export class WAHAMessageReactionConsumer extends ChatWootWAHABaseConsumer {
   }
 
   async Process(
-    job: Job<EventData, any, WAHAEvents>,
+    job: Job<EventData, any, BASIQAEvents>,
     info: IMessageInfo,
   ): Promise<any> {
     const container = await this.DIContainer(job, job.data.app);
-    const event: WAHAWebhookMessageReaction = job.data.event as any;
-    const session = new WAHASessionAPI(event.session, container.WAHASelf());
+    const event: BASIQAWebhookMessageReaction = job.data.event as any;
+    const session = new BASIQASessionAPI(event.session, container.BASIQASelf());
     const handler = new MessageReactionHandler(
       job,
       container.MessageMappingService(),
@@ -59,7 +59,7 @@ export class WAHAMessageReactionConsumer extends ChatWootWAHABaseConsumer {
       info,
       session,
       container.Locale(),
-      container.WAHASelf(),
+      container.BASIQASelf(),
       container.OutgoingMode(),
     );
     return await handler.handle(event.payload);

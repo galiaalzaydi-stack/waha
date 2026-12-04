@@ -1,8 +1,8 @@
-import { ChatWootAPIConfig } from '@waha/apps/chatwoot/client/interfaces';
+import { ChatWootAPIConfig } from '@basiqa/apps/chatwoot/client/interfaces';
 import * as NodeCache from 'node-cache';
 
 import { IConversationCache } from './IConversationCache';
-import { ContactIds } from '@waha/apps/chatwoot/client/ConversationService';
+import { ContactIds } from '@basiqa/apps/chatwoot/client/ConversationService';
 
 const cache: NodeCache = new NodeCache({
   stdTTL: 24 * 60 * 60, // 1 day

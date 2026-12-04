@@ -1,13 +1,13 @@
 import type { WAMessageKey } from '@adiwajshing/baileys';
-import { parseMessageIdSerialized } from '@waha/core/utils/ids';
-import { isJidGroup, toJID } from '@waha/core/utils/jids';
+import { parseMessageIdSerialized } from '@basiqa/core/utils/ids';
+import { isJidGroup, toJID } from '@basiqa/core/utils/jids';
 import {
   GetChatMessagesFilter,
   GetChatMessagesQuery,
   ReadChatMessagesQuery,
-} from '@waha/structures/chats.dto';
-import { SendSeenRequest } from '@waha/structures/chatting.dto';
-import { WAMessageAck } from '@waha/structures/enums.dto';
+} from '@basiqa/structures/chats.dto';
+import { SendSeenRequest } from '@basiqa/structures/chatting.dto';
+import { WAMessageAck } from '@basiqa/structures/enums.dto';
 
 /**
  * All message ids from the request - messageIds and the deprecated messageId

@@ -6,10 +6,10 @@ const fs = require('fs');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { execSync } = require('child_process');
 
-const CONFIG_FILE = 'waha.config.json';
+const CONFIG_FILE = 'basiqa.config.json';
 
 const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-const { repo } = config.waha.dashboard;
+const { repo } = config.basiqa.dashboard;
 if (!repo) {
   console.error(`Missing dashboard.repo in ${CONFIG_FILE}`);
   process.exit(1);
@@ -29,6 +29,6 @@ if (!sha) {
   process.exit(1);
 }
 
-config.waha.dashboard.ref = sha;
+config.basiqa.dashboard.ref = sha;
 fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2) + '\n', 'utf8');
 console.log(`Updated ${CONFIG_FILE}: dashboard.ref = ${sha}`);

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   ChatRequest,
   MessageButtonReply,
@@ -18,10 +18,10 @@ import {
   MessageVideoRequest,
   MessageVoiceRequest,
   SendSeenRequest,
-} from '@waha/structures/chatting.dto';
-import { SendButtonsRequest } from '@waha/structures/chatting.buttons.dto';
-import { SendListRequest } from '@waha/structures/chatting.list.dto';
-import { EventMessage } from '@waha/structures/events.dto';
+} from '@basiqa/structures/chatting.dto';
+import { SendButtonsRequest } from '@basiqa/structures/chatting.buttons.dto';
+import { SendListRequest } from '@basiqa/structures/chatting.list.dto';
+import { EventMessage } from '@basiqa/structures/events.dto';
 
 export const SendTextInput = DtoToZod(MessageTextRequest);
 export const SendImageInput = DtoToZod(MessageImageRequest);

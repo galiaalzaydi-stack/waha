@@ -1,10 +1,10 @@
-import { MessageCappingTracker } from '@waha/core/abc/MessageCappingTracker';
-import { ReachoutTimelockTracker } from '@waha/core/abc/ReachoutTimelockTracker';
-import { getBrowserExecutablePath as getBrowserExecutablePathAutodetect } from '@waha/core/abc/session.browser';
-import { PluginRegistry } from '@waha/core/abc/session.plugin.registry';
-import { IMediaConverter } from '@waha/core/media/IMediaConverter';
-import { Ffmpeg } from '@waha/core/utils/ffmpeg';
-import { MessagesForRead } from '@waha/core/utils/convertors';
+import { MessageCappingTracker } from '@basiqa/core/abc/MessageCappingTracker';
+import { ReachoutTimelockTracker } from '@basiqa/core/abc/ReachoutTimelockTracker';
+import { getBrowserExecutablePath as getBrowserExecutablePathAutodetect } from '@basiqa/core/abc/session.browser';
+import { PluginRegistry } from '@basiqa/core/abc/session.plugin.registry';
+import { IMediaConverter } from '@basiqa/core/media/IMediaConverter';
+import { Ffmpeg } from '@basiqa/core/utils/ffmpeg';
+import { MessagesForRead } from '@basiqa/core/utils/convertors';
 import {
   IgnoreJidConfig,
   isJidBroadcast,
@@ -13,7 +13,7 @@ import {
   isNullJid,
   JidFilter,
   toCusFormat,
-} from '@waha/core/utils/jids';
+} from '@basiqa/core/utils/jids';
 import {
   Channel,
   ChannelListResult,
@@ -23,7 +23,7 @@ import {
   CreateChannelRequest,
   ListChannelsQuery,
   PreviewChannelMessages,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 import {
   ChatSummary,
   GetChatMessageQuery,
@@ -32,20 +32,20 @@ import {
   OverviewFilter,
   ReadChatMessagesQuery,
   ReadChatMessagesResponse,
-} from '@waha/structures/chats.dto';
-import { SendButtonsRequest } from '@waha/structures/chatting.buttons.dto';
-import { SendListRequest } from '@waha/structures/chatting.list.dto';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
-import { Label, LabelDTO, LabelID } from '@waha/structures/labels.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { BrowserTraceQuery } from '@waha/structures/server.debug.dto';
-import { DefaultMap } from '@waha/utils/DefaultMap';
-import { generatePrefixedId } from '@waha/utils/ids';
-import { LoggerBuilder } from '@waha/utils/logging';
-import { complete } from '@waha/utils/reactive/complete';
-import { SwitchObservable } from '@waha/utils/reactive/SwitchObservable';
+} from '@basiqa/structures/chats.dto';
+import { SendButtonsRequest } from '@basiqa/structures/chatting.buttons.dto';
+import { SendListRequest } from '@basiqa/structures/chatting.list.dto';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
+import { Label, LabelDTO, LabelID } from '@basiqa/structures/labels.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { BrowserTraceQuery } from '@basiqa/structures/server.debug.dto';
+import { DefaultMap } from '@basiqa/utils/DefaultMap';
+import { generatePrefixedId } from '@basiqa/utils/ids';
+import { LoggerBuilder } from '@basiqa/utils/logging';
+import { complete } from '@basiqa/utils/reactive/complete';
+import { SwitchObservable } from '@basiqa/utils/reactive/SwitchObservable';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
 import * as fs from 'fs';
@@ -100,10 +100,10 @@ import {
   ContactUpdateBody,
 } from '../../structures/contacts.dto';
 import {
-  WAHAEngine,
-  WAHAEvents,
-  WAHAPresenceStatus,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQAPresenceStatus,
+  BASIQASessionStatus,
 } from '../../structures/enums.dto';
 import { EventMessageRequest } from '../../structures/events.dto';
 import {
@@ -120,7 +120,7 @@ import {
   SettingsMembershipApproval,
   SettingsSecurityChangeInfo,
 } from '../../structures/groups.dto';
-import { WAHAChatPresences } from '../../structures/presence.dto';
+import { BASIQAChatPresences } from '../../structures/presence.dto';
 import {
   MeInfo,
   MessageCappingData,
@@ -147,7 +147,7 @@ import {
 import { IMediaManager, MediaDownloadOptions } from '../media/IMediaManager';
 import { QR } from '../QR';
 import { DataStore } from './DataStore';
-import { fetchBuffer } from '@waha/utils/fetch';
+import { fetchBuffer } from '@basiqa/utils/fetch';
 import { SessionHooks } from './session.hooks';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -189,7 +189,7 @@ export interface SessionParams {
  * (if any) - like the passkey challenge for PASSKEY_REQUIRED.
  */
 interface SessionStatusUpdate {
-  status: WAHASessionStatus;
+  status: BASIQASessionStatus;
   data: any;
 }
 
@@ -198,7 +198,7 @@ interface SessionStatusUpdatePoint extends SessionStatusUpdate {
 }
 
 export abstract class WhatsappSession {
-  public engine: WAHAEngine;
+  public engine: BASIQAEngine;
 
   public name: string;
   protected mediaManager: IMediaManager;
@@ -212,17 +212,17 @@ export abstract class WhatsappSession {
   protected unpairing: boolean = false;
   protected jids: JidFilter;
 
-  private _status: WAHASessionStatus;
+  private _status: BASIQASessionStatus;
   private _statusData: any = null;
   protected reachoutTimelock: ReachoutTimelockTracker;
   protected messageCapping: MessageCappingTracker;
   private _presence:
-    | WAHAPresenceStatus.ONLINE
-    | WAHAPresenceStatus.OFFLINE
+    | BASIQAPresenceStatus.ONLINE
+    | BASIQAPresenceStatus.OFFLINE
     | null = null;
 
   private shouldPrintQR: boolean;
-  protected events2: DefaultMap<WAHAEvents, SwitchObservable<any>>;
+  protected events2: DefaultMap<BASIQAEvents, SwitchObservable<any>>;
   private status$: Subject<SessionStatusUpdate>;
   protected profilePictures: NodeCache = new NodeCache({
     stdTTL: 24 * 60 * 60, // 1 day
@@ -244,7 +244,7 @@ export abstract class WhatsappSession {
     ignore,
     media,
   }: SessionParams) {
-    this._status = WAHASessionStatus.STOPPED;
+    this._status = BASIQASessionStatus.STOPPED;
     this.status$ = new Subject<SessionStatusUpdate>();
     this.name = name;
     this.proxy = proxy;
@@ -256,23 +256,23 @@ export abstract class WhatsappSession {
     this.mediaConverter = new Ffmpeg(this.name, this.logger);
     this.reachoutTimelock = new ReachoutTimelockTracker(this.logger);
     this.reachoutTimelock.changes$.subscribe((timelock) => {
-      if (this.status === WAHASessionStatus.WORKING) {
+      if (this.status === BASIQASessionStatus.WORKING) {
         // Re-issue WORKING so 'session.status' consumers get the update
-        this.setStatus(WAHASessionStatus.WORKING, {
+        this.setStatus(BASIQASessionStatus.WORKING, {
           reachoutTimelock: timelock,
         });
       }
     });
     this.messageCapping = new MessageCappingTracker(this.logger);
     this.messageCapping.changes$.subscribe((capping) => {
-      if (this.status === WAHASessionStatus.WORKING) {
+      if (this.status === BASIQASessionStatus.WORKING) {
         // Re-issue WORKING so 'session.status' consumers get the update
-        this.setStatus(WAHASessionStatus.WORKING, {
+        this.setStatus(BASIQASessionStatus.WORKING, {
           messageCapping: capping,
         });
       }
     });
-    this.events2 = new DefaultMap<WAHAEvents, SwitchObservable<any>>(
+    this.events2 = new DefaultMap<BASIQAEvents, SwitchObservable<any>>(
       (key) =>
         new SwitchObservable((obs$) => {
           return obs$.pipe(
@@ -295,17 +295,17 @@ export abstract class WhatsappSession {
         }),
     );
 
-    this.events2.get(WAHAEvents.SESSION_STATUS).switch(
+    this.events2.get(BASIQAEvents.SESSION_STATUS).switch(
       this.status$
         // Wait for WORKING status to get all the info
-        // https://github.com/devlikeapro/waha/issues/409
+        // https://github.com/devlikeapro/basiqa/issues/409
         .pipe(
           switchMap((update: SessionStatusUpdate) => {
             const me = this.getSessionMeInfo();
             const hasMe = !!me?.pushName && !!me?.id;
             // Delay WORKING by 1 second if condition is met
             // Usually we get WORKING with all the info after
-            if (update.status === WAHASessionStatus.WORKING && !hasMe) {
+            if (update.status === BASIQASessionStatus.WORKING && !hasMe) {
               return of(update).pipe(delay(2000));
             }
             return of(update);
@@ -314,7 +314,7 @@ export abstract class WhatsappSession {
           distinctUntilChanged(
             (prev, curr) =>
               prev.status === curr.status &&
-              curr.status === WAHASessionStatus.WORKING &&
+              curr.status === BASIQASessionStatus.WORKING &&
               lodash.isEqual(prev.data, curr.data),
           ),
           // attach current time (ms)
@@ -376,7 +376,7 @@ export abstract class WhatsappSession {
     }
   }
 
-  public getEventObservable(event: WAHAEvents) {
+  public getEventObservable(event: BASIQAEvents) {
     return this.events2.get(event);
   }
 
@@ -385,13 +385,13 @@ export abstract class WhatsappSession {
    * Plain 'status = value' assignments go through here without data,
    * so the data is dropped as soon as the session moves on.
    */
-  protected setStatus(status: WAHASessionStatus, data: any = null) {
-    if (this.unpairing && status !== WAHASessionStatus.STOPPED) {
+  protected setStatus(status: BASIQASessionStatus, data: any = null) {
+    if (this.unpairing && status !== BASIQASessionStatus.STOPPED) {
       // In case of unpairing
       // wait for STOPPED event, ignore the rest
       return;
     }
-    if (status === WAHASessionStatus.WORKING && data == null) {
+    if (status === BASIQASessionStatus.WORKING && data == null) {
       // Plain 'status = WORKING' assignments (reconnects) must keep carrying the
       // active account-restriction info so 'session.status' consumers do not lose it
       const carry: any = {};
@@ -407,8 +407,8 @@ export abstract class WhatsappSession {
       }
     }
     if (
-      status === WAHASessionStatus.STOPPED ||
-      status === WAHASessionStatus.FAILED
+      status === BASIQASessionStatus.STOPPED ||
+      status === BASIQASessionStatus.FAILED
     ) {
       this.reachoutTimelock?.stop();
     }
@@ -417,7 +417,7 @@ export abstract class WhatsappSession {
     this.status$.next({ status: status, data: data });
   }
 
-  public set status(value: WAHASessionStatus) {
+  public set status(value: BASIQASessionStatus) {
     this.setStatus(value);
   }
 
@@ -429,16 +429,16 @@ export abstract class WhatsappSession {
     return this._statusData;
   }
 
-  public set presence(value: WAHAPresenceStatus) {
+  public set presence(value: BASIQAPresenceStatus) {
     switch (value) {
       case null:
         this._presence = null;
         break;
-      case WAHAPresenceStatus.ONLINE:
-        this._presence = WAHAPresenceStatus.ONLINE;
+      case BASIQAPresenceStatus.ONLINE:
+        this._presence = BASIQAPresenceStatus.ONLINE;
         break;
-      case WAHAPresenceStatus.OFFLINE:
-        this._presence = WAHAPresenceStatus.OFFLINE;
+      case BASIQAPresenceStatus.OFFLINE:
+        this._presence = BASIQAPresenceStatus.OFFLINE;
         break;
       default:
         // Ignore chat relates presence
@@ -447,8 +447,8 @@ export abstract class WhatsappSession {
   }
 
   public get presence():
-    | WAHAPresenceStatus.ONLINE
-    | WAHAPresenceStatus.OFFLINE
+    | BASIQAPresenceStatus.ONLINE
+    | BASIQAPresenceStatus.OFFLINE
     | null {
     return this._presence;
   }
@@ -468,7 +468,7 @@ export abstract class WhatsappSession {
       '--disable-accelerated-2d-canvas',
       '--disable-application-cache',
       // DO NOT disable software rasterizer, it will break the video
-      // https://github.com/devlikeapro/waha/issues/629
+      // https://github.com/devlikeapro/basiqa/issues/629
       // '--disable-software-rasterizer',
       '--disable-client-side-phishing-detection',
       '--disable-component-update',
@@ -490,7 +490,7 @@ export abstract class WhatsappSession {
       '--hide-scrollbars',
       '--ignore-certificate-errors',
       '--ignore-ssl-errors',
-      // https://github.com/devlikeapro/waha/issues/725
+      // https://github.com/devlikeapro/basiqa/issues/725
       // '--in-process-gpu', // COMMENTED to test WEBJS stability
       '--metrics-recording-only',
       '--mute-audio',
@@ -1190,17 +1190,17 @@ export abstract class WhatsappSession {
   }
 
   public setPresence(
-    presence: WAHAPresenceStatus,
+    presence: BASIQAPresenceStatus,
     chatId?: string,
   ): Promise<void> {
     throw new NotImplementedByEngineError();
   }
 
-  public getPresences(): Promise<WAHAChatPresences[]> {
+  public getPresences(): Promise<BASIQAChatPresences[]> {
     throw new NotImplementedByEngineError();
   }
 
-  public getPresence(id: string): Promise<WAHAChatPresences> {
+  public getPresence(id: string): Promise<BASIQAChatPresences> {
     throw new NotImplementedByEngineError();
   }
 
@@ -1323,7 +1323,7 @@ export abstract class WhatsappSession {
       return;
     }
     this.logger.info(
-      "You can disable QR in console by setting 'WAHA_PRINT_QR=false' in your environment variables.",
+      "You can disable QR in console by setting 'BASIQA_PRINT_QR=false' in your environment variables.",
     );
     qrcode.generate(qr.raw, { small: true });
   }

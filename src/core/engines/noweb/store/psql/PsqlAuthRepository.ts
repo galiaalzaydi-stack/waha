@@ -1,9 +1,9 @@
 import {
   SqlAuthMigrations,
   SqlAuthSchema,
-} from '@waha/core/engines/noweb/store/psql/schemas';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import esm from '@waha/vendor/esm';
+} from '@basiqa/core/engines/noweb/store/psql/schemas';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import esm from '@basiqa/vendor/esm';
 import Knex from 'knex';
 
 class AuthData {

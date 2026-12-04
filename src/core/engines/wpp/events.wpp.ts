@@ -1,12 +1,12 @@
-import { isPnUser, toCusFormat } from '@waha/core/utils/jids';
-import { SerializeMsgKey } from '@waha/core/utils/ids';
-import { WAMessageReaction } from '@waha/structures/responses.dto';
-import { WAHAPresenceStatus } from '@waha/structures/enums.dto';
+import { isPnUser, toCusFormat } from '@basiqa/core/utils/jids';
+import { SerializeMsgKey } from '@basiqa/core/utils/ids';
+import { WAMessageReaction } from '@basiqa/structures/responses.dto';
+import { BASIQAPresenceStatus } from '@basiqa/structures/enums.dto';
 import {
   GroupId,
   GroupParticipant,
   GroupParticipantRole,
-} from '@waha/structures/groups.dto';
+} from '@basiqa/structures/groups.dto';
 import {
   GroupParticipantsJoinRequestAction,
   GroupParticipantType,
@@ -14,44 +14,44 @@ import {
   GroupV2ParticipantsJoinRequestEvent,
   GroupV2ParticipantsEvent,
   GroupV2UpdateEvent,
-} from '@waha/structures/groups.events.dto';
-import { MeInfo } from '@waha/structures/sessions.dto';
-import { LabelChatAssociation } from '@waha/structures/labels.dto';
-import { WAHAChatPresences } from '@waha/structures/presence.dto';
+} from '@basiqa/structures/groups.events.dto';
+import { MeInfo } from '@basiqa/structures/sessions.dto';
+import { LabelChatAssociation } from '@basiqa/structures/labels.dto';
+import { BASIQAChatPresences } from '@basiqa/structures/presence.dto';
 import {
   WppParticipantAction,
   WppParticipantEvent,
   WppPresenceEvent,
   WppReactionEvent,
   WppUpdateLabelEvent,
-} from '@waha/core/engines/wpp/WppTypes';
+} from '@basiqa/core/engines/wpp/WppTypes';
 
 //
 // Converters
 //
 
-function presenceStateToWAHA(
+function presenceStateToBASIQA(
   state: string,
   isOnline?: boolean,
-): WAHAPresenceStatus {
+): BASIQAPresenceStatus {
   switch (state) {
     case 'available':
-      return WAHAPresenceStatus.ONLINE;
+      return BASIQAPresenceStatus.ONLINE;
     case 'composing':
     case 'typing':
-      return WAHAPresenceStatus.TYPING;
+      return BASIQAPresenceStatus.TYPING;
     case 'recording':
-      return WAHAPresenceStatus.RECORDING;
+      return BASIQAPresenceStatus.RECORDING;
     case 'unavailable':
-      return WAHAPresenceStatus.OFFLINE;
+      return BASIQAPresenceStatus.OFFLINE;
     default:
-      return isOnline ? WAHAPresenceStatus.ONLINE : WAHAPresenceStatus.OFFLINE;
+      return isOnline ? BASIQAPresenceStatus.ONLINE : BASIQAPresenceStatus.OFFLINE;
   }
 }
 
 export function WppPresenceToPresence(
   data: WppPresenceEvent,
-): WAHAChatPresences {
+): BASIQAChatPresences {
   const chatId = toCusFormat(data.id);
 
   // Group: iterate over per-participant states when available
@@ -60,7 +60,7 @@ export function WppPresenceToPresence(
       id: chatId,
       presences: data.participants.map((p) => ({
         participant: toCusFormat(p.id),
-        lastKnownPresence: presenceStateToWAHA(p.state),
+        lastKnownPresence: presenceStateToBASIQA(p.state),
         lastSeen: null,
       })),
     };
@@ -71,7 +71,7 @@ export function WppPresenceToPresence(
     presences: [
       {
         participant: chatId,
-        lastKnownPresence: presenceStateToWAHA(data.state, data.isOnline),
+        lastKnownPresence: presenceStateToBASIQA(data.state, data.isOnline),
         lastSeen: null,
       },
     ],

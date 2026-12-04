@@ -1,12 +1,12 @@
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
-import { APIInput } from '@waha/apps/mcp/tools/api.zod';
-import { Auth } from '@waha/core/auth/config';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
+import { APIInput } from '@basiqa/apps/mcp/tools/api.zod';
+import { Auth } from '@basiqa/core/auth/config';
 import { z } from 'zod';
 
 export class ApiTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 

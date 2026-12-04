@@ -1,12 +1,12 @@
 import { injectTraceContext } from './tracing'; // MUST be line 1, before @nestjs/* and before pino
 import { NestFactory } from '@nestjs/core';
 import { WsAdapter } from '@nestjs/platform-ws';
-import { AppBootstrapService } from '@waha/plugins/AppBootstrapService';
+import { AppBootstrapService } from '@basiqa/plugins/AppBootstrapService';
 import {
   getNestJSLogLevels,
   getPinoLogLevel,
   getPinoTransport,
-} from '@waha/utils/logging';
+} from '@basiqa/utils/logging';
 import { json, urlencoded } from 'express';
 import { Logger as NestJSPinoLogger } from 'nestjs-pino';
 import { LoggerErrorInterceptor } from 'nestjs-pino';
@@ -16,8 +16,8 @@ import pino from 'pino';
 import { WhatsappConfigService } from './config.service';
 import { AppModuleCore } from './core/app.module.core';
 import { AllExceptionsFilter } from './nestjs/AllExceptionsFilter';
-import { getWAHAVersion, VERSION, WAHAVersion } from './version';
-import { loadESMModules } from '@waha/vendor/esm';
+import { getBASIQAVersion, VERSION, BASIQAVersion } from './version';
+import { loadESMModules } from '@basiqa/vendor/esm';
 import { setGlobalDispatcher, EnvHttpProxyAgent } from 'undici';
 
 // honor HTTP(S)_PROXY / NO_PROXY for global fetch (media downloads); direct connection otherwise
@@ -55,8 +55,8 @@ process.once('SIGTERM', () => {
 async function loadModules(): Promise<typeof AppModuleCore> {
   await loadESMModules();
 
-  const version = getWAHAVersion();
-  if (version === WAHAVersion.CORE) {
+  const version = getBASIQAVersion();
+  if (version === BASIQAVersion.CORE) {
     const { AppModuleCore } = await import('./core/app.module.core');
     return AppModuleCore;
   }
@@ -68,8 +68,8 @@ async function loadModules(): Promise<typeof AppModuleCore> {
 }
 
 async function bootstrap() {
-  const version = getWAHAVersion();
-  logger.info(`WAHA (WhatsApp HTTP API) - Running ${version} version...`);
+  const version = getBASIQAVersion();
+  logger.info(`BASIQA (WhatsApp HTTP API) - Running ${version} version...`);
   const AppModule = await loadModules();
   const httpsOptions = AppModule.getHttpsOptions(logger);
   const app = await NestFactory.create(AppModule, {
@@ -109,7 +109,7 @@ async function bootstrap() {
 }
 
 bootstrap().catch((error) => {
-  logger.error(error, `Failed to start WAHA: ${error}`);
+  logger.error(error, `Failed to start BASIQA: ${error}`);
   // @ts-ignore
   logger.error(error.stack);
   process.exit(1);

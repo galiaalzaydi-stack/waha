@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
-import { TextMcpResponse } from '@waha/apps/mcp/responses';
-import { ScopedKeyInput } from '@waha/apps/mcp/tools/keys.zod';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
+import { TextMcpResponse } from '@basiqa/apps/mcp/responses';
+import { ScopedKeyInput } from '@basiqa/apps/mcp/tools/keys.zod';
 
 export class KeysTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 

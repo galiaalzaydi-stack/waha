@@ -1,10 +1,10 @@
-import { DataStore } from '@waha/core/abc/DataStore';
-import { IWPPAuthManager } from '@waha/core/engines/wpp/IWPPAuthManager';
-import { WAHASessionStatus } from '@waha/structures/enums.dto';
-import { LoggerBuilder } from '@waha/utils/logging';
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { LocalStore } from '@waha/core/storage/LocalStore';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { IWPPAuthManager } from '@basiqa/core/engines/wpp/IWPPAuthManager';
+import { BASIQASessionStatus } from '@basiqa/structures/enums.dto';
+import { LoggerBuilder } from '@basiqa/utils/logging';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
 import { Logger } from 'pino';
 
 import { Zipper } from '../webjs/RemoteAuth';
@@ -20,7 +20,7 @@ export class WPPAuthFactory {
     sessionName: string,
     userDataDir: string,
     loggerBuilder: LoggerBuilder,
-    getStatus: () => WAHASessionStatus,
+    getStatus: () => BASIQASessionStatus,
   ): Promise<IWPPAuthManager | null> {
     if (store instanceof LocalStore) {
       return null;
@@ -53,7 +53,7 @@ export class WPPAuthFactory {
     sessionName: string,
     userDataDir: string,
     loggerBuilder: LoggerBuilder,
-    getStatus: () => WAHASessionStatus,
+    getStatus: () => BASIQASessionStatus,
   ): IWPPAuthManager {
     const logger = loggerBuilder.child({ name: WPPMongoStore.name });
     const wppStore = new WPPMongoStore(store, sessionName, logger);
@@ -71,7 +71,7 @@ export class WPPAuthFactory {
     sessionName: string,
     userDataDir: string,
     loggerBuilder: LoggerBuilder,
-    getStatus: () => WAHASessionStatus,
+    getStatus: () => BASIQASessionStatus,
   ): Promise<IWPPAuthManager> {
     const logger = loggerBuilder.child({ name: WPPPsqlStore.name });
     const wppStore = await WPPPsqlStore.build(store, sessionName, logger);
@@ -89,7 +89,7 @@ export class WPPAuthFactory {
     sessionName: string,
     userDataDir: string,
     loggerBuilder: LoggerBuilder,
-    getStatus: () => WAHASessionStatus,
+    getStatus: () => BASIQASessionStatus,
   ): WPPAuthManager {
     const logger = loggerBuilder.child({ name: WPPAuthManager.name });
     const zipper = this.getZipper(logger);
@@ -104,7 +104,7 @@ export class WPPAuthFactory {
   }
 
   private getZipper(logger: Logger): Zipper {
-    if (process.env.WAHA_ZIPPER === 'ZIPUNZIP') {
+    if (process.env.BASIQA_ZIPPER === 'ZIPUNZIP') {
       logger.debug('Using ZipUnzipZipper');
       return new ZipUnzipZipper();
     }

@@ -3,11 +3,11 @@ locale.name: '🇦🇪 العربية (Arabic)'
 
 # رمز اللغة الأساسي - يجب أن يكون محليًا صالحًا وفق BCP 47
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# تستخدمه WAHA لعرض الأرقام والعملات والتاريخ/الوقت
+# تستخدمه BASIQA لعرض الأرقام والعملات والتاريخ/الوقت
 locale.base: 'ar-AE'
 
 app.inbox.contact.name: 'تكامل واتساب'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "options" من date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ تم إلغاء تفويض الحساب بنجاح!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **إصدار جديد متاح!**
 
   الإصدار الحالي: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _لإيقاف هذه الإشعارات، أرسل_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **ادعم WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **ادعم BASIQA!**
 
-  أنت تستخدم إصدار **WAHA Core** المجاني. إذا وجدت هذا المشروع مفيدًا، فيرجى التفكير في دعم تطويره.
+  أنت تستخدم إصدار **BASIQA Core** المجاني. إذا وجدت هذا المشروع مفيدًا، فيرجى التفكير في دعم تطويره.
 
   دعمك هو الطريقة الوحيدة التي يمكننا من خلالها الاستمرار في العمل على التحديثات والإصلاحات والميزات الجديدة.
 

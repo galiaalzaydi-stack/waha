@@ -1,6 +1,6 @@
-import { SqlKVRepository } from '@waha/core/storage/sql/SqlKVRepository';
-import { Sqlite3JsonQuery } from '@waha/core/storage/sqlite3/Sqlite3JsonQuery';
-import { sleep } from '@waha/utils/promiseTimeout';
+import { SqlKVRepository } from '@basiqa/core/storage/sql/SqlKVRepository';
+import { Sqlite3JsonQuery } from '@basiqa/core/storage/sqlite3/Sqlite3JsonQuery';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import Knex from 'knex';
 
 /**

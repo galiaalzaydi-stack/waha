@@ -6,59 +6,59 @@ import { ConditionalModule, ConfigModule } from '@nestjs/config';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { PassportModule } from '@nestjs/passport';
 import { TerminusModule } from '@nestjs/terminus';
-import { ChannelsController } from '@waha/api/channels.controller';
-import { LidsController } from '@waha/api/lids.controller';
-import { ApiKeysController } from '@waha/api/apikeys.controller';
-import { ProfileController } from '@waha/api/profile.controller';
-import { ServerController } from '@waha/api/server.controller';
-import { ServerDebugController } from '@waha/api/server.debug.controller';
-import { WebsocketGatewayCore } from '@waha/api/websocket.gateway.core';
-import { AppsModuleExports } from '@waha/apps/apps.module';
-import { ContactsSessionController } from '@waha/api/contacts.session.controller';
-import { ApiKeyStrategy } from '@waha/core/auth/apiKey.strategy';
-import { IApiKeyAuth } from '@waha/core/auth/auth';
-import { ApiKeyAuthMiddleware } from '@waha/core/auth/api-key-auth.middleware';
-import { WebSocketAuth } from '@waha/core/auth/WebSocketAuth';
-import { GowsEngineConfigService } from '@waha/core/config/GowsEngineConfigService';
-import { NowebEngineConfigService } from '@waha/core/config/NowebEngineConfigService';
-import { WPPEngineConfigService } from '@waha/core/config/WPPEngineConfigService';
-import { WebJSEngineConfigService } from '@waha/core/config/WebJSEngineConfigService';
-import { MediaLocalStorageModule } from '@waha/core/media/local/media.local.storage.module';
-import { MediaLocalStorageConfig } from '@waha/core/media/local/MediaLocalStorageConfig';
-import { MediaPsqlStorageModule } from '@waha/core/media/psql/media.psql.storage.module';
-import { MediaS3StorageModule } from '@waha/core/media/s3/media.s3.storage.module';
-import { ProxyService } from '@waha/core/proxy/proxy.service';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
-import { AppBootstrapModule } from '@waha/plugins/app.bootstrap.module';
-import { SessionPluginsModule } from '@waha/plugins/session.plugins.module';
-import { isDashboardEnabled } from '@waha/modules/waha-dashboard/dashboard.config';
-import { DashboardModule } from '@waha/modules/waha-dashboard/dashboard.module';
-import { isSwaggerEnabled } from '@waha/modules/waha-swagger/swagger.config';
-import { SwaggerEnabledModule } from '@waha/modules/waha-swagger/swagger.module.enabled';
-import { isPresenceAutoOnlineEnabled } from '@waha/modules/waha-maintain-online-status/maintain-online-status.config';
-import { MaintainOnlineStatusModule } from '@waha/modules/waha-maintain-online-status/maintain-online-status.module';
-import { isJidEngine } from '@waha/modules/waha-wid-jid/wid-jid.plugins';
-import { MessageSourceModule } from '@waha/modules/waha-message-source/message-source.module';
-import { isPrometheusEnabled } from '@waha/modules/waha-prometheus/prometheus.config';
-import { PrometheusModule } from '@waha/modules/waha-prometheus/prometheus.module';
-import { WebhookModule } from '@waha/modules/waha-webhook/webhook.module';
-import { SessionRuntimeInfoModule } from '@waha/modules/waha-session-runtime-info/session-runtime-info.module';
-import { WidJIDModule } from '@waha/modules/waha-wid-jid/wid-jid.module';
-import { WidSuffixModule } from '@waha/modules/waha-wid-suffix/wid-suffix.module';
-import { CheckFreeDiskSpaceIndicator } from '@waha/core/health/CheckFreeDiskSpaceIndicator';
-import { MongoStoreHealthIndicator } from '@waha/core/health/MongoStoreHealthIndicator';
-import { ChannelsInfoServiceCore } from '@waha/core/services/ChannelsInfoServiceCore';
-import { parseBool } from '@waha/helpers';
-import { BufferJsonReplacerInterceptor } from '@waha/nestjs/BufferJsonReplacerInterceptor';
-import { HttpsExpress } from '@waha/nestjs/HttpsExpress';
+import { ChannelsController } from '@basiqa/api/channels.controller';
+import { LidsController } from '@basiqa/api/lids.controller';
+import { ApiKeysController } from '@basiqa/api/apikeys.controller';
+import { ProfileController } from '@basiqa/api/profile.controller';
+import { ServerController } from '@basiqa/api/server.controller';
+import { ServerDebugController } from '@basiqa/api/server.debug.controller';
+import { WebsocketGatewayCore } from '@basiqa/api/websocket.gateway.core';
+import { AppsModuleExports } from '@basiqa/apps/apps.module';
+import { ContactsSessionController } from '@basiqa/api/contacts.session.controller';
+import { ApiKeyStrategy } from '@basiqa/core/auth/apiKey.strategy';
+import { IApiKeyAuth } from '@basiqa/core/auth/auth';
+import { ApiKeyAuthMiddleware } from '@basiqa/core/auth/api-key-auth.middleware';
+import { WebSocketAuth } from '@basiqa/core/auth/WebSocketAuth';
+import { GowsEngineConfigService } from '@basiqa/core/config/GowsEngineConfigService';
+import { NowebEngineConfigService } from '@basiqa/core/config/NowebEngineConfigService';
+import { WPPEngineConfigService } from '@basiqa/core/config/WPPEngineConfigService';
+import { WebJSEngineConfigService } from '@basiqa/core/config/WebJSEngineConfigService';
+import { MediaLocalStorageModule } from '@basiqa/core/media/local/media.local.storage.module';
+import { MediaLocalStorageConfig } from '@basiqa/core/media/local/MediaLocalStorageConfig';
+import { MediaPsqlStorageModule } from '@basiqa/core/media/psql/media.psql.storage.module';
+import { MediaS3StorageModule } from '@basiqa/core/media/s3/media.s3.storage.module';
+import { ProxyService } from '@basiqa/core/proxy/proxy.service';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
+import { AppBootstrapModule } from '@basiqa/plugins/app.bootstrap.module';
+import { SessionPluginsModule } from '@basiqa/plugins/session.plugins.module';
+import { isDashboardEnabled } from '@basiqa/modules/basiqa-dashboard/dashboard.config';
+import { DashboardModule } from '@basiqa/modules/basiqa-dashboard/dashboard.module';
+import { isSwaggerEnabled } from '@basiqa/modules/basiqa-swagger/swagger.config';
+import { SwaggerEnabledModule } from '@basiqa/modules/basiqa-swagger/swagger.module.enabled';
+import { isPresenceAutoOnlineEnabled } from '@basiqa/modules/basiqa-maintain-online-status/maintain-online-status.config';
+import { MaintainOnlineStatusModule } from '@basiqa/modules/basiqa-maintain-online-status/maintain-online-status.module';
+import { isJidEngine } from '@basiqa/modules/basiqa-wid-jid/wid-jid.plugins';
+import { MessageSourceModule } from '@basiqa/modules/basiqa-message-source/message-source.module';
+import { isPrometheusEnabled } from '@basiqa/modules/basiqa-prometheus/prometheus.config';
+import { PrometheusModule } from '@basiqa/modules/basiqa-prometheus/prometheus.module';
+import { WebhookModule } from '@basiqa/modules/basiqa-webhook/webhook.module';
+import { SessionRuntimeInfoModule } from '@basiqa/modules/basiqa-session-runtime-info/session-runtime-info.module';
+import { WidJIDModule } from '@basiqa/modules/basiqa-wid-jid/wid-jid.module';
+import { WidSuffixModule } from '@basiqa/modules/basiqa-wid-suffix/wid-suffix.module';
+import { CheckFreeDiskSpaceIndicator } from '@basiqa/core/health/CheckFreeDiskSpaceIndicator';
+import { MongoStoreHealthIndicator } from '@basiqa/core/health/MongoStoreHealthIndicator';
+import { ChannelsInfoServiceCore } from '@basiqa/core/services/ChannelsInfoServiceCore';
+import { parseBool } from '@basiqa/helpers';
+import { BufferJsonReplacerInterceptor } from '@basiqa/nestjs/BufferJsonReplacerInterceptor';
+import { HttpsExpress } from '@basiqa/nestjs/HttpsExpress';
 import {
   getPinoHttpUseLevel,
   getPinoLogLevel,
   getPinoTransport,
   isDebugEnabled,
   redactUrlParams,
-} from '@waha/utils/logging';
+} from '@basiqa/utils/logging';
 import * as Joi from 'joi';
 import { LoggerModule } from 'nestjs-pino';
 import { Logger as NestJSPinoLogger } from 'nestjs-pino';
@@ -84,15 +84,15 @@ import { StatusController } from '../api/status.controller';
 import { VersionController } from '../api/version.controller';
 import { WhatsappConfigService } from '../config.service';
 import { SessionManager } from './abc/manager.abc';
-import { WAHAHealthCheckService } from './abc/WAHAHealthCheckService';
+import { BASIQAHealthCheckService } from './abc/BASIQAHealthCheckService';
 import { ApiKeyAuthFactory } from './auth/ApiKeyAuthFactory';
 import { EngineConfigService } from './config/EngineConfigService';
-import { WAHAHealthCheckServiceCore } from './health/WAHAHealthCheckServiceCore';
+import { BASIQAHealthCheckServiceCore } from './health/BASIQAHealthCheckServiceCore';
 import { SessionManagerCore } from './manager.core';
-import { CaslAbilityFactory } from '@waha/core/auth/casl.ability';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
+import { CaslAbilityFactory } from '@basiqa/core/auth/casl.ability';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
 import { ApiKeyAuthService } from './auth/ApiKeyAuthService';
-import { SessionService } from '@waha/core/services/SessionService';
+import { SessionService } from '@basiqa/core/services/SessionService';
 
 export const IMPORTS_CORE = [
   ...AppsModuleExports.imports,
@@ -166,7 +166,7 @@ export const IMPORTS_CORE = [
 const IMPORTS_MEDIA = [
   ConfigModule.forRoot({
     validationSchema: Joi.object({
-      WAHA_MEDIA_STORAGE: Joi.string()
+      BASIQA_MEDIA_STORAGE: Joi.string()
         .valid('LOCAL', 'S3', 'POSTGRESQL')
         .default('LOCAL'),
     }),
@@ -174,17 +174,17 @@ const IMPORTS_MEDIA = [
   ConditionalModule.registerWhen(
     MediaLocalStorageModule,
     (env: NodeJS.ProcessEnv) =>
-      !env['WAHA_MEDIA_STORAGE'] || env['WAHA_MEDIA_STORAGE'] == 'LOCAL',
+      !env['BASIQA_MEDIA_STORAGE'] || env['BASIQA_MEDIA_STORAGE'] == 'LOCAL',
     { debug: isDebugEnabled() },
   ),
   ConditionalModule.registerWhen(
     MediaS3StorageModule,
-    (env: NodeJS.ProcessEnv) => env['WAHA_MEDIA_STORAGE'] == 'S3',
+    (env: NodeJS.ProcessEnv) => env['BASIQA_MEDIA_STORAGE'] == 'S3',
     { debug: isDebugEnabled() },
   ),
   ConditionalModule.registerWhen(
     MediaPsqlStorageModule,
-    (env: NodeJS.ProcessEnv) => env['WAHA_MEDIA_STORAGE'] == 'POSTGRESQL',
+    (env: NodeJS.ProcessEnv) => env['BASIQA_MEDIA_STORAGE'] == 'POSTGRESQL',
     { debug: isDebugEnabled() },
   ),
 ];
@@ -255,8 +255,8 @@ export const PROVIDERS = [
     useClass: SessionManagerCore,
   },
   {
-    provide: WAHAHealthCheckService,
-    useClass: WAHAHealthCheckServiceCore,
+    provide: BASIQAHealthCheckService,
+    useClass: BASIQAHealthCheckServiceCore,
   },
   ChannelsInfoServiceCore,
   ...PROVIDERS_BASE,
@@ -290,7 +290,7 @@ export class AppModuleCore {
   }
 
   static getHttpsOptions(logger: Logger) {
-    const httpsEnabled = parseBool(process.env.WAHA_HTTPS_ENABLED);
+    const httpsEnabled = parseBool(process.env.BASIQA_HTTPS_ENABLED);
     if (!httpsEnabled) {
       return undefined;
     }
@@ -299,7 +299,7 @@ export class AppModuleCore {
   }
 
   static appReady(app: INestApplication, logger: Logger) {
-    const httpsEnabled = parseBool(process.env.WAHA_HTTPS_ENABLED);
+    const httpsEnabled = parseBool(process.env.BASIQA_HTTPS_ENABLED);
     if (!httpsEnabled) {
       return;
     }

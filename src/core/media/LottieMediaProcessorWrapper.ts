@@ -1,8 +1,8 @@
 import {
   IMediaEngineProcessor,
   MediaContent,
-} from '@waha/core/media/IMediaEngineProcessor';
-import { convertLottieZipToWebp } from '@waha/core/utils/lottie-converter';
+} from '@basiqa/core/media/IMediaEngineProcessor';
+import { convertLottieZipToWebp } from '@basiqa/core/utils/lottie-converter';
 
 const LOTTIE_MIMETYPE = 'application/was';
 

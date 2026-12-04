@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   ChatPictureQuery,
   GetChatMessageQuery,
@@ -11,7 +11,7 @@ import {
   OverviewFilter,
   PinMessageRequest,
   ReadChatMessagesQuery,
-} from '@waha/structures/chats.dto';
+} from '@basiqa/structures/chats.dto';
 
 const SessionField = z.string().describe('Session name');
 const ChatIdField = z.string().describe('Chat ID (e.g. 111111111111111@lid)');

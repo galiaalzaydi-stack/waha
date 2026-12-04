@@ -1,7 +1,7 @@
 import {
   extractPhoneDigits,
   shouldSkipPhoneNormalization,
-} from '@waha/apps/phone-numbers/utils/phone';
+} from '@basiqa/apps/phone-numbers/utils/phone';
 import {
   generateBrazilMobileLookupCandidates,
   isBrazilCountryCode,

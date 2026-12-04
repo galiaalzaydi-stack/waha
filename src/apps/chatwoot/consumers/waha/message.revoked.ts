@@ -1,49 +1,49 @@
 import { conversation_message_create } from '@devlikeapro/chatwoot-sdk';
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { MessageType } from '@waha/apps/chatwoot/client/types';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { EventData } from '@waha/apps/chatwoot/consumers/types';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { MessageType } from '@basiqa/apps/chatwoot/client/types';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { EventData } from '@basiqa/apps/chatwoot/consumers/types';
 import {
-  ChatWootWAHABaseConsumer,
+  ChatWootBASIQABaseConsumer,
   IMessageInfo,
-} from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+} from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 import {
   ChatwootMessage,
   MessageMappingService,
-} from '@waha/apps/chatwoot/storage';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { WAHAEvents } from '@waha/structures/enums.dto';
-import { WAHAWebhookMessageRevoked } from '@waha/structures/webhooks.dto';
+} from '@basiqa/apps/chatwoot/storage';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
+import { BASIQAWebhookMessageRevoked } from '@basiqa/structures/webhooks.dto';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { toCusFormat } from '@waha/core/utils/jids';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { toCusFormat } from '@basiqa/core/utils/jids';
 
-@Processor(QueueName.WAHA_MESSAGE_REVOKED, { concurrency: JOB_CONCURRENCY })
-export class WAHAMessageRevokedConsumer extends ChatWootWAHABaseConsumer {
+@Processor(QueueName.BASIQA_MESSAGE_REVOKED, { concurrency: JOB_CONCURRENCY })
+export class BASIQAMessageRevokedConsumer extends ChatWootBASIQABaseConsumer {
   constructor(
     protected readonly manager: SessionManager,
     log: PinoLogger,
     rmutex: RMutexService,
   ) {
-    super(manager, log, rmutex, 'WAHAMessageRevokedConsumer');
+    super(manager, log, rmutex, 'BASIQAMessageRevokedConsumer');
   }
 
-  GetChatId(event: WAHAWebhookMessageRevoked): string {
+  GetChatId(event: BASIQAWebhookMessageRevoked): string {
     return event.payload.after.from;
   }
 
   async Process(
-    job: Job<EventData, any, WAHAEvents>,
+    job: Job<EventData, any, BASIQAEvents>,
     info: IMessageInfo,
   ): Promise<any> {
     const container = await this.DIContainer(job, job.data.app);
-    const event: WAHAWebhookMessageRevoked = job.data.event as any;
+    const event: BASIQAWebhookMessageRevoked = job.data.event as any;
     const handler = new MessageRevokedHandler(
       container.MessageMappingService(),
       container.ContactConversationService(),
@@ -64,7 +64,7 @@ export class MessageRevokedHandler {
     private info: IMessageInfo,
   ) {}
 
-  async handle(event: WAHAWebhookMessageRevoked) {
+  async handle(event: BASIQAWebhookMessageRevoked) {
     const payload = event.payload;
     const messageId = event.payload.revokedMessageId;
     const chatId = payload.after.from;

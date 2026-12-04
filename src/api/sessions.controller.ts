@@ -22,13 +22,13 @@ import {
 import {
   SessionApiParam,
   SessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   SessionLogoutDeprecatedRequest,
   SessionStartDeprecatedRequest,
   SessionStopDeprecatedRequest,
-} from '@waha/structures/sessions.deprecated.dto';
+} from '@basiqa/structures/sessions.deprecated.dto';
 
 import { WhatsappSession } from '../core/abc/session.abc';
 import {
@@ -49,8 +49,8 @@ import { FilterSessions } from '../core/auth/casl.ability';
 import { CheckPolicies } from '../core/auth/policies.decorator';
 import { PoliciesGuard } from '../core/auth/policies.guard';
 import { CanSession, FromBody, FromParam } from '../core/auth/policies';
-import { Action } from '@waha/core/auth/casl.types';
-import { SessionService } from '@waha/core/services/SessionService';
+import { Action } from '@basiqa/core/auth/casl.types';
+import { SessionService } from '@basiqa/core/services/SessionService';
 
 @ApiSecurity('api_key')
 @Controller('api/sessions')
@@ -64,7 +64,7 @@ class SessionsController {
   @CheckPolicies(CanSession(Action.List))
   @ApiOAuth2(['read:items'])
   async list(
-    @Query(new WAHAValidationPipe()) query: ListSessionsQuery,
+    @Query(new BASIQAValidationPipe()) query: ListSessionsQuery,
     @Req() req,
   ): Promise<SessionInfo[]> {
     let sessions = await this.sessionService.getSessions(query.all);
@@ -81,7 +81,7 @@ class SessionsController {
   @ApiOperation({ summary: 'Get session information' })
   @SessionApiParam
   @CheckPolicies(CanSession(Action.Read, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async get(
     @Param('session') name: string,
     @Query() query: SessionInfoQuery,
@@ -142,7 +142,7 @@ class SessionsController {
   })
   @ApiBody({ type: SessionCreateRequest, examples: SessionExamples })
   @CheckPolicies(CanSession(Action.Create))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async create(@Body() request: SessionCreateRequest): Promise<SessionDTO> {
     return this.sessionService.createSession(request);
   }
@@ -152,7 +152,7 @@ class SessionsController {
   @SessionApiParam
   @ApiBody({ type: SessionUpdateRequest, examples: SessionExamples })
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe({ forbidNonWhitelisted: false }))
+  @UsePipes(new BASIQAValidationPipe({ forbidNonWhitelisted: false }))
   async update(
     @Param('session') name: string,
     @Body() request: SessionUpdateRequest,
@@ -168,7 +168,7 @@ class SessionsController {
       'Delete the session with the given name. Stop and logout as well. Idempotent operation.',
   })
   @CheckPolicies(CanSession(Action.Delete, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async delete(@Param('session') name: string): Promise<void> {
     return this.sessionService.deleteSession(name);
   }
@@ -181,7 +181,7 @@ class SessionsController {
       'Start the session with the given name. The session must exist. Idempotent operation.',
   })
   @CheckPolicies(CanSession(Action.Control, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async start(@Param('session') name: string): Promise<SessionDTO> {
     return this.sessionService.startSession(name);
   }
@@ -193,7 +193,7 @@ class SessionsController {
     description: 'Stop the session with the given name. Idempotent operation.',
   })
   @CheckPolicies(CanSession(Action.Control, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async stop(@Param('session') name: string): Promise<SessionDTO> {
     return this.sessionService.stopSession(name);
   }
@@ -206,7 +206,7 @@ class SessionsController {
   })
   @ApiBody({ type: SessionLogoutRequest, required: false })
   @CheckPolicies(CanSession(Action.Control, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async logout(
     @Param('session') name: string,
     @Body() request?: SessionLogoutRequest,
@@ -221,7 +221,7 @@ class SessionsController {
     description: 'Restart the session with the given name.',
   })
   @CheckPolicies(CanSession(Action.Control, FromParam('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async restart(@Param('session') name: string): Promise<SessionDTO> {
     return this.sessionService.restartSession(name);
   }

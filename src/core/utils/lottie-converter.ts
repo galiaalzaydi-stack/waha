@@ -41,7 +41,7 @@ export class LottieConvertError extends Error {
 
 const STICKER_SIZE = 256;
 const envDelayMs = parseInt(
-  process.env['WAHA_LOTTIE_DEFAULT_DELAY_MS'] ?? '',
+  process.env['BASIQA_LOTTIE_DEFAULT_DELAY_MS'] ?? '',
   10,
 );
 const DEFAULT_DELAY_MS = envDelayMs > 0 ? envDelayMs : 100;

@@ -1,8 +1,8 @@
-import { ISessionMeRepository } from '@waha/core/storage/ISessionMeRepository';
-import { SQLMeMigrations, SQLMeSchema } from '@waha/core/storage/sql/schemas';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { MeInfo } from '@waha/structures/sessions.dto';
+import { ISessionMeRepository } from '@basiqa/core/storage/ISessionMeRepository';
+import { SQLMeMigrations, SQLMeSchema } from '@basiqa/core/storage/sql/schemas';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { MeInfo } from '@basiqa/structures/sessions.dto';
 
 class SessionMeInfo {
   id: string;

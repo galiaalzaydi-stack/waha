@@ -1,7 +1,7 @@
-import { PhoneNumbersCorePlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
-import { toCusFormat, toJID } from '@waha/core/utils/jids';
+import { PhoneNumbersCorePlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
+import { toCusFormat, toJID } from '@basiqa/core/utils/jids';
 
-import type { WhatsappSessionNoWebCore } from '@waha/core/engines/noweb/session.noweb.core';
+import type { WhatsappSessionNoWebCore } from '@basiqa/core/engines/noweb/session.noweb.core';
 
 /**
  * NOWEB local tier: the session's contact store, populated from history sync

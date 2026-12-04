@@ -1,6 +1,6 @@
-import { LocalStore } from '@waha/core/storage/LocalStore';
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 
 import { DataStore } from '../../../abc/DataStore';
 import { MongoStorage } from './mongodb/MongoStorage';

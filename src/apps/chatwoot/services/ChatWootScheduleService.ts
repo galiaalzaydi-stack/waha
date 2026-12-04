@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 
 import { QueueName } from '../consumers/QueueName';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
-import { ContactsPullRemove } from '@waha/apps/chatwoot/cli/cmd.contacts';
-import { MessagesPullRemove } from '@waha/apps/chatwoot/cli/cmd.messages';
+import { ContactsPullRemove } from '@basiqa/apps/chatwoot/cli/cmd.contacts';
+import { MessagesPullRemove } from '@basiqa/apps/chatwoot/cli/cmd.messages';
 import { QueueRegistry } from './QueueRegistry';
 
 /**

@@ -1,6 +1,6 @@
 import * as fs from 'node:fs';
 
-import { LoggerBuilder } from '@waha/utils/logging';
+import { LoggerBuilder } from '@basiqa/utils/logging';
 import { Logger } from 'pino';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -16,9 +16,9 @@ export class HttpsExpress {
     // Let's encrypt certificates default paths
     // cert.pem  chain.pem  fullchain.pem  privkey.pem
     //
-    this.keyPath = process.env.WAHA_HTTPS_PATH_KEY || './.secrets/privkey.pem';
-    this.certPath = process.env.WAHA_HTTPS_PATH_CERT || './.secrets/cert.pem';
-    this.caPath = process.env.WAHA_HTTPS_PATH_CA;
+    this.keyPath = process.env.BASIQA_HTTPS_PATH_KEY || './.secrets/privkey.pem';
+    this.certPath = process.env.BASIQA_HTTPS_PATH_CERT || './.secrets/cert.pem';
+    this.caPath = process.env.BASIQA_HTTPS_PATH_CA;
     if (this.caPath == null) {
       this.caPath = './.secrets/chain.pem';
     }

@@ -3,7 +3,7 @@
 #
 
 OWNER=devlikeapro
-REPO=waha-plus
+REPO=basiqa-plus
 
 # list workflows
 gh api -X GET /repos/$OWNER/$REPO/actions/workflows | jq '.workflows[] | .name,.id'

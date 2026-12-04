@@ -1,32 +1,32 @@
 import * as lodash from 'lodash';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
 import {
   ChatID,
   MessagesPullOptions,
   MessagesPullStatusMessage,
   TaskActivity,
-} from '@waha/apps/chatwoot/consumers/task/messages.pull';
-import { ChatWootScheduleService } from '@waha/apps/chatwoot/services/ChatWootScheduleService';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { JobDataTimeout } from '@waha/apps/app_sdk/AppConsumer';
+} from '@basiqa/apps/chatwoot/consumers/task/messages.pull';
+import { ChatWootScheduleService } from '@basiqa/apps/chatwoot/services/ChatWootScheduleService';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { JobDataTimeout } from '@basiqa/apps/app_sdk/AppConsumer';
 import { FlowProducer, Job, JobsOptions, Queue } from 'bullmq';
 import { FlowJob } from 'bullmq/dist/esm/interfaces';
-import { GetAllChatIDs, IsCommandsChat } from '@waha/apps/chatwoot/client/ids';
-import { ChainJobsOneAtATime } from '@waha/apps/app_sdk/JobUtils';
+import { GetAllChatIDs, IsCommandsChat } from '@basiqa/apps/chatwoot/client/ids';
+import { ChainJobsOneAtATime } from '@basiqa/apps/app_sdk/JobUtils';
 import {
   ExponentialRetriesJobOptions,
   JobRemoveOptions,
   merge,
-} from '@waha/apps/app_sdk/constants';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
-import { WAHASelf, WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
+} from '@basiqa/apps/app_sdk/constants';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
+import { BASIQASelf, BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import {
   IgnoreJidConfig,
   isNullJid,
   isPnUser,
   JidFilter,
-} from '@waha/core/utils/jids';
+} from '@basiqa/core/utils/jids';
 
 function oneJob(chat: string, data, opts: JobsOptions): FlowJob {
   data = lodash.cloneDeep(data);
@@ -84,7 +84,7 @@ export async function MessagesPullStart(
         //   keep "all" chats - that's fine
       } else {
         // "all" chats for engine that doesn't support it
-        chats = await resolveAllToChats(ctx.waha, ctx.data.session, options);
+        chats = await resolveAllToChats(ctx.basiqa, ctx.data.session, options);
         if (chats.length == 0) {
           throw new Error(ctx.l.r('cli.cmd.messages.pull.no-chats-found'));
         }
@@ -148,11 +148,11 @@ export async function MessagesPullRemove(
  * WORKING ONLY FOR WEBJS
  */
 async function resolveAllToChats(
-  waha: WAHASelf,
+  basiqa: BASIQASelf,
   sessionName: string,
   options: MessagesPullOptions,
 ): Promise<string[]> {
-  const session = new WAHASessionAPI(sessionName, waha);
+  const session = new BASIQASessionAPI(sessionName, basiqa);
   let chats = await session.getChats({
     limit: undefined,
     offset: undefined,

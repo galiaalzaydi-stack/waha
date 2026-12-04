@@ -1,20 +1,20 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { SerializeWhatsAppKey } from '@waha/apps/chatwoot/client/ids';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { SerializeWhatsAppKey } from '@basiqa/apps/chatwoot/client/ids';
 import {
   ChatWootInboxMessageConsumer,
   LookupAndCheckChatId,
-} from '@waha/apps/chatwoot/consumers/inbox/base';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { MessageMappingService } from '@waha/apps/chatwoot/storage';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+} from '@basiqa/apps/chatwoot/consumers/inbox/base';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { MessageMappingService } from '@basiqa/apps/chatwoot/storage';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 @Processor(QueueName.INBOX_MESSAGE_DELETED, { concurrency: JOB_CONCURRENCY })
 export class ChatWootInboxMessageDeletedConsumer extends ChatWootInboxMessageConsumer {
@@ -31,8 +31,8 @@ export class ChatWootInboxMessageDeletedConsumer extends ChatWootInboxMessageCon
   }
 
   protected async Process(container: DIContainer, body, job: Job) {
-    const waha = container.WAHASelf();
-    const session = new WAHASessionAPI(job.data.session, waha);
+    const basiqa = container.BASIQASelf();
+    const session = new BASIQASessionAPI(job.data.session, basiqa);
     const handler = new MessageDeletedHandler(
       container.MessageMappingService(),
       container.Logger(),
@@ -46,7 +46,7 @@ class MessageDeletedHandler {
   constructor(
     private mappingService: MessageMappingService,
     private logger: ILogger,
-    private session: WAHASessionAPI,
+    private session: BASIQASessionAPI,
   ) {}
 
   async handle(body: any) {

@@ -11,19 +11,19 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WebSocketAuth } from '@waha/core/auth/WebSocketAuth';
-import { WebsocketHeartbeatJob } from '@waha/nestjs/ws/WebsocketHeartbeatJob';
-import { WebSocket } from '@waha/nestjs/ws/ws';
-import { WAHAEvents, WAHAEventsWild } from '@waha/structures/enums.dto';
-import { EventWildUnmask } from '@waha/utils/events';
-import { generatePrefixedId } from '@waha/utils/ids';
-import { redactApiKeyInUrl } from '@waha/utils/logging';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WebSocketAuth } from '@basiqa/core/auth/WebSocketAuth';
+import { WebsocketHeartbeatJob } from '@basiqa/nestjs/ws/WebsocketHeartbeatJob';
+import { WebSocket } from '@basiqa/nestjs/ws/ws';
+import { BASIQAEvents, BASIQAEventsWild } from '@basiqa/structures/enums.dto';
+import { EventWildUnmask } from '@basiqa/utils/events';
+import { generatePrefixedId } from '@basiqa/utils/ids';
+import { redactApiKeyInUrl } from '@basiqa/utils/logging';
 import { IncomingMessage } from 'http';
 import { URL } from 'url';
 import { Server } from 'ws';
-import { CaslAbilityFactory } from '@waha/core/auth/casl.ability';
-import { Action, session as SessionName } from '@waha/core/auth/casl.types';
+import { CaslAbilityFactory } from '@basiqa/core/auth/casl.ability';
+import { Action, session as SessionName } from '@basiqa/core/auth/casl.types';
 
 export enum WebSocketCloseCode {
   NORMAL = 1000,
@@ -52,7 +52,7 @@ export class WebsocketGatewayCore
 
   private readonly logger: LoggerService;
   private heartbeat: WebsocketHeartbeatJob;
-  private eventUnmask = new EventWildUnmask(WAHAEvents, WAHAEventsWild);
+  private eventUnmask = new EventWildUnmask(BASIQAEvents, BASIQAEventsWild);
 
   constructor(
     private manager: SessionManager,
@@ -99,7 +99,7 @@ export class WebsocketGatewayCore
     }
 
     this.logger.debug(`New client connected: ${url} - ${socket.id}`);
-    const events = params.events as WAHAEvents[];
+    const events = params.events as BASIQAEvents[];
     this.logger.debug(
       `Client connected to session: '${session}', events: ${events}, ${socket.id}`,
     );

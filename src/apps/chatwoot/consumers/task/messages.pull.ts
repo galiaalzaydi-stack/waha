@@ -1,42 +1,42 @@
 import { Processor } from '@nestjs/bullmq';
 import * as ms from 'ms';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { JobLink } from '@waha/apps/app_sdk/JobUtils';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { ChatWootTaskConsumer } from '@waha/apps/chatwoot/consumers/task/base';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { JobLink } from '@basiqa/apps/app_sdk/JobUtils';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { ChatWootTaskConsumer } from '@basiqa/apps/chatwoot/consumers/task/base';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job, JobState } from 'bullmq';
 import * as lodash from 'lodash';
 import { PinoLogger } from 'nestjs-pino';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
 import {
   GetChatMessagesFilter,
   GetChatMessagesQuery,
   MessageSortField,
-} from '@waha/structures/chats.dto';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { EnsureSeconds } from '@waha/utils/timehelper';
-import { MessageAnyHandler } from '@waha/apps/chatwoot/consumers/waha/message.any';
-import { MessageReportInfo } from '@waha/apps/chatwoot/consumers/waha/base';
-import { MessageAckEmoji } from '@waha/apps/chatwoot/emoji';
-import { SortOrder } from '@waha/structures/pagination.dto';
+} from '@basiqa/structures/chats.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { EnsureSeconds } from '@basiqa/utils/timehelper';
+import { MessageAnyHandler } from '@basiqa/apps/chatwoot/consumers/basiqa/message.any';
+import { MessageReportInfo } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { MessageAckEmoji } from '@basiqa/apps/chatwoot/emoji';
+import { SortOrder } from '@basiqa/structures/pagination.dto';
 import {
   ArrayPaginator,
   PaginatorParams,
-} from '@waha/apps/app_sdk/waha/Paginator';
-import { EngineHelper } from '@waha/apps/chatwoot/waha/engines';
-import { IgnoreJidConfig, isNullJid, JidFilter } from '@waha/core/utils/jids';
-import { ErrorRenderer } from '@waha/apps/chatwoot/error/ErrorRenderer';
-import { IsCommandsChat } from '@waha/apps/chatwoot/client/ids';
-import { CommandPrefix } from '@waha/apps/chatwoot/cli';
-import { QueueManager } from '@waha/apps/chatwoot/services/QueueManager';
-import { addUnique } from '@waha/utils/list';
+} from '@basiqa/apps/app_sdk/basiqa/Paginator';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa/engines';
+import { IgnoreJidConfig, isNullJid, JidFilter } from '@basiqa/core/utils/jids';
+import { ErrorRenderer } from '@basiqa/apps/chatwoot/error/ErrorRenderer';
+import { IsCommandsChat } from '@basiqa/apps/chatwoot/client/ids';
+import { CommandPrefix } from '@basiqa/apps/chatwoot/cli';
+import { QueueManager } from '@basiqa/apps/chatwoot/services/QueueManager';
+import { addUnique } from '@basiqa/utils/list';
 
 export enum ChatID {
   ALL = 'all',
@@ -127,8 +127,8 @@ export class TaskMessagesPullConsumer extends ChatWootTaskConsumer {
     const options: MessagesPullOptions = job.data.options;
     const locale = container.Locale();
     const conversation = this.conversationForReport(container, job.data.body);
-    const waha = container.WAHASelf();
-    const session = new WAHASessionAPI(job.data.session, waha);
+    const basiqa = container.BASIQASelf();
+    const session = new BASIQASessionAPI(job.data.session, basiqa);
     const handler = new MessagesPullHandler(
       this.queueManager,
       container,
@@ -153,7 +153,7 @@ class MessagesPullHandler {
     protected signal: AbortSignal,
     protected logger: ILogger,
     conversation: Conversation,
-    protected session: WAHASessionAPI,
+    protected session: BASIQASessionAPI,
     protected l: Locale,
   ) {
     this.activity = new TaskActivity(l, conversation);
@@ -214,7 +214,7 @@ class MessagesPullHandler {
     if (options.pause) {
       const queues = [
         ...this.queueManager.resolve('inbox'),
-        ...this.queueManager.resolve('waha'),
+        ...this.queueManager.resolve('basiqa'),
       ];
       await this.queueManager.pause(queues);
       await this.activity.queue(true);
@@ -234,7 +234,7 @@ class MessagesPullHandler {
     if (options.pause) {
       const queues = [
         ...this.queueManager.resolve('inbox'),
-        ...this.queueManager.resolve('waha'),
+        ...this.queueManager.resolve('basiqa'),
       ];
       await this.queueManager.resume(queues);
       await this.activity.queue(false);
@@ -293,7 +293,7 @@ class MessagesPullHandler {
       info,
       this.session,
       container.Locale(),
-      container.WAHASelf(),
+      container.BASIQASelf(),
       container.OutgoingMode(),
     );
     handler.force = options.force;

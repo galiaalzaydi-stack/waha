@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { WhatsappConfigService } from '@waha/config.service';
-import { EngineConfigService } from '@waha/core/config/EngineConfigService';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { PsqlFilesController } from '@waha/core/media/psql/api/psql.files.controller';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { EngineConfigService } from '@basiqa/core/config/EngineConfigService';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { PsqlFilesController } from '@basiqa/core/media/psql/api/psql.files.controller';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 
 import { MediaPsqlStorageConfig } from './MediaPsqlStorageConfig';
 import { MediaPsqlStorageFactory } from './MediaPsqlStorageFactory';

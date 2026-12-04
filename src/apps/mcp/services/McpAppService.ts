@@ -1,12 +1,12 @@
 import { Injectable, UnprocessableEntityException } from '@nestjs/common';
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
-import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { AppRepository } from '@waha/apps/app_sdk/storage/AppRepository';
-import { McpAppConfig } from '@waha/apps/mcp/dto/config.dto';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { ApiKeyService } from '@waha/core/services/ApiKeyService';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
+import { IAppService } from '@basiqa/apps/app_sdk/services/IAppService';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { AppRepository } from '@basiqa/apps/app_sdk/storage/AppRepository';
+import { McpAppConfig } from '@basiqa/apps/mcp/dto/config.dto';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { ApiKeyService } from '@basiqa/core/services/ApiKeyService';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 @Injectable()
@@ -45,7 +45,7 @@ export class McpAppService implements IAppService {
       ...(app.config ?? {}),
       key_id: keyDto.id,
     } as McpAppConfig;
-    const repo = new AppRepository(manager.store.getWAHADatabase());
+    const repo = new AppRepository(manager.store.getBASIQADatabase());
     await repo.update(app.id, { config: updatedConfig });
     app.config = updatedConfig;
   }

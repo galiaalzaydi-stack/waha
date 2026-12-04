@@ -1,19 +1,19 @@
 import { Argument, Command, Option } from 'commander';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
 import {
   JobAttemptsOption,
   JobTimeoutOption,
   ParseMS,
   NotNegativeNumber,
   ProgressOption,
-} from '@waha/apps/chatwoot/cli/utils/options';
+} from '@basiqa/apps/chatwoot/cli/utils/options';
 import {
   MessagesPullStart,
   MessagesPullStatus,
-} from '@waha/apps/chatwoot/cli/cmd.messages';
-import { MessagesPullOptions } from '@waha/apps/chatwoot/consumers/task/messages.pull';
+} from '@basiqa/apps/chatwoot/cli/cmd.messages';
+import { MessagesPullOptions } from '@basiqa/apps/chatwoot/consumers/task/messages.pull';
 import { JobsOptions } from 'bullmq';
-import { JobDataTimeout } from '@waha/apps/app_sdk/AppConsumer';
+import { JobDataTimeout } from '@basiqa/apps/app_sdk/AppConsumer';
 
 export function AddMessagesCommand(
   program: Command,

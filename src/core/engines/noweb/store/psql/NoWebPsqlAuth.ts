@@ -1,5 +1,5 @@
-import esm from '@waha/vendor/esm';
-import { PsqlNowebAuthRepository } from '@waha/core/engines/noweb/store/psql/PsqlAuthRepository';
+import esm from '@basiqa/vendor/esm';
+import { PsqlNowebAuthRepository } from '@basiqa/core/engines/noweb/store/psql/PsqlAuthRepository';
 import Knex from 'knex';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires

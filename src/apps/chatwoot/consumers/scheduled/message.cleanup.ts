@@ -1,15 +1,15 @@
 import { Processor } from '@nestjs/bullmq';
 import { Injectable } from '@nestjs/common';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
 import { ChatWootScheduledConsumer } from './base';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 /**
  * Scheduled consumer for message cleanup tasks

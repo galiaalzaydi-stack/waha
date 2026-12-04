@@ -2,10 +2,10 @@ import type {
   LabelAssociation,
   LabelAssociationType,
 } from '@adiwajshing/baileys/lib/Types/LabelAssociation';
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { NowebLabelAssociationsMetadata } from '@waha/core/engines/noweb/store/metadata';
-import { NowebLabelAssociationsSchema } from '@waha/core/engines/noweb/store/schemas';
-import { SqlLabelAssociationsMethods } from '@waha/core/engines/noweb/store/sql/SqlLabelAssociationsMethods';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { NowebLabelAssociationsMetadata } from '@basiqa/core/engines/noweb/store/metadata';
+import { NowebLabelAssociationsSchema } from '@basiqa/core/engines/noweb/store/schemas';
+import { SqlLabelAssociationsMethods } from '@basiqa/core/engines/noweb/store/sql/SqlLabelAssociationsMethods';
 
 import { NOWEBSqlite3KVRepository } from './NOWEBSqlite3KVRepository';
 

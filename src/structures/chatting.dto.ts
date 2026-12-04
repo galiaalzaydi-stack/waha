@@ -1,7 +1,7 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
-import { IsFileType } from '@waha/nestjs/validation/IsFileType';
-import { TrimString, TrimStrings } from '@waha/nestjs/validation/TrimString';
-import { GetChatMessagesQuery } from '@waha/structures/chats.dto';
+import { IsFileType } from '@basiqa/nestjs/validation/IsFileType';
+import { TrimString, TrimStrings } from '@basiqa/nestjs/validation/TrimString';
+import { GetChatMessagesQuery } from '@basiqa/structures/chats.dto';
 import { plainToInstance, Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -255,7 +255,7 @@ export class LinkPreviewData {
       url:
         process.env.WHATSAPP_SWAGGER_JPG_EXAMPLE_URL ||
         'https://picsum.photos/1024',
-      // 'https://github.com/devlikeapro/waha/raw/core/examples/waha.jpg',
+      // 'https://github.com/devlikeapro/basiqa/raw/core/examples/basiqa.jpg',
     },
   })
   image?: FileType;

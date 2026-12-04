@@ -1,9 +1,9 @@
-import { CallData } from '@waha/structures/calls.dto';
-import { MessageSource } from '@waha/structures/responses.dto';
-import { SerializeMessageKey } from '@waha/core/utils/ids';
-import { WAHAEvents } from '@waha/structures/enums.dto';
-import { MessageBaseHandlerPayload } from '@waha/apps/chatwoot/consumers/waha/base';
-import { EngineHelper } from '@waha/apps/chatwoot/waha';
+import { CallData } from '@basiqa/structures/calls.dto';
+import { MessageSource } from '@basiqa/structures/responses.dto';
+import { SerializeMessageKey } from '@basiqa/core/utils/ids';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
+import { MessageBaseHandlerPayload } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { EngineHelper } from '@basiqa/apps/chatwoot/basiqa';
 
 export function ShouldProcessCall(event: { payload: CallData }): boolean {
   if (event.payload.isGroup) {
@@ -22,9 +22,9 @@ export type CallMessagePayload = CallData &
   MessageBaseHandlerPayload & { callId: string };
 
 const SUFFIX = {
-  [WAHAEvents.CALL_RECEIVED]: '0',
-  [WAHAEvents.CALL_ACCEPTED]: '1',
-  [WAHAEvents.CALL_REJECTED]: '2',
+  [BASIQAEvents.CALL_RECEIVED]: '0',
+  [BASIQAEvents.CALL_ACCEPTED]: '1',
+  [BASIQAEvents.CALL_REJECTED]: '2',
 };
 type Events = keyof typeof SUFFIX;
 

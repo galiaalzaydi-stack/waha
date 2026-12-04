@@ -1,4 +1,4 @@
-import { S3MediaData } from '@waha/structures/media.s3.dto';
+import { S3MediaData } from '@basiqa/structures/media.s3.dto';
 
 /**
  * Handles saving data to the physical storage
@@ -48,11 +48,11 @@ abstract class IMediaStorage {
 export function getMetadata(data: MediaData): any {
   const now = new Date();
   return {
-    'waha-session': data.session,
-    'waha-chat-id': data.message.chatId,
-    'waha-message-id': data.message.id,
-    'waha-media-filename': data.file.filename,
-    'waha-created-at': now.getTime(),
+    'basiqa-session': data.session,
+    'basiqa-chat-id': data.message.chatId,
+    'basiqa-message-id': data.message.id,
+    'basiqa-media-filename': data.file.filename,
+    'basiqa-created-at': now.getTime(),
   };
 }
 

@@ -1,27 +1,27 @@
 import { Injectable, UnprocessableEntityException } from '@nestjs/common';
-import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { CacheForConfig } from '@waha/apps/chatwoot/cache/ConversationCache';
-import { CHATWOOT_CUSTOM_ATTRIBUTES } from '@waha/apps/chatwoot/const';
-import { ChatWootAppConfig } from '@waha/apps/chatwoot/dto/config.dto';
-import { ChatWootScheduleService } from '@waha/apps/chatwoot/services/ChatWootScheduleService';
-import { ChatWootWAHAQueueService } from '@waha/apps/chatwoot/services/ChatWootWAHAQueueService';
-import { App } from '@waha/apps/chatwoot/storage';
-import { AppDB } from '@waha/apps/app_sdk/storage/types';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { IAppService } from '@basiqa/apps/app_sdk/services/IAppService';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { CacheForConfig } from '@basiqa/apps/chatwoot/cache/ConversationCache';
+import { CHATWOOT_CUSTOM_ATTRIBUTES } from '@basiqa/apps/chatwoot/const';
+import { ChatWootAppConfig } from '@basiqa/apps/chatwoot/dto/config.dto';
+import { ChatWootScheduleService } from '@basiqa/apps/chatwoot/services/ChatWootScheduleService';
+import { ChatWootBASIQAQueueService } from '@basiqa/apps/chatwoot/services/ChatWootBASIQAQueueService';
+import { App } from '@basiqa/apps/chatwoot/storage';
+import { AppDB } from '@basiqa/apps/app_sdk/storage/types';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 import { DIContainer } from '../di/DIContainer';
 
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 import { session } from 'passport';
-import { i18n } from '@waha/apps/chatwoot/i18n';
+import { i18n } from '@basiqa/apps/chatwoot/i18n';
 
 @Injectable()
 export class ChatWootAppService implements IAppService {
   constructor(
-    private chatWootWAHAQueueService: ChatWootWAHAQueueService,
+    private chatWootBASIQAQueueService: ChatWootBASIQAQueueService,
     private chatWootScheduleService: ChatWootScheduleService,
     @InjectPinoLogger('ChatWootAppService')
     protected logger: PinoLogger,
@@ -118,7 +118,7 @@ export class ChatWootAppService implements IAppService {
     app: App<ChatWootAppConfig>,
   ): Promise<void> {
     const appDb = app as unknown as AppDB;
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const di = new DIContainer(appDb.pk, app.config, this.logger, knex);
     await di.MessageMappingService().purge();
     await di.MessageStatusService().purge();
@@ -176,7 +176,7 @@ export class ChatWootAppService implements IAppService {
   }
 
   beforeSessionStart(app: App<ChatWootAppConfig>, session: WhatsappSession) {
-    this.chatWootWAHAQueueService.listenEvents(app, session);
+    this.chatWootBASIQAQueueService.listenEvents(app, session);
   }
 
   afterSessionStart(app: App<ChatWootAppConfig>, session: WhatsappSession) {

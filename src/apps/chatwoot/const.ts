@@ -1,11 +1,11 @@
-import { CustomAttribute } from '@waha/apps/chatwoot/client/CustomAttributesService';
+import { CustomAttribute } from '@basiqa/apps/chatwoot/client/CustomAttributesService';
 
 import { CustomAttributeModel, CustomAttributeType } from './client/types';
 
 export enum AttributeKey {
-  WA_CHAT_ID = 'waha_whatsapp_chat_id',
-  WA_JID = 'waha_whatsapp_jid',
-  WA_LID = 'waha_whatsapp_lid',
+  WA_CHAT_ID = 'basiqa_whatsapp_chat_id',
+  WA_JID = 'basiqa_whatsapp_jid',
+  WA_LID = 'basiqa_whatsapp_lid',
 }
 
 export const CHATWOOT_CUSTOM_ATTRIBUTES: CustomAttribute[] = [

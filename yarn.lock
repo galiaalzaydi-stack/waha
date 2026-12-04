@@ -14154,9 +14154,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"waha@workspace:.":
+"basiqa@workspace:.":
   version: 0.0.0-use.local
-  resolution: "waha@workspace:."
+  resolution: "basiqa@workspace:."
   dependencies:
     "@adiwajshing/baileys": "github:devlikeapro/Baileys#fork-master-2026-04-28"
     "@adiwajshing/keyed-db": "npm:^0.2.4"

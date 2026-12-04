@@ -1,11 +1,11 @@
-import type { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { WAHAEvents } from '@waha/structures/enums.dto';
+import type { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
 import { Observable } from 'rxjs';
 
 type EventFn = (events$: Observable<any>) => void;
 
 interface EventSubscriptionMetadata {
-  event: WAHAEvents;
+  event: BASIQAEvents;
   propertyKey: string;
 }
 
@@ -33,12 +33,12 @@ function collectEventSubscriptions(ctor: any): EventSubscriptionMetadata[] {
 /**
  * Passes the session event observable to the decorated (public) method once, the method subscribes itself:
  *
- * @PluginEvent(WAHAEvents.SESSION_STATUS)
+ * @PluginEvent(BASIQAEvents.SESSION_STATUS)
  * onSessionStatus(events$: Observable<WASessionStatusBody>) {
  *   events$.subscribe({ next: ..., complete: ... });
  * }
  */
-export function PluginEvent(event: WAHAEvents) {
+export function PluginEvent(event: BASIQAEvents) {
   return function <K extends string, T extends Record<K, EventFn>>(
     target: T,
     propertyKey: K,

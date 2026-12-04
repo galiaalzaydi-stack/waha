@@ -1,8 +1,8 @@
 import { Injectable, UnprocessableEntityException } from '@nestjs/common';
-import { IAppsService } from '@waha/apps/app_sdk/services/IAppsService';
-import { DataStore } from '@waha/core/abc/DataStore';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { IAppsService } from '@basiqa/apps/app_sdk/services/IAppsService';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import { Knex } from 'knex';
 
 import { App } from '../dto/app.dto';
@@ -10,7 +10,7 @@ import { App } from '../dto/app.dto';
 class AppsIsDisabledError extends UnprocessableEntityException {
   constructor() {
     super(
-      "Apps are disabled. Enable it by setting 'WAHA_APPS_ENABLED=True' environment variable.",
+      "Apps are disabled. Enable it by setting 'BASIQA_APPS_ENABLED=True' environment variable.",
     );
   }
 }

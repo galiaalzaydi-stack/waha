@@ -1,7 +1,7 @@
 import {
   GroupMemberTag,
   INowebGroupMemberTagsRepository,
-} from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+} from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
 
 import { MongoRepository } from './MongoRepository';
 

@@ -1,11 +1,11 @@
-import { IMediaStorage, MediaData } from '@waha/core/media/IMediaStorage';
-import { SECOND } from '@waha/structures/enums.dto';
+import { IMediaStorage, MediaData } from '@basiqa/core/media/IMediaStorage';
+import { SECOND } from '@basiqa/structures/enums.dto';
 import * as fsp from 'fs/promises';
 import * as path from 'path';
 import { Logger } from 'pino';
 import fs = require('fs');
-import { fileExists } from '@waha/utils/files';
-import { setLongTimeout } from '@waha/utils/promiseTimeout';
+import { fileExists } from '@basiqa/utils/files';
+import { setLongTimeout } from '@basiqa/utils/promiseTimeout';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const writeFileAtomic = require('write-file-atomic');

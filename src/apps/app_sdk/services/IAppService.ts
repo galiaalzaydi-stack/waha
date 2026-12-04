@@ -1,8 +1,8 @@
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
-import { DataStore } from '@waha/core/abc/DataStore';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
 
 /**
  * Exact App service

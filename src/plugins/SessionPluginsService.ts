@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
+import type { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
 
 /**
  * Contract for modules contributing session plugins - register the implementation in SessionPluginsService.

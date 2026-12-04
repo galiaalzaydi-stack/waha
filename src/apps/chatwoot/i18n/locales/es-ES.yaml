@@ -3,11 +3,11 @@ locale.name: '🇪🇸 Español (Spanish)'
 
 # Código de locale base - debe ser un locale BCP 47 válido
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA lo utiliza para formatear números, moneda y fecha/hora
+# BASIQA lo utiliza para formatear números, moneda y fecha/hora
 locale.base: 'es-ES'
 
 app.inbox.contact.name: 'Integración de WhatsApp'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # "opciones" de date.toLocaleString
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ ¡Cuenta desautorizada con éxito!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **¡Nueva Versión Disponible!**
 
   Versión actual: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _Para desactivar estas notificaciones, envía_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **¡Apoya a WAHA!**
+basiqa.core.version.used: |-
+  ❤️ **¡Apoya a BASIQA!**
 
-  Estás usando la versión gratuita **WAHA Core**. Si encuentras útil este proyecto, por favor considera apoyar su desarrollo.
+  Estás usando la versión gratuita **BASIQA Core**. Si encuentras útil este proyecto, por favor considera apoyar su desarrollo.
 
   Tu apoyo es la única forma en que podemos seguir trabajando en actualizaciones, correcciones y nuevas funciones.
 

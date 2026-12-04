@@ -1,5 +1,5 @@
-import { IJsonQuery } from '@waha/core/storage/sql/IJsonQuery';
-import { PaginationParams, SortOrder } from '@waha/structures/pagination.dto';
+import { IJsonQuery } from '@basiqa/core/storage/sql/IJsonQuery';
+import { PaginationParams, SortOrder } from '@basiqa/structures/pagination.dto';
 import * as lodash from 'lodash';
 
 export abstract class Paginator {

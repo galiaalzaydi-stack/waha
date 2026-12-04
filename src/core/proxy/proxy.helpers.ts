@@ -3,12 +3,12 @@ import { HttpsProxyAgent } from 'https-proxy-agent';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { URL } from 'url';
 
-import { WhatsappConfigService } from '@waha/config.service';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { Agents } from '@waha/core/engines/noweb/types';
-import { ProxyError, UnsupportedProxySchemeError } from '@waha/core/exceptions';
-import { ProxyScheme } from '@waha/structures/enums.dto';
-import { ProxyConfig } from '@waha/structures/sessions.dto';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { Agents } from '@basiqa/core/engines/noweb/types';
+import { ProxyError, UnsupportedProxySchemeError } from '@basiqa/core/exceptions';
+import { ProxyScheme } from '@basiqa/structures/enums.dto';
+import { ProxyConfig } from '@basiqa/structures/sessions.dto';
 
 export function getProxyConfig(
   config: WhatsappConfigService,

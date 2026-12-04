@@ -1,8 +1,8 @@
-import { DataStore } from '@waha/core/abc/DataStore';
-import { LocalStore } from '@waha/core/storage/LocalStore';
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { makeSureJsonFile } from '@waha/core/utils/jsonutils';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { makeSureJsonFile } from '@basiqa/core/utils/jsonutils';
 import { join } from 'path';
 
 import { NoWebMongoDbAuth } from './store/mongodb/NoWebMongoDbAuth';
@@ -33,7 +33,7 @@ export class NowebAuthFactoryCore {
 
   protected async buildLocalAuth(store: LocalStore, name: string) {
     // Quick fix for
-    // https://github.com/devlikeapro/waha/issues/347
+    // https://github.com/devlikeapro/basiqa/issues/347
     // We can remove it after some time and the fix
     // https://github.com/WhiskeySockets/Baileys/pull/824
     await this.makeCredsJsonValid(store, name);

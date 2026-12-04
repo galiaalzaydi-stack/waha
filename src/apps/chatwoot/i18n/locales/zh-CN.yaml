@@ -3,11 +3,11 @@ locale.name: '🇨🇳 中文（Simplified Chinese）'
 
 # 基础语言代码 - 必须是有效的 BCP 47 语言区域
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA 使用它来格式化数字、货币和日期时间。
+# BASIQA 使用它来格式化数字、货币和日期时间。
 locale.base: 'zh-CN'
 
-app.inbox.contact.name: 'WhatsApp 集成（WAHA）'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.name: 'WhatsApp 集成（BASIQA）'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # date.toLocaleString 的 "options"
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ 账号已成功取消授权！
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **有新版本可用！**
 
   当前版本：**{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _要禁用这些通知，请发送_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **支持 WAHA！**
+basiqa.core.version.used: |-
+  ❤️ **支持 BASIQA！**
 
-  你正在使用免费的 **WAHA Core** 版本。如果你觉得该项目有帮助，请考虑支持其开发。
+  你正在使用免费的 **BASIQA Core** 版本。如果你觉得该项目有帮助，请考虑支持其开发。
 
   你的支持是我们持续进行更新、修复和新增功能的唯一动力。
 

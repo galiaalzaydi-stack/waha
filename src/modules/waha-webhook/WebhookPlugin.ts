@@ -1,9 +1,9 @@
-import { populateSessionInfo } from '@waha/core/abc/manager.abc';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { WebhookSender } from '@waha/modules/waha-webhook/WebhookPlugin.sender';
-import { WAHAEvents, WAHAEventsWild } from '@waha/structures/enums.dto';
-import { WebhookConfig } from '@waha/structures/webhooks.config.dto';
-import { EventWildUnmask } from '@waha/utils/events';
+import { populateSessionInfo } from '@basiqa/core/abc/manager.abc';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { WebhookSender } from '@basiqa/modules/basiqa-webhook/WebhookPlugin.sender';
+import { BASIQAEvents, BASIQAEventsWild } from '@basiqa/structures/enums.dto';
+import { WebhookConfig } from '@basiqa/structures/webhooks.config.dto';
+import { EventWildUnmask } from '@basiqa/utils/events';
 
 export class WebhookPluginConfig {
   webhooks: WebhookConfig | null;
@@ -13,7 +13,7 @@ export class WebhookPluginConfig {
  * Sends session events to the configured webhooks (per session and predefined ones)
  */
 export class WebhookPlugin extends SessionPlugin<WebhookPluginConfig> {
-  private eventUnmask = new EventWildUnmask(WAHAEvents, WAHAEventsWild);
+  private eventUnmask = new EventWildUnmask(BASIQAEvents, BASIQAEventsWild);
 
   attach(): void {
     for (const webhookConfig of this.webhooks()) {
@@ -33,14 +33,14 @@ export class WebhookPlugin extends SessionPlugin<WebhookPluginConfig> {
     return webhooks;
   }
 
-  private getSuitableEvents(events: WAHAEvents[] | string[]): WAHAEvents[] {
+  private getSuitableEvents(events: BASIQAEvents[] | string[]): BASIQAEvents[] {
     const result = this.eventUnmask.unmask(events);
     if (result.unknown.length > 0) {
       this.logger.warn(
         `Ignoring unknown webhook events: ${result.unknown.join(', ')}`,
       );
     }
-    return result.events as WAHAEvents[];
+    return result.events as BASIQAEvents[];
   }
 
   private configure(webhook: WebhookConfig) {

@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   ProfileNameRequest,
   ProfilePictureRequest,
   ProfileStatusRequest,
-} from '@waha/structures/profile.dto';
+} from '@basiqa/structures/profile.dto';
 
 const SessionField = z.string().describe('Session name');
 

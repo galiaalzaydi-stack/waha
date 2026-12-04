@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { S3MediaData } from '@waha/structures/media.s3.dto';
+import { S3MediaData } from '@basiqa/structures/media.s3.dto';
 
 export class WAMedia {
   @ApiProperty({
@@ -54,7 +54,7 @@ export class VoiceFileDTO extends FileDTO {
     description: 'The URL for the voice file',
     example:
       process.env.WHATSAPP_SWAGGER_VIDEO_EXAMPLE_URL ||
-      'https://github.com/devlikeapro/waha/raw/core/examples/voice.mp3',
+      'https://github.com/devlikeapro/basiqa/raw/core/examples/voice.mp3',
   })
   url?: string;
 }
@@ -62,7 +62,7 @@ export class VoiceFileDTO extends FileDTO {
 export class VideoFileDTO extends FileDTO {
   @ApiProperty({
     description: 'The URL for the video file',
-    example: 'https://github.com/devlikeapro/waha/raw/core/examples/video.mp4',
+    example: 'https://github.com/devlikeapro/basiqa/raw/core/examples/video.mp4',
   })
   url?: string;
 }

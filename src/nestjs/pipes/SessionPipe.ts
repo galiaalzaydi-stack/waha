@@ -1,7 +1,7 @@
 import { Injectable, PipeTransform } from '@nestjs/common';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { WAHASessionStatus } from '@waha/structures/enums.dto';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { BASIQASessionStatus } from '@basiqa/structures/enums.dto';
 
 /**
  * Get session name and return Whatsapp session back (if exists)
@@ -19,7 +19,7 @@ export class SessionPipe implements PipeTransform<WhatsappSession> {
 
 @Injectable()
 class StatusSessionPipe implements PipeTransform<WhatsappSession> {
-  STATUSES: WAHASessionStatus[];
+  STATUSES: BASIQASessionStatus[];
 
   constructor(private manager: SessionManager) {}
 
@@ -30,10 +30,10 @@ class StatusSessionPipe implements PipeTransform<WhatsappSession> {
 
 @Injectable()
 export class WorkingSessionPipe extends StatusSessionPipe {
-  STATUSES = [WAHASessionStatus.WORKING];
+  STATUSES = [BASIQASessionStatus.WORKING];
 }
 
 @Injectable()
 export class QRCodeSessionPipe extends StatusSessionPipe {
-  STATUSES = [WAHASessionStatus.SCAN_QR_CODE];
+  STATUSES = [BASIQASessionStatus.SCAN_QR_CODE];
 }

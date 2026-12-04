@@ -1,13 +1,13 @@
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { PixTemplatePayload, TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { isEmptyString } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/text';
-import { WhatsappToMarkdown } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/markdown';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { PixTemplatePayload, TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { isEmptyString } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/text';
+import { WhatsappToMarkdown } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/markdown';
 import * as lodash from 'lodash';
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 
 export class PixMessage implements MessageToChatWootConverter {
   constructor(

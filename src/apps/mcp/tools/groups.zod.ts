@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   CreateGroupRequest,
   DescriptionRequest,
@@ -12,9 +12,9 @@ import {
   SettingsMemberShareHistoryMode,
   SettingsSecurityChangeInfo,
   SubjectRequest,
-} from '@waha/structures/groups.dto';
-import { ChatPictureQuery } from '@waha/structures/chats.dto';
-import { ProfilePictureRequest } from '@waha/structures/profile.dto';
+} from '@basiqa/structures/groups.dto';
+import { ChatPictureQuery } from '@basiqa/structures/chats.dto';
+import { ProfilePictureRequest } from '@basiqa/structures/profile.dto';
 
 const SessionField = z.string().describe('Session name');
 const GroupIdField = z.string().describe('Group ID (e.g. 123456789@g.us)');

@@ -9,13 +9,13 @@ import type { Label } from '@adiwajshing/baileys/lib/Types/Label';
 import {
   GetChatMessagesFilter,
   OverviewFilter,
-} from '@waha/structures/chats.dto';
-import { GroupMemberTag } from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
+} from '@basiqa/structures/chats.dto';
+import { GroupMemberTag } from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
 import {
   LimitOffsetParams,
   PaginationParams,
-} from '@waha/structures/pagination.dto';
+} from '@basiqa/structures/pagination.dto';
 
 export interface INowebStore {
   presences: any;

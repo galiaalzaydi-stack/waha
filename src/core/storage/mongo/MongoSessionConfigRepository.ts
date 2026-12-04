@@ -1,4 +1,4 @@
-import { SessionConfig } from '@waha/structures/sessions.dto';
+import { SessionConfig } from '@basiqa/structures/sessions.dto';
 import { Collection, Db } from 'mongodb';
 
 import { ISessionConfigRepository } from '../../../core/storage/ISessionConfigRepository';

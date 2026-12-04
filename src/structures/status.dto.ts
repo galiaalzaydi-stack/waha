@@ -1,5 +1,5 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
-import { ConvertApiProperty } from '@waha/structures/properties.dto';
+import { ConvertApiProperty } from '@basiqa/structures/properties.dto';
 
 import {
   BinaryFile,

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { IApiKeyAuth } from '@waha/core/auth/auth';
-import { SessionActions } from '@waha/core/auth/casl.types';
-import { HeaderOrQueryApiKeyStrategy } from '@waha/core/auth/HeaderOrQueryApiKeyStrategy';
+import { IApiKeyAuth } from '@basiqa/core/auth/auth';
+import { SessionActions } from '@basiqa/core/auth/casl.types';
+import { HeaderOrQueryApiKeyStrategy } from '@basiqa/core/auth/HeaderOrQueryApiKeyStrategy';
 import { ApiKeyAuthService } from './ApiKeyAuthService';
 
 export interface User {

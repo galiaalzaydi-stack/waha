@@ -7,7 +7,7 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { MediaS3StorageConfig } from '@waha/core/media/s3/MediaS3StorageConfig';
+import { MediaS3StorageConfig } from '@basiqa/core/media/s3/MediaS3StorageConfig';
 import { Readable } from 'stream';
 
 @ApiSecurity('api_key')

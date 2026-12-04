@@ -1,14 +1,14 @@
-import { Sqlite3SchemaValidation } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3SchemaValidation';
+import { Sqlite3SchemaValidation } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3SchemaValidation';
 import {
   IApiKeyRepository,
   ApiKey,
-} from '@waha/core/storage/IApiKeyRepository';
-import { LocalStore } from '@waha/core/storage/LocalStore';
+} from '@basiqa/core/storage/IApiKeyRepository';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
 import {
   SQLApiKeyMigrations,
   SQLApiKeySchema,
-} from '@waha/core/storage/sql/schemas';
-import { Sqlite3KVRepository } from '@waha/core/storage/sqlite3/Sqlite3KVRepository';
+} from '@basiqa/core/storage/sql/schemas';
+import { Sqlite3KVRepository } from '@basiqa/core/storage/sqlite3/Sqlite3KVRepository';
 
 export class Sqlite3ApiKeyRepository
   extends Sqlite3KVRepository<ApiKey>
@@ -31,7 +31,7 @@ export class Sqlite3ApiKeyRepository
   }
 
   constructor(store: LocalStore) {
-    const knex = store.getWAHADatabase();
+    const knex = store.getBASIQADatabase();
     super(knex);
   }
 

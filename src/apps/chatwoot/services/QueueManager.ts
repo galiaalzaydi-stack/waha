@@ -1,7 +1,7 @@
 import { QueueName } from '../consumers/QueueName';
-import { QueueRegistry } from '@waha/apps/chatwoot/services/QueueRegistry';
+import { QueueRegistry } from '@basiqa/apps/chatwoot/services/QueueRegistry';
 import { Injectable } from '@nestjs/common';
-import { QueueNameRepr } from '@waha/apps/app_sdk/JobUtils';
+import { QueueNameRepr } from '@basiqa/apps/app_sdk/JobUtils';
 
 const Managable = true;
 const Locked = false;
@@ -23,15 +23,15 @@ export class QueueManager {
       [QueueName.SCHEDULED_CHECK_TIER]: Locked,
       [QueueName.TASK_CONTACTS_PULL]: Locked,
       [QueueName.TASK_MESSAGES_PULL]: Locked,
-      [QueueName.WAHA_SESSION_STATUS]: Locked,
-      [QueueName.WAHA_MESSAGE_ANY]: Managable,
-      [QueueName.WAHA_MESSAGE_REACTION]: Managable,
-      [QueueName.WAHA_MESSAGE_EDITED]: Managable,
-      [QueueName.WAHA_MESSAGE_REVOKED]: Managable,
-      [QueueName.WAHA_MESSAGE_ACK]: Managable,
-      [QueueName.WAHA_CALL_RECEIVED]: Managable,
-      [QueueName.WAHA_CALL_ACCEPTED]: Managable,
-      [QueueName.WAHA_CALL_REJECTED]: Managable,
+      [QueueName.BASIQA_SESSION_STATUS]: Locked,
+      [QueueName.BASIQA_MESSAGE_ANY]: Managable,
+      [QueueName.BASIQA_MESSAGE_REACTION]: Managable,
+      [QueueName.BASIQA_MESSAGE_EDITED]: Managable,
+      [QueueName.BASIQA_MESSAGE_REVOKED]: Managable,
+      [QueueName.BASIQA_MESSAGE_ACK]: Managable,
+      [QueueName.BASIQA_CALL_RECEIVED]: Managable,
+      [QueueName.BASIQA_CALL_ACCEPTED]: Managable,
+      [QueueName.BASIQA_CALL_REJECTED]: Managable,
       [QueueName.INBOX_MESSAGE_CREATED]: Managable,
       [QueueName.INBOX_MESSAGE_UPDATED]: Managable,
       [QueueName.INBOX_CONVERSATION_CREATED]: Managable,
@@ -65,8 +65,8 @@ export class QueueManager {
       case 'inbox':
         return queues.filter((q) => q.startsWith('chatwoot.inbox'));
       case 'whatsapp':
-      case 'waha':
-        return queues.filter((q) => q.startsWith('chatwoot.waha'));
+      case 'basiqa':
+        return queues.filter((q) => q.startsWith('chatwoot.basiqa'));
       case 'scheduled':
         return queues.filter((q) => q.startsWith('chatwoot.scheduled'));
       case 'task':

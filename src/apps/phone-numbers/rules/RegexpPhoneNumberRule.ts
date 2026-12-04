@@ -1,7 +1,7 @@
 import {
   PhoneNumberResolution,
   PhoneNumberRule,
-} from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
+} from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
 
 /**
  * Numbers matching the regexp, resolved to the chat id WhatsApp knows.

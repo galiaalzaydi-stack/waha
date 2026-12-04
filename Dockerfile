@@ -63,16 +63,16 @@ RUN apt-get update && apt-get install -y jq && rm -rf /var/lib/apt/lists/*
 # wget, unzip
 RUN apt-get update && apt-get install -y wget unzip && rm -rf /var/lib/apt/lists/*
 
-COPY waha.config.json /tmp/waha.config.json
+COPY basiqa.config.json /tmp/basiqa.config.json
 RUN \
-    WAHA_DASHBOARD_GITHUB_REPO=$(jq -r '.waha.dashboard.repo' /tmp/waha.config.json) && \
-    WAHA_DASHBOARD_SHA=$(jq -r '.waha.dashboard.ref' /tmp/waha.config.json) && \
-    wget https://github.com/${WAHA_DASHBOARD_GITHUB_REPO}/archive/${WAHA_DASHBOARD_SHA}.zip \
-    && unzip ${WAHA_DASHBOARD_SHA}.zip -d /tmp/dashboard \
+    BASIQA_DASHBOARD_GITHUB_REPO=$(jq -r '.basiqa.dashboard.repo' /tmp/basiqa.config.json) && \
+    BASIQA_DASHBOARD_SHA=$(jq -r '.basiqa.dashboard.ref' /tmp/basiqa.config.json) && \
+    wget https://github.com/${BASIQA_DASHBOARD_GITHUB_REPO}/archive/${BASIQA_DASHBOARD_SHA}.zip \
+    && unzip ${BASIQA_DASHBOARD_SHA}.zip -d /tmp/dashboard \
     && mkdir -p /dashboard \
-    && mv /tmp/dashboard/dashboard-${WAHA_DASHBOARD_SHA}/* /dashboard/ \
-    && rm -rf ${WAHA_DASHBOARD_SHA}.zip \
-    && rm -rf /tmp/dashboard/dashboard-${WAHA_DASHBOARD_SHA}
+    && mv /tmp/dashboard/dashboard-${BASIQA_DASHBOARD_SHA}/* /dashboard/ \
+    && rm -rf ${BASIQA_DASHBOARD_SHA}.zip \
+    && rm -rf /tmp/dashboard/dashboard-${BASIQA_DASHBOARD_SHA}
 
 #
 # GOWS
@@ -91,11 +91,11 @@ RUN apt-get update  \
     && apt-get install -y libvips-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY waha.config.json /tmp/waha.config.json
+COPY basiqa.config.json /tmp/basiqa.config.json
 WORKDIR /go/gows
 RUN \
-    GOWS_GITHUB_REPO=$(jq -r '.waha.gows.repo' /tmp/waha.config.json) && \
-    GOWS_SHA=$(jq -r '.waha.gows.ref' /tmp/waha.config.json) && \
+    GOWS_GITHUB_REPO=$(jq -r '.basiqa.gows.repo' /tmp/basiqa.config.json) && \
+    GOWS_SHA=$(jq -r '.basiqa.gows.ref' /tmp/basiqa.config.json) && \
     ARCH=$(uname -m) && \
     if [ "$ARCH" = "x86_64" ]; then ARCH="amd64"; \
     elif [ "$ARCH" = "aarch64" ]; then ARCH="arm64"; \
@@ -111,7 +111,7 @@ RUN \
 FROM node:${NODE_IMAGE_TAG} AS release
 ENV PUPPETEER_SKIP_DOWNLOAD=True
 # Quick fix for memory potential memory leaks
-# https://github.com/devlikeapro/waha/issues/347
+# https://github.com/devlikeapro/basiqa/issues/347
 ENV NODE_OPTIONS="--max-old-space-size=16384 --network-family-autoselection-attempt-timeout=2000"
 ARG USE_BROWSER=chromium
 ARG WHATSAPP_DEFAULT_ENGINE
@@ -239,12 +239,12 @@ COPY --from=build /git/dist ./dist
 COPY --from=dashboard /dashboard ./dist/dashboard
 COPY --from=gows /go/gows/bin/gows /app/gows
 COPY .env.example ./.env.example
-COPY scripts/init-waha.js ./scripts/init-waha.js
-RUN chmod +x ./scripts/init-waha.js \
-  && printf '%s\n' '#!/bin/sh' 'exec node /app/scripts/init-waha.js "$@"' > /usr/local/bin/init-waha \
-  && chmod +x /usr/local/bin/init-waha
-ENV WAHA_GOWS_PATH=/app/gows
-ENV WAHA_GOWS_SOCKET=/tmp/gows.sock
+COPY scripts/init-basiqa.js ./scripts/init-basiqa.js
+RUN chmod +x ./scripts/init-basiqa.js \
+  && printf '%s\n' '#!/bin/sh' 'exec node /app/scripts/init-basiqa.js "$@"' > /usr/local/bin/init-basiqa \
+  && chmod +x /usr/local/bin/init-basiqa
+ENV BASIQA_GOWS_PATH=/app/gows
+ENV BASIQA_GOWS_SOCKET=/tmp/gows.sock
 
 COPY entrypoint.sh /entrypoint.sh
 
@@ -252,8 +252,8 @@ COPY entrypoint.sh /entrypoint.sh
 ENV CHOKIDAR_USEPOLLING=1
 ENV CHOKIDAR_INTERVAL=5000
 
-# WAHA variables
-ENV WAHA_ZIPPER=ZIPUNZIP
+# BASIQA variables
+ENV BASIQA_ZIPPER=ZIPUNZIP
 
 # GOWS - use libc DNS resolver
 ENV GODEBUG=netdns=cgo

@@ -1,9 +1,9 @@
-import { requireModule } from '@waha/__tests__/esm';
-import type { WAHAEngine, WAHAEvents } from '@waha/structures/enums.dto';
+import { requireModule } from '@basiqa/__tests__/esm';
+import type { BASIQAEngine, BASIQAEvents } from '@basiqa/structures/enums.dto';
 import {
   ShouldMarkAsReadInChatWoot,
   ShouldProcessAckInChatWoot,
-} from '@waha/apps/chatwoot/consumers/waha/message.ack.utils';
+} from '@basiqa/apps/chatwoot/consumers/basiqa/message.ack.utils';
 
 jest.mock('@adiwajshing/baileys', () => requireModule('@adiwajshing/baileys'));
 jest.mock('file-type', () => requireModule('file-type'), { virtual: true });
@@ -30,7 +30,7 @@ const TestCases: TestParam[] = [
     GOWS: {
       id: 'evt_00000000000000000000000000',
       session: 'default',
-      event: 'message.ack' as WAHAEvents,
+      event: 'message.ack' as BASIQAEvents,
       payload: {
         id: 'true_11111111111@c.us_3333333333333333333333',
         from: '11111111111@c.us',
@@ -67,7 +67,7 @@ const TestCases: TestParam[] = [
         tier: 'PLUS',
         browser: null,
       },
-      engine: 'GOWS' as WAHAEngine,
+      engine: 'GOWS' as BASIQAEngine,
     },
     NOWEB: {
       id: 'evt_00000000000000000000000000',
@@ -145,7 +145,7 @@ const TestCases: TestParam[] = [
     GOWS: {
       id: 'evt_00000000000000000000000000',
       session: 'default',
-      event: 'message.ack' as WAHAEvents,
+      event: 'message.ack' as BASIQAEvents,
       payload: {
         id: 'true_11111111111@c.us_3333333333333333333333',
         from: '11111111111@c.us',
@@ -181,7 +181,7 @@ const TestCases: TestParam[] = [
         tier: 'PLUS',
         browser: null,
       },
-      engine: 'GOWS' as WAHAEngine,
+      engine: 'GOWS' as BASIQAEngine,
     },
     NOWEB: {
       id: 'evt_00000000000000000000000000',
@@ -258,7 +258,7 @@ const TestCases: TestParam[] = [
     GOWS: {
       id: 'evt_00000000000000000000000000',
       session: 'default',
-      event: 'message.ack' as WAHAEvents,
+      event: 'message.ack' as BASIQAEvents,
       payload: {
         id: 'false_11111111111@c.us_3333333333333333333333',
         from: '11111111111@c.us',
@@ -295,7 +295,7 @@ const TestCases: TestParam[] = [
         tier: 'PLUS',
         browser: null,
       },
-      engine: 'GOWS' as WAHAEngine,
+      engine: 'GOWS' as BASIQAEngine,
     },
     NOWEB: {
       id: 'evt_00000000000000000000000000',

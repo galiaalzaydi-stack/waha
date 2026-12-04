@@ -3,11 +3,11 @@ locale.name: '🇮🇳 हिंदी (Hindi)'
 
 # बेस लोकैल कोड - यह एक मान्य BCP 47 लोकैल होना चाहिए
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA इसे संख्याएँ, मुद्रा और दिनांक/समय प्रदर्शित करने के लिए उपयोग करता है।
+# BASIQA इसे संख्याएँ, मुद्रा और दिनांक/समय प्रदर्शित करने के लिए उपयोग करता है।
 locale.base: 'hi-IN'
 
 app.inbox.contact.name: 'व्हाट्सएप इंटीग्रेशन'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # date.toLocaleString की "options"
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ खाता सफलतापूर्वक अनधिकृत किया गया!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **नया संस्करण उपलब्ध!**
 
   वर्तमान संस्करण: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _इन सूचनाओं को अक्षम करने के लिए, भेजें_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **WAHA का समर्थन करें!**
+basiqa.core.version.used: |-
+  ❤️ **BASIQA का समर्थन करें!**
 
-  आप मुफ्त **WAHA Core** संस्करण का उपयोग कर रहे हैं। यदि आपको यह प्रोजेक्ट उपयोगी लगता है, तो कृपया इसके विकास का समर्थन करने पर विचार करें।
+  आप मुफ्त **BASIQA Core** संस्करण का उपयोग कर रहे हैं। यदि आपको यह प्रोजेक्ट उपयोगी लगता है, तो कृपया इसके विकास का समर्थन करने पर विचार करें।
 
   आपका समर्थन ही एकमात्र तरीका है जिससे हम अपडेट, फिक्स और नई सुविधाओं पर काम करना जारी रख सकते हैं।
 

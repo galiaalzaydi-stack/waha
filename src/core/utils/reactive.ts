@@ -1,6 +1,6 @@
-import { parseMessageIdSerialized } from '@waha/core/utils/ids';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { WAMessageAckBody } from '@waha/structures/webhooks.dto';
+import { parseMessageIdSerialized } from '@basiqa/core/utils/ids';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { WAMessageAckBody } from '@basiqa/structures/webhooks.dto';
 import { distinct, interval } from 'rxjs';
 
 export function DistinctAck(flushEvery: number = 60_000) {
@@ -12,7 +12,7 @@ export function DistinctAck(flushEvery: number = 60_000) {
 }
 
 /**
- * Extracts the unique WhatsApp message ID from a serialized WAHA message ID.
+ * Extracts the unique WhatsApp message ID from a serialized BASIQA message ID.
  * Message IDs have format: {fromMe}_{chatId}_{uniqueId}[_{participant}]
  *
  * The uniqueId part is what WhatsApp generates and remains constant even when
@@ -39,7 +39,7 @@ function extractUniqueMessageId(messageId: string): string {
  * This function extracts the unique message ID part and deduplicates based on that,
  * along with fromMe flag to avoid conflicts between sent and received messages.
  *
- * @see https://github.com/devlikeapro/waha/issues/1564
+ * @see https://github.com/devlikeapro/basiqa/issues/1564
  */
 export function DistinctMessages(flushEvery: number = 60_000) {
   return distinct((msg: WAMessage) => {

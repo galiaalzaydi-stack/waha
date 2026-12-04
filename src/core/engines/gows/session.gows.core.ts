@@ -10,10 +10,10 @@ import {
   extractDeviceId,
   getChannelInviteLink,
   WhatsappSession,
-} from '@waha/core/abc/session.abc';
-import { Jid } from '@waha/core/engines/const';
-import { EventsFromObservable } from '@waha/core/engines/gows/EventsFromObservable';
-import { GowsEventStreamObservable } from '@waha/core/engines/gows/GowsEventStreamObservable';
+} from '@basiqa/core/abc/session.abc';
+import { Jid } from '@basiqa/core/engines/const';
+import { EventsFromObservable } from '@basiqa/core/engines/gows/EventsFromObservable';
+import { GowsEventStreamObservable } from '@basiqa/core/engines/gows/GowsEventStreamObservable';
 import {
   ToGroupJoinRequest,
   ToGroupJoinRequestResult,
@@ -23,42 +23,42 @@ import {
   ToGroupV2ParticipantsJoinRequestEvents,
   ToGroupV2ParticipantsEvents,
   ToGroupV2UpdateEvent,
-} from '@waha/core/engines/gows/groups.gows';
+} from '@basiqa/core/engines/gows/groups.gows';
 import {
   GOWSGroupParticipant,
   GOWSGroupParticipantRequest,
   GOWSGroupMemberLabel,
-} from '@waha/core/engines/gows/types.group';
-import { messages } from '@waha/core/engines/gows/grpc/gows';
+} from '@basiqa/core/engines/gows/types.group';
+import { messages } from '@basiqa/core/engines/gows/grpc/gows';
 import {
   optional,
   parseJson,
   parseJsonList,
   statusToAck,
-} from '@waha/core/engines/gows/helpers';
-import { parseMessageCapping } from '@waha/core/abc/capping';
-import { parseGowsReachoutTimelock } from '@waha/core/engines/gows/reachouttimelock';
-import { GowsAuthFactoryCore } from '@waha/core/engines/gows/store/GowsAuthFactoryCore';
+} from '@basiqa/core/engines/gows/helpers';
+import { parseMessageCapping } from '@basiqa/core/abc/capping';
+import { parseGowsReachoutTimelock } from '@basiqa/core/engines/gows/reachouttimelock';
+import { GowsAuthFactoryCore } from '@basiqa/core/engines/gows/store/GowsAuthFactoryCore';
 import {
   extractBody,
   getDestination,
-} from '@waha/core/engines/noweb/session.noweb.core';
+} from '@basiqa/core/engines/noweb/session.noweb.core';
 import {
   extractMediaContent,
   isGroupStatusMessage,
-} from '@waha/core/engines/noweb/utils';
-import { NotImplementedByEngineError } from '@waha/core/exceptions';
+} from '@basiqa/core/engines/noweb/utils';
+import { NotImplementedByEngineError } from '@basiqa/core/exceptions';
 import {
   IMediaEngineProcessor,
   MediaContent,
-} from '@waha/core/media/IMediaEngineProcessor';
-import { LottieMediaProcessorWrapper } from '@waha/core/media/LottieMediaProcessorWrapper';
-import { QR } from '@waha/core/QR';
-import { ExtractMessageKeysForRead } from '@waha/core/utils/convertors';
+} from '@basiqa/core/media/IMediaEngineProcessor';
+import { LottieMediaProcessorWrapper } from '@basiqa/core/media/LottieMediaProcessorWrapper';
+import { QR } from '@basiqa/core/QR';
+import { ExtractMessageKeysForRead } from '@basiqa/core/utils/convertors';
 import {
   normalizeStatusStanzaId,
   parseMessageIdSerialized,
-} from '@waha/core/utils/ids';
+} from '@basiqa/core/utils/ids';
 import {
   isJidBroadcast,
   isJidGroup,
@@ -67,11 +67,11 @@ import {
   isPnUser,
   toCusFormat,
   toJID,
-} from '@waha/core/utils/jids';
+} from '@basiqa/core/utils/jids';
 import {
   PasskeyChallenge,
   PasskeyConfirmationResponse,
-} from '@waha/structures/auth.dto';
+} from '@basiqa/structures/auth.dto';
 import {
   Channel,
   ChannelListResult,
@@ -82,7 +82,7 @@ import {
   CreateChannelRequest,
   ListChannelsQuery,
   PreviewChannelMessages,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 import {
   ChatSortField,
   ChatSummary,
@@ -95,7 +95,7 @@ import {
   OverviewFilter,
   ReadChatMessagesQuery,
   ReadChatMessagesResponse,
-} from '@waha/structures/chats.dto';
+} from '@basiqa/structures/chats.dto';
 import {
   ChatRequest,
   CheckNumberStatusQuery,
@@ -118,23 +118,23 @@ import {
   SendSeenRequest,
   SendSeenType,
   WANumberExistResult,
-} from '@waha/structures/chatting.dto';
-import { SendListRequest } from '@waha/structures/chatting.list.dto';
-import { ContactQuery, ContactUpdateBody } from '@waha/structures/contacts.dto';
+} from '@basiqa/structures/chatting.dto';
+import { SendListRequest } from '@basiqa/structures/chatting.list.dto';
+import { ContactQuery, ContactUpdateBody } from '@basiqa/structures/contacts.dto';
 import {
   ACK_UNKNOWN,
-  WAHAEngine,
-  WAHAEvents,
-  WAHAPresenceStatus,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQAPresenceStatus,
+  BASIQASessionStatus,
   WAMessageAck,
-} from '@waha/structures/enums.dto';
+} from '@basiqa/structures/enums.dto';
 import {
   EventMessageRequest,
   EventResponse,
   EventResponsePayload,
-} from '@waha/structures/events.dto';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
+} from '@basiqa/structures/events.dto';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
 import {
   CreateGroupRequest,
   GroupJoinRequest,
@@ -148,26 +148,26 @@ import {
   SettingsMemberShareHistoryMode,
   SettingsMembershipApproval,
   SettingsSecurityChangeInfo,
-} from '@waha/structures/groups.dto';
-import { GroupV2ParticipantsTagEvent } from '@waha/structures/groups.events.dto';
-import { ReplyToMessage } from '@waha/structures/message.dto';
-import { PaginationParams, SortOrder } from '@waha/structures/pagination.dto';
+} from '@basiqa/structures/groups.dto';
+import { GroupV2ParticipantsTagEvent } from '@basiqa/structures/groups.events.dto';
+import { ReplyToMessage } from '@basiqa/structures/message.dto';
+import { PaginationParams, SortOrder } from '@basiqa/structures/pagination.dto';
 import {
-  WAHAChatPresences,
-  WAHAPresenceData,
-} from '@waha/structures/presence.dto';
+  BASIQAChatPresences,
+  BASIQAPresenceData,
+} from '@basiqa/structures/presence.dto';
 import {
   MessageSource,
   WAMessage,
   WAMessageReaction,
-} from '@waha/structures/responses.dto';
-import { CallData } from '@waha/structures/calls.dto';
+} from '@basiqa/structures/responses.dto';
+import { CallData } from '@basiqa/structures/calls.dto';
 import {
   MeInfo,
   MessageCappingData,
   ReachoutTimelockData,
   SessionConfig,
-} from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/sessions.dto';
 import {
   BROADCAST_ID,
   DeleteStatusRequest,
@@ -175,17 +175,17 @@ import {
   TextStatus,
   VideoStatus,
   VoiceStatus,
-} from '@waha/structures/status.dto';
+} from '@basiqa/structures/status.dto';
 import {
   EnginePayload,
   PollVotePayload,
   WAMessageAckBody,
   WAMessageEditedBody,
   WAMessageRevokedBody,
-} from '@waha/structures/webhooks.dto';
-import { PaginatorInMemory } from '@waha/utils/Paginator';
-import { sleep, waitUntil } from '@waha/utils/promiseTimeout';
-import { onlyEvent } from '@waha/utils/reactive/ops/onlyEvent';
+} from '@basiqa/structures/webhooks.dto';
+import { PaginatorInMemory } from '@basiqa/utils/Paginator';
+import { sleep, waitUntil } from '@basiqa/utils/promiseTimeout';
+import { onlyEvent } from '@basiqa/utils/reactive/ops/onlyEvent';
 import * as NodeCache from 'node-cache';
 import {
   filter,
@@ -203,14 +203,14 @@ import { promisify } from 'util';
 
 import * as gows from './types';
 import { MessageStatus } from './types';
-import { isFromFullSync } from '@waha/core/engines/gows/appstate';
-import { parseVCardV3, toVcardV3 } from '@waha/core/vcard';
-import { AckToStatus } from '@waha/core/utils/acks';
-import { ParseEventResponseType } from '@waha/core/utils/events';
-import { DistinctAck, DistinctMessages } from '@waha/core/utils/reactive';
-import { Label, LabelDTO, LabelID } from '@waha/structures/labels.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
-import { exclude } from '@waha/utils/reactive/ops/exclude';
+import { isFromFullSync } from '@basiqa/core/engines/gows/appstate';
+import { parseVCardV3, toVcardV3 } from '@basiqa/core/vcard';
+import { AckToStatus } from '@basiqa/core/utils/acks';
+import { ParseEventResponseType } from '@basiqa/core/utils/events';
+import { DistinctAck, DistinctMessages } from '@basiqa/core/utils/reactive';
+import { Label, LabelDTO, LabelID } from '@basiqa/structures/labels.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
+import { exclude } from '@basiqa/utils/reactive/ops/exclude';
 import * as lodash from 'lodash';
 
 import {
@@ -222,24 +222,24 @@ import {
 import {
   BuildEventStreamClient,
   BuildMessageServiceClient,
-} from '@waha/core/engines/gows/clients';
-import esm from '@waha/vendor/esm';
-import { IsEditedMessage, IsGroupMemberTagMessage } from '@waha/core/utils/pwa';
-import { GoToJSWAProto } from '@waha/core/engines/gows/waproto';
-import { extractWALocation } from '@waha/core/engines/waproto/locaiton';
-import { extractVCards } from '@waha/core/engines/waproto/vcards';
-import { TmpDir } from '@waha/utils/tmpdir';
-import { detectMimetype } from '@waha/utils/files';
-import { WAMimeType } from '@waha/core/media/WAMimeType';
-import { sortObjectByValues } from '@waha/helpers';
+} from '@basiqa/core/engines/gows/clients';
+import esm from '@basiqa/vendor/esm';
+import { IsEditedMessage, IsGroupMemberTagMessage } from '@basiqa/core/utils/pwa';
+import { GoToJSWAProto } from '@basiqa/core/engines/gows/waproto';
+import { extractWALocation } from '@basiqa/core/engines/waproto/locaiton';
+import { extractVCards } from '@basiqa/core/engines/waproto/vcards';
+import { TmpDir } from '@basiqa/utils/tmpdir';
+import { detectMimetype } from '@basiqa/utils/files';
+import { WAMimeType } from '@basiqa/core/media/WAMimeType';
+import { sortObjectByValues } from '@basiqa/helpers';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
 import * as path from 'path';
 import MessageServiceClient = messages.MessageServiceClient;
 import * as fsp from 'fs/promises';
-import { MediaDownloadOptions } from '@waha/core/media/IMediaManager';
+import { MediaDownloadOptions } from '@basiqa/core/media/IMediaManager';
 
-import { Activity } from '@waha/core/abc/session.hooks.activity';
+import { Activity } from '@basiqa/core/abc/session.hooks.activity';
 
 axiosRetry(axios, { retries: 3 });
 
@@ -310,7 +310,7 @@ export interface GowsConfig {
 }
 
 export class WhatsappSessionGoWSCore extends WhatsappSession {
-  engine = WAHAEngine.GOWS;
+  engine = BASIQAEngine.GOWS;
 
   protected authFactory = new GowsAuthFactoryCore();
 
@@ -337,7 +337,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   async start() {
-    this.status = WAHASessionStatus.STARTING;
+    this.status = BASIQASessionStatus.STARTING;
     this.buildStreams();
     this.subscribeEvents();
     this.subscribeEngineEvents2();
@@ -380,7 +380,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     await promisify(this.client.StartSession)(request).catch((err) => {
       this.logger.error('Failed to start the client');
       this.logger.error(err, err.stack);
-      this.status = WAHASessionStatus.FAILED;
+      this.status = BASIQASessionStatus.FAILED;
       throw err;
     });
   }
@@ -394,7 +394,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
           grpc.credentials.createInsecure(),
         );
         // Avoid having a lot of events after pairing the device
-        // https://github.com/devlikeapro/waha/issues/1826
+        // https://github.com/devlikeapro/basiqa/issues/1826
         // TODO: we need to make it more dynamic
         const exclude = [
           WhatsMeowEvent.AppState,
@@ -425,7 +425,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     this.events = new EventsFromObservable<WhatsMeowEvent>(this.all$);
     const events = this.events;
     events.on(WhatsMeowEvent.CONNECTED, (data) => {
-      this.status = WAHASessionStatus.WORKING;
+      this.status = BASIQASessionStatus.WORKING;
       this.me = {
         id: toCusFormat(esm.b.jidNormalizedUser(data.ID)),
         pushName: data.PushName,
@@ -436,20 +436,20 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     });
 
     events.on(WhatsMeowEvent.DISCONNECTED, () => {
-      if (this.status != WAHASessionStatus.STARTING) {
+      if (this.status != BASIQASessionStatus.STARTING) {
         this.presence = null;
-        this.status = WAHASessionStatus.STARTING;
+        this.status = BASIQASessionStatus.STARTING;
       }
     });
     events.on(WhatsMeowEvent.KEEP_ALIVE_TIMEOUT, () => {
-      if (this.status != WAHASessionStatus.STARTING) {
+      if (this.status != BASIQASessionStatus.STARTING) {
         this.presence = null;
-        this.status = WAHASessionStatus.STARTING;
+        this.status = BASIQASessionStatus.STARTING;
       }
     });
     events.on(WhatsMeowEvent.KEEP_ALIVE_RESTORED, () => {
-      if (this.status != WAHASessionStatus.WORKING) {
-        this.status = WAHASessionStatus.WORKING;
+      if (this.status != BASIQASessionStatus.WORKING) {
+        this.status = BASIQASessionStatus.WORKING;
       }
     });
     events.on(WhatsMeowEvent.QR_CHANNEL_ITEM, async (data) => {
@@ -463,7 +463,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         // WhatsApp requires a passkey (WebAuthn) to finish pairing this account.
         const challenge = data.PasskeyRequest?.PublicKey ?? null;
         this.logger.info('Passkey required to finish pairing');
-        this.setStatus(WAHASessionStatus.PASSKEY_REQUIRED, challenge);
+        this.setStatus(BASIQASessionStatus.PASSKEY_REQUIRED, challenge);
         return;
       }
       if (data.Event == 'passkey-confirmation') {
@@ -473,14 +473,14 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         // their phone, then confirm via POST .../auth/passkey/confirm.
         const code = data.PasskeyConfirmation?.Code ?? null;
         this.logger.info({ code: code }, 'Passkey confirmation code');
-        this.setStatus(WAHASessionStatus.PASSKEY_CONFIRMATION_REQUIRED, {
+        this.setStatus(BASIQASessionStatus.PASSKEY_CONFIRMATION_REQUIRED, {
           code: code,
         });
         return;
       }
       if (data.Event != 'code') {
         this.logger.warn(data, 'Failed QR item event');
-        this.status = WAHASessionStatus.FAILED;
+        this.status = BASIQASessionStatus.FAILED;
         return;
       }
       const qr = data.Code;
@@ -490,8 +490,8 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       this.qr.save(qr);
       this.printQR(this.qr);
       if (
-        this.status === WAHASessionStatus.PASSKEY_REQUIRED ||
-        this.status === WAHASessionStatus.PASSKEY_CONFIRMATION_REQUIRED
+        this.status === BASIQASessionStatus.PASSKEY_REQUIRED ||
+        this.status === BASIQASessionStatus.PASSKEY_CONFIRMATION_REQUIRED
       ) {
         // The underlying whatsmeow QR rotation keeps emitting fresh codes in
         // parallel while the passkey challenge is pending (it doesn't know
@@ -500,7 +500,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         // It'd also wipe the passkey data off the status.
         return;
       }
-      this.status = WAHASessionStatus.SCAN_QR_CODE;
+      this.status = BASIQASessionStatus.SCAN_QR_CODE;
     });
     events.on(WhatsMeowEvent.PUSH_NAME_SETTING, (data) => {
       this.me = { ...this.me, pushName: data.Action.name };
@@ -508,12 +508,12 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     events.on(WhatsMeowEvent.LOGGED_OUT, (data) => {
       const reason = { ...data, event: 'LoggedOut' };
       this.logger.error(reason, 'Logged out');
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.TEMPORARY_BAN, (data) => {
       const reason = { ...data, event: 'TemporaryBan' };
       this.logger.error(reason, 'Temporary ban');
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.CLIENT_OUTDATED, (data) => {
       const reason = { ...data, event: 'ClientOutdated' };
@@ -521,17 +521,17 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         reason,
         'Client outdated - update to the latest version',
       );
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.CONNECT_FAILURE, (data) => {
       const reason = { ...data, event: 'ConnectFailure' };
       this.logger.error(reason, 'Connect failure');
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.CAT_REFRESH_ERROR, (data) => {
       const reason = { ...data, event: 'CATRefreshError' };
       this.logger.error(reason, 'Failed to refresh CAT');
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.STREAM_REPLACED, (data) => {
       const reason = { ...data, event: 'StreamReplaced' };
@@ -539,7 +539,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         reason,
         'Stream replaced - connected from another client or a race condition',
       );
-      this.setStatus(WAHASessionStatus.FAILED, { reason: reason });
+      this.setStatus(BASIQASessionStatus.FAILED, { reason: reason });
     });
     events.on(WhatsMeowEvent.NOTIFY_ACCOUNT_REACHOUT_TIMELOCK, (data) => {
       this.reachoutTimelock.update(parseGowsReachoutTimelock(data));
@@ -625,7 +625,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
 
   subscribeEngineEvents2() {
     const all$ = this.all$;
-    this.events2.get(WAHAEvents.ENGINE_EVENT).switch(all$);
+    this.events2.get(BASIQAEvents.ENGINE_EVENT).switch(all$);
 
     const messages$ = all$.pipe(
       onlyEvent(WhatsMeowEvent.MESSAGE),
@@ -642,7 +642,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       mergeMap((msg) => this.processIncomingMessage(msg, this.media.events)),
       filter(Boolean),
       // Deduplicate messages by ID to prevent duplicate webhooks
-      // @see https://github.com/devlikeapro/waha/issues/1564
+      // @see https://github.com/devlikeapro/basiqa/issues/1564
       DistinctMessages(),
       share(), // share it so we don't process twice in message.any
     );
@@ -654,13 +654,13 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       mergeMap((msg) => this.processIncomingMessage(msg, this.media.events)),
       filter(Boolean),
       // Deduplicate messages by ID to prevent duplicate webhooks
-      // @see https://github.com/devlikeapro/waha/issues/1564
+      // @see https://github.com/devlikeapro/basiqa/issues/1564
       DistinctMessages(),
       share(), // share it so we don't process twice in message.any
     );
     const messagesFromAll$ = merge(messagesFromMe$, messagesFromOthers$);
-    this.events2.get(WAHAEvents.MESSAGE).switch(messagesFromOthers$);
-    this.events2.get(WAHAEvents.MESSAGE_ANY).switch(messagesFromAll$);
+    this.events2.get(BASIQAEvents.MESSAGE).switch(messagesFromOthers$);
+    this.events2.get(BASIQAEvents.MESSAGE_ANY).switch(messagesFromAll$);
 
     // Handle revoked messages
     const messagesRevoked$ = messages$.pipe(
@@ -682,7 +682,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.MESSAGE_REVOKED).switch(messagesRevoked$);
+    this.events2.get(BASIQAEvents.MESSAGE_REVOKED).switch(messagesRevoked$);
 
     // Handle edited messages
     const messagesEdited$ = messages$.pipe(
@@ -703,7 +703,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         };
       }),
     );
-    this.events2.get(WAHAEvents.MESSAGE_EDITED).switch(messagesEdited$);
+    this.events2.get(BASIQAEvents.MESSAGE_EDITED).switch(messagesEdited$);
 
     // Member tags travel as protocol messages in the group, the sender is the tagged member
     const groupV2ParticipantsTag$ = messages$.pipe(
@@ -727,7 +727,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       }),
     );
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS_TAG)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS_TAG)
       .switch(groupV2ParticipantsTag$);
 
     const receipt$ = all$.pipe(
@@ -745,14 +745,14 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       mergeMap(this.receiptToMessageAck.bind(this)),
       DistinctAck(),
     );
-    this.events2.get(WAHAEvents.MESSAGE_ACK_GROUP).switch(messageAckGroups$);
-    this.events2.get(WAHAEvents.MESSAGE_ACK).switch(messageAckContacts$);
+    this.events2.get(BASIQAEvents.MESSAGE_ACK_GROUP).switch(messageAckGroups$);
+    this.events2.get(BASIQAEvents.MESSAGE_ACK).switch(messageAckContacts$);
 
     const messageReactions$ = messages$.pipe(
       filter((msg) => !!msg?.Message?.reactionMessage),
       map(this.processMessageReaction.bind(this)),
     );
-    this.events2.get(WAHAEvents.MESSAGE_REACTION).switch(messageReactions$);
+    this.events2.get(BASIQAEvents.MESSAGE_REACTION).switch(messageReactions$);
 
     //
     // Calls
@@ -768,7 +768,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       map(this.toCallData.bind(this)),
     );
     this.events2
-      .get(WAHAEvents.CALL_RECEIVED)
+      .get(BASIQAEvents.CALL_RECEIVED)
       .switch(merge(callOffer$, callOfferNotice$));
 
     const callAccept$ = all$.pipe(
@@ -776,7 +776,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       filter(this.shouldProcessCallEvent.bind(this)),
       map(this.toCallData.bind(this)),
     );
-    this.events2.get(WAHAEvents.CALL_ACCEPTED).switch(callAccept$);
+    this.events2.get(BASIQAEvents.CALL_ACCEPTED).switch(callAccept$);
 
     const callReject$ = all$.pipe(
       onlyEvent(WhatsMeowEvent.CALL_REJECT),
@@ -798,7 +798,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       mergeMap((group$) => group$.pipe(debounceTime(1_000))),
       map(this.toCallData.bind(this)),
     );
-    this.events2.get(WAHAEvents.CALL_REJECTED).switch(callRejected$);
+    this.events2.get(BASIQAEvents.CALL_REJECTED).switch(callRejected$);
 
     const presence$ = all$.pipe(
       onlyEvent(WhatsMeowEvent.PRESENCE),
@@ -810,15 +810,15 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       filter((event: any) => this.jids.include(event?.Chat)),
     );
     const presenceUpdates$ = merge(presence$, chatPresence$).pipe(
-      map((event) => this.toWahaPresences(event.From || event.Chat, [event])),
+      map((event) => this.toBasiqaPresences(event.From || event.Chat, [event])),
     );
-    this.events2.get(WAHAEvents.PRESENCE_UPDATE).switch(presenceUpdates$);
+    this.events2.get(BASIQAEvents.PRESENCE_UPDATE).switch(presenceUpdates$);
     //
     // Group Events
     //
     const joinedGroup$ = all$.pipe(onlyEvent(WhatsMeowEvent.JOINED_GROUP));
     const groupV2Join$ = joinedGroup$.pipe(map(ToGroupV2JoinEvent));
-    this.events2.get(WAHAEvents.GROUP_V2_JOIN).switch(groupV2Join$);
+    this.events2.get(BASIQAEvents.GROUP_V2_JOIN).switch(groupV2Join$);
 
     const groupInfo$ = all$.pipe(onlyEvent(WhatsMeowEvent.GROUP_INFO));
 
@@ -826,21 +826,21 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       map((event) => ToGroupV2LeaveEvent(this.me, event)),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.GROUP_V2_LEAVE).switch(groupV2Leave$);
+    this.events2.get(BASIQAEvents.GROUP_V2_LEAVE).switch(groupV2Leave$);
 
     const groupV2Participants$ = groupInfo$.pipe(
       map(ToGroupV2ParticipantsEvents),
       mergeMap((events) => events),
     );
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS)
       .switch(groupV2Participants$);
 
     const groupV2Update$ = groupInfo$.pipe(
       map(ToGroupV2UpdateEvent),
       filter(Boolean),
     );
-    this.events2.get(WAHAEvents.GROUP_V2_UPDATE).switch(groupV2Update$);
+    this.events2.get(BASIQAEvents.GROUP_V2_UPDATE).switch(groupV2Update$);
 
     const groupV2ParticipantsJoinRequest$ = all$.pipe(
       onlyEvent(WhatsMeowEvent.GROUP_JOIN_REQUEST),
@@ -848,7 +848,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       mergeMap((events) => events),
     );
     this.events2
-      .get(WAHAEvents.GROUP_V2_PARTICIPANTS_JOIN_REQUEST)
+      .get(BASIQAEvents.GROUP_V2_PARTICIPANTS_JOIN_REQUEST)
       .switch(groupV2ParticipantsJoinRequest$);
 
     // Label Events
@@ -869,8 +869,8 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
 
     const labelDeleted$ = labelDeletedEvents$.pipe(map(eventToLabelDTO));
 
-    this.events2.get(WAHAEvents.LABEL_UPSERT).switch(labelUpsert$);
-    this.events2.get(WAHAEvents.LABEL_DELETED).switch(labelDeleted$);
+    this.events2.get(BASIQAEvents.LABEL_UPSERT).switch(labelUpsert$);
+    this.events2.get(BASIQAEvents.LABEL_DELETED).switch(labelDeleted$);
 
     //
     // Polls
@@ -889,8 +889,8 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       (payload: PollVotePayload) => !!payload.vote.selectedOptions,
     );
 
-    this.events2.get(WAHAEvents.POLL_VOTE).switch(pollVoteSuccess$);
-    this.events2.get(WAHAEvents.POLL_VOTE_FAILED).switch(pollVoteFailed$);
+    this.events2.get(BASIQAEvents.POLL_VOTE).switch(pollVoteSuccess$);
+    this.events2.get(BASIQAEvents.POLL_VOTE_FAILED).switch(pollVoteFailed$);
 
     //
     // Event Message
@@ -908,9 +908,9 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       (payload: EventResponsePayload) => !!payload.eventResponse,
     );
 
-    this.events2.get(WAHAEvents.EVENT_RESPONSE).switch(eventResponseSuccess$);
+    this.events2.get(BASIQAEvents.EVENT_RESPONSE).switch(eventResponseSuccess$);
     this.events2
-      .get(WAHAEvents.EVENT_RESPONSE_FAILED)
+      .get(BASIQAEvents.EVENT_RESPONSE_FAILED)
       .switch(eventResponseFailed$);
 
     //
@@ -937,8 +937,8 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       map(eventToLabelChatAssociationDTO),
     );
 
-    this.events2.get(WAHAEvents.LABEL_CHAT_ADDED).switch(labelChatAdded$);
-    this.events2.get(WAHAEvents.LABEL_CHAT_DELETED).switch(labelChatDeleted$);
+    this.events2.get(BASIQAEvents.LABEL_CHAT_ADDED).switch(labelChatAdded$);
+    this.events2.get(BASIQAEvents.LABEL_CHAT_DELETED).switch(labelChatDeleted$);
   }
 
   @Activity()
@@ -957,13 +957,13 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   protected listenEngineEventsInDebugMode() {
-    this.events2.get(WAHAEvents.ENGINE_EVENT).subscribe((data) => {
+    this.events2.get(BASIQAEvents.ENGINE_EVENT).subscribe((data) => {
       this.logger.debug({ events: data }, `GOWS event`);
     });
   }
 
   async stop(): Promise<void> {
-    this.status = WAHASessionStatus.STOPPED;
+    this.status = BASIQASessionStatus.STOPPED;
     this.events?.stop();
     this.stopEvents();
     this.mediaManager.close();
@@ -974,16 +974,16 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   public async requestCode(phoneNumber: string, method: string, params?: any) {
-    if (this.status == WAHASessionStatus.STARTING) {
+    if (this.status == BASIQASessionStatus.STARTING) {
       this.logger.debug('Waiting for connection update...');
       await waitUntil(
-        async () => this.status === WAHASessionStatus.SCAN_QR_CODE,
+        async () => this.status === BASIQASessionStatus.SCAN_QR_CODE,
         100,
         2000,
       );
     }
 
-    if (this.status != WAHASessionStatus.SCAN_QR_CODE) {
+    if (this.status != BASIQASessionStatus.SCAN_QR_CODE) {
       const err = `Can request code only in SCAN_QR_CODE status. The current status is ${this.status}`;
       throw new UnprocessableEntityException(err);
     }
@@ -1011,7 +1011,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   public getPasskeyChallenge(): PasskeyChallenge {
-    if (this.status !== WAHASessionStatus.PASSKEY_REQUIRED) {
+    if (this.status !== BASIQASessionStatus.PASSKEY_REQUIRED) {
       throw new UnprocessableEntityException(
         'No passkey challenge is pending for the session',
       );
@@ -1020,7 +1020,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   public getPasskeyConfirmation(): PasskeyConfirmationResponse {
-    if (this.status !== WAHASessionStatus.PASSKEY_CONFIRMATION_REQUIRED) {
+    if (this.status !== BASIQASessionStatus.PASSKEY_CONFIRMATION_REQUIRED) {
       throw new UnprocessableEntityException(
         'No passkey confirmation is pending for the session',
       );
@@ -1055,13 +1055,13 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
   }
 
   async getScreenshot(): Promise<Buffer> {
-    if (this.status === WAHASessionStatus.STARTING) {
+    if (this.status === BASIQASessionStatus.STARTING) {
       throw new UnprocessableEntityException(
         `The session is starting, please try again after few seconds`,
       );
-    } else if (this.status === WAHASessionStatus.SCAN_QR_CODE) {
+    } else if (this.status === BASIQASessionStatus.SCAN_QR_CODE) {
       return this.qr.get();
-    } else if (this.status === WAHASessionStatus.WORKING) {
+    } else if (this.status === BASIQASessionStatus.WORKING) {
       throw new UnprocessableEntityException(
         `Can not get screenshot for non chrome based engine.`,
       );
@@ -1576,7 +1576,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     }
 
     message.replyTo = getMessageIdFromSerialized(request.reply_to);
-    const tmpdir = new TmpDir(this.logger, `waha-smedia-${this.name}-`);
+    const tmpdir = new TmpDir(this.logger, `basiqa-smedia-${this.name}-`);
     return await tmpdir.use(async (dir) => {
       const file = path.join(dir, 'send-media.tmp');
       // Try to write to the file
@@ -1733,12 +1733,12 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
 
   @Activity()
   async startTyping(chat: ChatRequest): Promise<void> {
-    await this.setPresence(WAHAPresenceStatus.TYPING, chat.chatId);
+    await this.setPresence(BASIQAPresenceStatus.TYPING, chat.chatId);
   }
 
   @Activity()
   stopTyping(chat: ChatRequest) {
-    return this.setPresence(WAHAPresenceStatus.PAUSED, chat.chatId);
+    return this.setPresence(BASIQAPresenceStatus.PAUSED, chat.chatId);
   }
 
   /**
@@ -2233,7 +2233,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     return this.messageResponse(jid, data) as any;
   }
 
-  public async setPresence(presence: WAHAPresenceStatus, chatId?: string) {
+  public async setPresence(presence: BASIQAPresenceStatus, chatId?: string) {
     let request: any;
     let method: any;
     let jid: string | null = null;
@@ -2241,21 +2241,21 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
       jid = await this.hooks.wid.chat.promise(chatId, 'setPresence');
     }
     switch (presence) {
-      case WAHAPresenceStatus.ONLINE:
+      case BASIQAPresenceStatus.ONLINE:
         request = new messages.PresenceRequest({
           session: this.session,
           status: messages.Presence.AVAILABLE,
         });
         method = this.client.SendPresence;
         break;
-      case WAHAPresenceStatus.OFFLINE:
+      case BASIQAPresenceStatus.OFFLINE:
         request = new messages.PresenceRequest({
           session: this.session,
           status: messages.Presence.UNAVAILABLE,
         });
         method = this.client.SendPresence;
         break;
-      case WAHAPresenceStatus.TYPING:
+      case BASIQAPresenceStatus.TYPING:
         await this.hooks.activity.promise('setPresence');
         request = new messages.ChatPresenceRequest({
           session: this.session,
@@ -2264,7 +2264,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         });
         method = this.client.SendChatPresence;
         break;
-      case WAHAPresenceStatus.RECORDING:
+      case BASIQAPresenceStatus.RECORDING:
         await this.hooks.activity.promise('setPresence');
         request = new messages.ChatPresenceRequest({
           session: this.session,
@@ -2273,7 +2273,7 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
         });
         method = this.client.SendChatPresence;
         break;
-      case WAHAPresenceStatus.PAUSED:
+      case BASIQAPresenceStatus.PAUSED:
         await this.hooks.activity.promise('setPresence');
         request = new messages.ChatPresenceRequest({
           session: this.session,
@@ -2290,23 +2290,23 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     this.presence = presence;
   }
 
-  public async getPresences(): Promise<WAHAChatPresences[]> {
-    const result: WAHAChatPresences[] = [];
+  public async getPresences(): Promise<BASIQAChatPresences[]> {
+    const result: BASIQAChatPresences[] = [];
     for (const remoteJid in this.presences.keys()) {
       const storedPresences = this.presences.get(remoteJid);
-      result.push(this.toWahaPresences(remoteJid, storedPresences));
+      result.push(this.toBasiqaPresences(remoteJid, storedPresences));
     }
     return result;
   }
 
-  public async getPresence(chatId: string): Promise<WAHAChatPresences> {
+  public async getPresence(chatId: string): Promise<BASIQAChatPresences> {
     const jid = await this.hooks.wid.chat.promise(chatId, 'getPresence');
     await this.subscribePresence(jid);
     if (!(jid in this.presences.keys())) {
       await sleep(1000);
     }
     const result = this.presences.get(jid) || [];
-    return this.toWahaPresences(jid, result);
+    return this.toBasiqaPresences(jid, result);
   }
 
   @Activity()
@@ -2320,14 +2320,14 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     return response.toObject();
   }
 
-  protected toWahaPresenceData(
+  protected toBasiqaPresenceData(
     data: gows.Presence | gows.ChatPresence,
-  ): WAHAPresenceData {
+  ): BASIQAPresenceData {
     if ('From' in data) {
       data = data as gows.Presence;
       const lastKnownPresence = data.Unavailable
-        ? WAHAPresenceStatus.OFFLINE
-        : WAHAPresenceStatus.ONLINE;
+        ? BASIQAPresenceStatus.OFFLINE
+        : BASIQAPresenceStatus.ONLINE;
       return {
         participant: toCusFormat(data.From),
         lastKnownPresence: lastKnownPresence,
@@ -2336,19 +2336,19 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     }
 
     data = data as gows.ChatPresence;
-    let lastKnownPresence: WAHAPresenceStatus;
+    let lastKnownPresence: BASIQAPresenceStatus;
     if (data.State === gows.ChatPresenceState.PAUSED) {
-      lastKnownPresence = WAHAPresenceStatus.PAUSED;
+      lastKnownPresence = BASIQAPresenceStatus.PAUSED;
     } else if (
       data.State === gows.ChatPresenceState.COMPOSING &&
       data.Media === gows.ChatPresenceMedia.TEXT
     ) {
-      lastKnownPresence = WAHAPresenceStatus.TYPING;
+      lastKnownPresence = BASIQAPresenceStatus.TYPING;
     } else if (
       data.State === gows.ChatPresenceState.COMPOSING &&
       data.Media === gows.ChatPresenceMedia.AUDIO
     ) {
-      lastKnownPresence = WAHAPresenceStatus.RECORDING;
+      lastKnownPresence = BASIQAPresenceStatus.RECORDING;
     }
     return {
       participant: toCusFormat(data.Sender),
@@ -2357,14 +2357,14 @@ export class WhatsappSessionGoWSCore extends WhatsappSession {
     };
   }
 
-  protected toWahaPresences(
+  protected toBasiqaPresences(
     jid,
     result: null | gows.Presence[] | gows.ChatPresence[],
-  ): WAHAChatPresences {
+  ): BASIQAChatPresences {
     const chatId = toCusFormat(jid);
     return {
       id: chatId,
-      presences: result?.map(this.toWahaPresenceData.bind(this)),
+      presences: result?.map(this.toBasiqaPresenceData.bind(this)),
     };
   }
 
@@ -3566,7 +3566,7 @@ export class GOWSEngineMediaProcessor implements IMediaEngineProcessor<any> {
     const data = JSON.stringify(message.Message);
     const tmpdir = new TmpDir(
       this.session.logger,
-      `waha-media-${this.session.name}-`,
+      `basiqa-media-${this.session.name}-`,
     );
     return await tmpdir.use(async (dir) => {
       const file = path.join(dir, 'content.tmp');

@@ -1,7 +1,7 @@
-import { IWPPAuthManager } from '@waha/core/engines/wpp/IWPPAuthManager';
-import { WAHASessionStatus } from '@waha/structures/enums.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
-import { SinglePeriodicJobRunner } from '@waha/utils/SinglePeriodicJobRunner';
+import { IWPPAuthManager } from '@basiqa/core/engines/wpp/IWPPAuthManager';
+import { BASIQASessionStatus } from '@basiqa/structures/enums.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
+import { SinglePeriodicJobRunner } from '@basiqa/utils/SinglePeriodicJobRunner';
 import * as fs from 'fs-extra';
 import * as fsp from 'fs/promises';
 import * as path from 'path';
@@ -23,7 +23,7 @@ export class WPPAuthManager implements IWPPAuthManager {
     private readonly userDataDir: string,
     private readonly zipper: Zipper,
     private readonly logger: Logger,
-    private readonly getStatus: () => WAHASessionStatus,
+    private readonly getStatus: () => BASIQASessionStatus,
     private readonly backupIntervalMs: number = INITIAL_DELAY_MS,
   ) {}
 
@@ -70,7 +70,7 @@ export class WPPAuthManager implements IWPPAuthManager {
   }
 
   async saveSnapshot(): Promise<void> {
-    if (this.getStatus() !== WAHASessionStatus.WORKING) {
+    if (this.getStatus() !== BASIQASessionStatus.WORKING) {
       this.logger.debug('Skipping WPP snapshot - session not WORKING');
       return;
     }

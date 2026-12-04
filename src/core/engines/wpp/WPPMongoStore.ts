@@ -1,4 +1,4 @@
-import { MongoStore } from '@waha/core/storage/mongo/MongoStore';
+import { MongoStore } from '@basiqa/core/storage/mongo/MongoStore';
 import { Db, GridFSBucket, GridFSFile } from 'mongodb';
 import { Logger } from 'pino';
 import { pipeline } from 'stream/promises';

@@ -14,14 +14,14 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { Action } from '@waha/core/auth/casl.types';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { ProxyService } from '@waha/core/proxy/proxy.service';
-import { SessionApiParam } from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { Action } from '@basiqa/core/auth/casl.types';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { ProxyService } from '@basiqa/core/proxy/proxy.service';
+import { SessionApiParam } from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   ProxyConnectResult,
   ProxyExitIpResult,
@@ -33,8 +33,8 @@ import {
   SessionProxyExitIpRequest,
   SessionProxyHttpRequest,
   SessionProxyWebSocketRequest,
-} from '@waha/structures/proxy.dto';
-import { ProxyConfig, SessionConfig } from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/proxy.dto';
+import { ProxyConfig, SessionConfig } from '@basiqa/structures/sessions.dto';
 
 @ApiSecurity('api_key')
 @Controller('api/sessions')
@@ -53,7 +53,7 @@ export class SessionsProxyController {
     description: 'Shows the proxy URL the session uses, without credentials.',
   })
   @ApiOkResponse({ type: ProxyInfo })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
   async info(@Param('session') name: string): Promise<ProxyInfo> {
     const exists = await this.manager.exists(name);
@@ -75,7 +75,7 @@ export class SessionsProxyController {
     description: 'Connects to the proxy server to confirm it is reachable.',
   })
   @ApiOkResponse({ type: ProxyConnectResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
   async connect(
     @Param('session') name: string,
@@ -94,7 +94,7 @@ export class SessionsProxyController {
       'Confirms the proxy accepts the credentials and reaches the internet.',
   })
   @ApiOkResponse({ type: ProxyHttpResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
   async http(
     @Param('session') name: string,
@@ -111,7 +111,7 @@ export class SessionsProxyController {
     description: 'Reads the IP address the internet sees behind the proxy.',
   })
   @ApiOkResponse({ type: ProxyExitIpResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
   async exitIp(
     @Param('session') name: string,
@@ -130,7 +130,7 @@ export class SessionsProxyController {
       'Catches proxies that drop long-lived connections.',
   })
   @ApiOkResponse({ type: ProxyWebSocketResult })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   @CheckPolicies(CanSession(Action.Setting, FromParam('session')))
   async websocket(
     @Param('session') name: string,

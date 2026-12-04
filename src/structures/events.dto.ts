@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { MessageDestination } from '@waha/structures/chatting.dto';
-import { WAMessageBase } from '@waha/structures/responses.dto';
+import { MessageDestination } from '@basiqa/structures/chatting.dto';
+import { WAMessageBase } from '@basiqa/structures/responses.dto';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,

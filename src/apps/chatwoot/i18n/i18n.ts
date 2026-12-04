@@ -1,5 +1,5 @@
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 export class I18N {
   private readonly locales: Record<string, Locale>;

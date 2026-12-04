@@ -1,7 +1,7 @@
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { SimpleVCardInfo } from '@waha/core/vcard';
-import { CallData } from '@waha/structures/calls.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { SimpleVCardInfo } from '@basiqa/core/vcard';
+import { CallData } from '@basiqa/structures/calls.dto';
 
 export enum TKey {
   LOCALE_NAME = 'locale.name',
@@ -101,8 +101,8 @@ export enum TKey {
   //
   // App Inbox
   //
-  WAHA_NEW_VERSION_AVAILABLE = 'waha.new.version.available',
-  WAHA_CORE_VERSION_USED = 'waha.core.version.used',
+  BASIQA_NEW_VERSION_AVAILABLE = 'basiqa.new.version.available',
+  BASIQA_CORE_VERSION_USED = 'basiqa.core.version.used',
 }
 
 // Define payload types
@@ -259,12 +259,12 @@ export type TemplatePayloads = {
   [TKey.APP_SERVER_REBOOT]: void;
   [TKey.APP_SERVER_REBOOT_FORCE]: void;
   [TKey.APP_LOGOUT_SUCCESS]: void;
-  [TKey.WAHA_NEW_VERSION_AVAILABLE]: {
+  [TKey.BASIQA_NEW_VERSION_AVAILABLE]: {
     currentVersion: string;
     newVersion: string;
     changelogUrl: string;
   };
-  [TKey.WAHA_CORE_VERSION_USED]: {
+  [TKey.BASIQA_CORE_VERSION_USED]: {
     supportUrl: string;
   };
   [key: string]: unknown;

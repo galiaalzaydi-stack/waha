@@ -1,8 +1,8 @@
 import {
   MessageCappingData,
   MessageCappingStatus,
-} from '@waha/structures/sessions.dto';
-import { EnsureSeconds } from '@waha/utils/timehelper';
+} from '@basiqa/structures/sessions.dto';
+import { EnsureSeconds } from '@basiqa/utils/timehelper';
 
 function parseCappingTimestamp(value: any): number | null {
   if (!value) {

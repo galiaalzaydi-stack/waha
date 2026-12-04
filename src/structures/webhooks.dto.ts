@@ -1,18 +1,18 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { CallData } from '@waha/structures/calls.dto';
-import { EventResponsePayload } from '@waha/structures/events.dto';
-import { Label, LabelChatAssociation } from '@waha/structures/labels.dto';
+import { CallData } from '@basiqa/structures/calls.dto';
+import { EventResponsePayload } from '@basiqa/structures/events.dto';
+import { Label, LabelChatAssociation } from '@basiqa/structures/labels.dto';
 
 import { ChatArchiveEvent } from './chats.dto';
 import { MessageDestination } from './chatting.dto';
 import {
-  WAHAEngine,
-  WAHAEvents,
-  WAHASessionStatus,
+  BASIQAEngine,
+  BASIQAEvents,
+  BASIQASessionStatus,
   WAMessageAck,
 } from './enums.dto';
-import { WAHAEnvironment } from './environment.dto';
-import { WAHAChatPresences } from './presence.dto';
+import { BASIQAEnvironment } from './environment.dto';
+import { BASIQAChatPresences } from './presence.dto';
 import { ChatIdProperty, MessageIdProperty } from './properties.dto';
 import { WAMessage, WAMessageReaction } from './responses.dto';
 import { MeInfo } from './sessions.dto';
@@ -112,7 +112,7 @@ export class WAMessageEditedBody extends WAMessage {
 }
 
 export class SessionStatusPoint {
-  status: WAHASessionStatus;
+  status: BASIQASessionStatus;
   timestamp: number;
 }
 
@@ -122,7 +122,7 @@ export class WASessionStatusBody {
   })
   name: string;
 
-  status: WAHASessionStatus;
+  status: BASIQASessionStatus;
 
   statuses: SessionStatusPoint[];
 
@@ -142,7 +142,7 @@ export class WASessionStatusBody {
   data?: any;
 }
 
-export class WAHAWebhook<Payload = any> {
+export class BASIQAWebhook<Payload = any> {
   @ApiProperty({
     example: 'evt_01aaaaaaaaaaaaaaaaaaaaaaaa',
     description:
@@ -171,226 +171,226 @@ export class WAHAWebhook<Payload = any> {
   metadata?: Record<string, string>;
 
   @ApiProperty({
-    example: WAHAEngine.WEBJS,
+    example: BASIQAEngine.WEBJS,
   })
-  engine: WAHAEngine;
+  engine: BASIQAEngine;
 
   me?: MeInfo;
 
-  environment: WAHAEnvironment;
+  environment: BASIQAEnvironment;
 
-  event: WAHAEvents;
+  event: BASIQAEvents;
 
   payload: Payload;
 }
 
-export class WAHAWebhookSessionStatus extends WAHAWebhook {
+export class BASIQAWebhookSessionStatus extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when the session status changes.',
   })
-  event = WAHAEvents.SESSION_STATUS;
+  event = BASIQAEvents.SESSION_STATUS;
 
   payload: WASessionStatusBody;
 }
 
-export class WAHAWebhookMessage extends WAHAWebhook {
+export class BASIQAWebhookMessage extends BASIQAWebhook {
   @ApiProperty({ description: 'Incoming message.' })
-  event = WAHAEvents.MESSAGE;
+  event = BASIQAEvents.MESSAGE;
 
   payload: WAMessage;
 }
 
-export class WAHAWebhookMessageReaction extends WAHAWebhook {
+export class BASIQAWebhookMessageReaction extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when a user reacts or removes a reaction.',
   })
-  event = WAHAEvents.MESSAGE_REACTION;
+  event = BASIQAEvents.MESSAGE_REACTION;
 
   payload: WAMessageReaction;
 }
 
-export class WAHAWebhookMessageAny extends WAHAWebhook {
+export class BASIQAWebhookMessageAny extends BASIQAWebhook {
   @ApiProperty({
     description: 'Fired on all message creations, including your own.',
   })
-  event = WAHAEvents.MESSAGE_ANY;
+  event = BASIQAEvents.MESSAGE_ANY;
 
   payload: WAMessage;
 }
 
-export class WAHAWebhookMessageAck extends WAHAWebhook {
+export class BASIQAWebhookMessageAck extends BASIQAWebhook {
   @ApiProperty({
     description:
       'Receive events when server or recipient gets the message, read or played it (contacts only).',
   })
-  event = WAHAEvents.MESSAGE_ACK;
+  event = BASIQAEvents.MESSAGE_ACK;
 
   payload: WAMessageAckBody;
 }
 
-export class WAHAWebhookMessageAckGroup extends WAHAWebhook {
+export class BASIQAWebhookMessageAckGroup extends BASIQAWebhook {
   @ApiProperty({
     description:
       'Receive events when participants in a group read or play messages.',
   })
-  event = WAHAEvents.MESSAGE_ACK_GROUP;
+  event = BASIQAEvents.MESSAGE_ACK_GROUP;
 
   payload: WAMessageAckBody;
 }
 
-export class WAHAWebhookMessageRevoked extends WAHAWebhook {
+export class BASIQAWebhookMessageRevoked extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when a user, whether it be you or any other participant, ' +
       'revokes a previously sent message.',
   })
-  event = WAHAEvents.MESSAGE_REVOKED;
+  event = BASIQAEvents.MESSAGE_REVOKED;
 
   payload: WAMessageRevokedBody;
 }
 
-export class WAHAWebhookMessageEdited extends WAHAWebhook {
+export class BASIQAWebhookMessageEdited extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when a user edits a previously sent message.',
   })
-  event = WAHAEvents.MESSAGE_EDITED;
+  event = BASIQAEvents.MESSAGE_EDITED;
 
   payload: WAMessageEditedBody;
 }
 
-export class WAHAWebhookStateChange extends WAHAWebhook {
+export class BASIQAWebhookStateChange extends BASIQAWebhook {
   @ApiProperty({
     description: 'It’s an internal engine’s state, not session status.',
     deprecated: true,
   })
-  event = WAHAEvents.STATE_CHANGE;
+  event = BASIQAEvents.STATE_CHANGE;
 
   payload: any;
 }
 
-export class WAHAWebhookGroupJoin extends WAHAWebhook {
+export class BASIQAWebhookGroupJoin extends BASIQAWebhook {
   @ApiProperty({
     description: 'Some one join a group.',
     deprecated: true,
   })
-  event = WAHAEvents.GROUP_JOIN;
+  event = BASIQAEvents.GROUP_JOIN;
 
   payload: any;
 }
 
-export class WAHAWebhookGroupLeave extends WAHAWebhook {
+export class BASIQAWebhookGroupLeave extends BASIQAWebhook {
   @ApiProperty({
     description: 'Some one left a group.',
     deprecated: true,
   })
-  event = WAHAEvents.GROUP_LEAVE;
+  event = BASIQAEvents.GROUP_LEAVE;
 
   payload: any;
 }
 
-export class WAHAWebhookPresenceUpdate extends WAHAWebhook {
+export class BASIQAWebhookPresenceUpdate extends BASIQAWebhook {
   @ApiProperty({
     description: 'The most recent presence information for a chat.',
   })
-  event = WAHAEvents.PRESENCE_UPDATE;
+  event = BASIQAEvents.PRESENCE_UPDATE;
 
-  payload: WAHAChatPresences;
+  payload: BASIQAChatPresences;
 }
 
-export class WAHAWebhookPollVote extends WAHAWebhook {
+export class BASIQAWebhookPollVote extends BASIQAWebhook {
   @ApiProperty({
     description: 'With this event, you receive new votes for the poll sent.',
   })
-  event = WAHAEvents.POLL_VOTE;
+  event = BASIQAEvents.POLL_VOTE;
 
   payload: PollVotePayload;
 }
 
-export class WAHAWebhookPollVoteFailed extends WAHAWebhook {
+export class BASIQAWebhookPollVoteFailed extends BASIQAWebhook {
   @ApiProperty({
     description:
       'There may be cases when it fails to decrypt a vote from the user. ' +
       'Read more about how to handle such events in the documentations.',
   })
-  event = WAHAEvents.POLL_VOTE_FAILED;
+  event = BASIQAEvents.POLL_VOTE_FAILED;
 
   payload: PollVotePayload;
 }
 
-export class WAHAWebhookChatArchive extends WAHAWebhook {
+export class BASIQAWebhookChatArchive extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when the chat is archived or unarchived',
   })
-  event = WAHAEvents.CHAT_ARCHIVE;
+  event = BASIQAEvents.CHAT_ARCHIVE;
 
   payload: ChatArchiveEvent;
 }
 
-export class WAHAWebhookCallReceived extends WAHAWebhook {
+export class BASIQAWebhookCallReceived extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when the call is received by the user.',
   })
-  event = WAHAEvents.CALL_RECEIVED;
+  event = BASIQAEvents.CALL_RECEIVED;
 
   payload: CallData;
 }
 
-export class WAHAWebhookCallAccepted extends WAHAWebhook {
+export class BASIQAWebhookCallAccepted extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when the call is accepted by the user.',
   })
-  event = WAHAEvents.CALL_ACCEPTED;
+  event = BASIQAEvents.CALL_ACCEPTED;
 
   payload: CallData;
 }
 
-export class WAHAWebhookCallRejected extends WAHAWebhook {
+export class BASIQAWebhookCallRejected extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when the call is rejected by the user.',
   })
-  event = WAHAEvents.CALL_REJECTED;
+  event = BASIQAEvents.CALL_REJECTED;
 
   payload: CallData;
 }
 
-export class WAHAWebhookLabelUpsert extends WAHAWebhook {
+export class BASIQAWebhookLabelUpsert extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when a label is created or updated',
   })
-  event = WAHAEvents.LABEL_UPSERT;
+  event = BASIQAEvents.LABEL_UPSERT;
 
   payload: Label;
 }
 
-export class WAHAWebhookLabelDeleted extends WAHAWebhook {
+export class BASIQAWebhookLabelDeleted extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when a label is deleted',
   })
-  event = WAHAEvents.LABEL_DELETED;
+  event = BASIQAEvents.LABEL_DELETED;
 
   payload: Label;
 }
 
-export class WAHAWebhookLabelChatAdded extends WAHAWebhook {
+export class BASIQAWebhookLabelChatAdded extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when a label is added to a chat',
   })
-  event = WAHAEvents.LABEL_CHAT_ADDED;
+  event = BASIQAEvents.LABEL_CHAT_ADDED;
 
   payload: LabelChatAssociation;
 }
 
-export class WAHAWebhookLabelChatDeleted extends WAHAWebhook {
+export class BASIQAWebhookLabelChatDeleted extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when a label is deleted from a chat',
   })
-  event = WAHAEvents.LABEL_CHAT_DELETED;
+  event = BASIQAEvents.LABEL_CHAT_DELETED;
 
   payload: LabelChatAssociation;
 }
@@ -400,30 +400,30 @@ export class EnginePayload {
   data: any;
 }
 
-export class WAHAWebhookEventResponse extends WAHAWebhook {
+export class BASIQAWebhookEventResponse extends BASIQAWebhook {
   @ApiProperty({
     description: 'The event is triggered when the event response is received.',
   })
-  event = WAHAEvents.EVENT_RESPONSE;
+  event = BASIQAEvents.EVENT_RESPONSE;
 
   payload: EventResponsePayload;
 }
 
-export class WAHAWebhookEventResponseFailed extends WAHAWebhook {
+export class BASIQAWebhookEventResponseFailed extends BASIQAWebhook {
   @ApiProperty({
     description:
       'The event is triggered when the event response is failed to decrypt.',
   })
-  event = WAHAEvents.EVENT_RESPONSE_FAILED;
+  event = BASIQAEvents.EVENT_RESPONSE_FAILED;
 
   payload: EventResponsePayload;
 }
 
-export class WAHAWebhookEngineEvent extends WAHAWebhook {
+export class BASIQAWebhookEngineEvent extends BASIQAWebhook {
   @ApiProperty({
     description: 'Internal engine event.',
   })
-  event = WAHAEvents.ENGINE_EVENT;
+  event = BASIQAEvents.ENGINE_EVENT;
 
   payload: EnginePayload;
 }

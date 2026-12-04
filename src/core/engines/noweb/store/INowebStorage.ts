@@ -1,6 +1,6 @@
-import { IGroupRepository } from '@waha/core/engines/noweb/store/IGroupRepository';
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { ILabelsRepository } from '@waha/core/engines/noweb/store/ILabelsRepository';
+import { IGroupRepository } from '@basiqa/core/engines/noweb/store/IGroupRepository';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { ILabelsRepository } from '@basiqa/core/engines/noweb/store/ILabelsRepository';
 
 import { IChatRepository } from './IChatRepository';
 import { IContactRepository } from './IContactRepository';

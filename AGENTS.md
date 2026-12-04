@@ -1,11 +1,11 @@
-# WAHA Agent Playbook
+# BASIQA Agent Playbook
 
 This guide summarizes how to explore, modify, and validate the WhatsApp HTTP API
-(WAHA) codebase when assisting as an automation or coding agent.
+(BASIQA) codebase when assisting as an automation or coding agent.
 
 ## Product & Variants
 
-- WAHA ships in **Core** and **Plus** editions
+- BASIQA ships in **Core** and **Plus** editions
 - Core lives under `src/core` and supports the default session with minimal
   media features
 - Plus extends core via `src/plus` to add multi-session orchestration, richer
@@ -48,7 +48,7 @@ This guide summarizes how to explore, modify, and validate the WhatsApp HTTP API
   provider tokens from modules
 - Logging goes through injected `PinoLogger` or helpers in
   `src/utils/logging.ts`
-- Respect path aliases (`@waha/...`) defined in `tsconfig.json`
+- Respect path aliases (`@basiqa/...`) defined in `tsconfig.json`
 - Prefer named function declarations over `const` arrow functions
 - Avoid naming unused variables with a leading underscore
 - Always use explicit property names in object literals — never shorthand: write
@@ -60,7 +60,7 @@ This guide summarizes how to explore, modify, and validate the WhatsApp HTTP API
   nullish-coalescing expressions (`??`); use explicit `if/else` blocks or assign
   the awaited value to a variable first
 - For configs, prefer runtime configurability over constants (environment keys
-  follow `WAHA_*` and `WAHA_SESSION_CONFIG_*`)
+  follow `BASIQA_*` and `BASIQA_SESSION_CONFIG_*`)
 - Do not use decorative comment blocks (lines of dashes/underscores with a
   label) such as `// ─────────── NAME ───────────`; use plain inline comments or
   no comment at all
@@ -69,15 +69,15 @@ This guide summarizes how to explore, modify, and validate the WhatsApp HTTP API
 
 ```bash
 export DEBUG=1
-export WAHA_API_KEY=666
-export WAHA_DASHBOARD_PASSWORD=666
-export WAHA_DASHBOARD_USERNAME=admin
+export BASIQA_API_KEY=666
+export BASIQA_DASHBOARD_PASSWORD=666
+export BASIQA_DASHBOARD_USERNAME=admin
 export WWHATSAPP_SWAGGER_USERNAME=admin
 export WHATSAPP_SWAGGER_PASSWORD=666
 export WHATSAPP_DEFAULT_ENGINE={WEBJS|WPP|NOWEB|GOWS}
-export WAHA_DEBUG_MODE=True
-export WAHA_HTTP_STRICT_MODE=1
-export WAHA_MEDIA_STORAGE=LOCAL
+export BASIQA_DEBUG_MODE=True
+export BASIQA_HTTP_STRICT_MODE=1
+export BASIQA_MEDIA_STORAGE=LOCAL
 export WHATSAPP_FILES_FOLDER=./.media
 
 npm run start
@@ -96,7 +96,7 @@ npm run start
 ## Request Validation (DTOs)
 
 - No global pipe: every new `@Body()` / `@Query()` endpoint declares
-  `WAHAValidationPipe`
+  `BASIQAValidationPipe`
 - Under whitelist every DTO field needs a class-validator decorator, otherwise
   it is dropped;
   - `@ApiProperty` and the `*Property()` helpers in
@@ -107,7 +107,7 @@ npm run start
 
 ```typescript
 @Post('/send')
-@UsePipes(new WAHAValidationPipe())
+@UsePipes(new BASIQAValidationPipe())
 async send(@Body() request: SendRequest) {}
 
 // BAD

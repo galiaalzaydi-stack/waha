@@ -11,7 +11,7 @@ import {
   AppConfigClasses,
   AppName,
   GetAppConfigClass,
-} from '@waha/apps/app_sdk/apps/apps';
+} from '@basiqa/apps/app_sdk/apps/apps';
 
 export class App<T = any> {
   @IsString()

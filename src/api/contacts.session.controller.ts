@@ -8,21 +8,21 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { ChatIdApiParam } from '@waha/nestjs/params/ChatIdApiParam';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { ChatIdApiParam } from '@basiqa/nestjs/params/ChatIdApiParam';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import { Result } from '../structures/base.dto';
 import { ContactUpdateBody } from '../structures/contacts.dto';
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/contacts')
@@ -62,7 +62,7 @@ export class ContactsSessionController {
     description:
       'Create or update contact on the phone address book. May not work if you have installed many WhatsApp apps on the same phone',
   })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async put(
     @WorkingSessionParam session: WhatsappSession,
     @Param('chatId') chatId: string,

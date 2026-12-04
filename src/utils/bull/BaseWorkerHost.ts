@@ -1,5 +1,5 @@
 import { WorkerHost } from '@nestjs/bullmq';
-import { JobDetailedError } from '@waha/utils/bull/JobDetailedError';
+import { JobDetailedError } from '@basiqa/utils/bull/JobDetailedError';
 import { DelayedError, Job } from 'bullmq';
 
 export abstract class BaseWorkerHost extends WorkerHost {

@@ -1,12 +1,12 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { WAHAEvents } from '@waha/structures/enums.dto';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
 import {
   CustomHeader,
   HmacConfiguration,
   RetriesConfiguration,
   WebhookConfig,
-} from '@waha/structures/webhooks.config.dto';
+} from '@basiqa/structures/webhooks.config.dto';
 import { plainToInstance } from 'class-transformer';
 import { validateSync, ValidationError } from 'class-validator';
 
@@ -37,7 +37,7 @@ export class GlobalWebhookConfig implements OnApplicationBootstrap {
     return this.configService.get(Env.WHATSAPP_HOOK_URL);
   }
 
-  private getEvents(): WAHAEvents[] {
+  private getEvents(): BASIQAEvents[] {
     const value = this.configService.get(Env.WHATSAPP_HOOK_EVENTS, '');
     return value ? value.split(',') : [];
   }

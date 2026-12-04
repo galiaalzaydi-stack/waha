@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { AppRepository } from '@waha/apps/app_sdk/storage/AppRepository';
-import { AppDB } from '@waha/apps/app_sdk/storage/types';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
+import { AppRepository } from '@basiqa/apps/app_sdk/storage/AppRepository';
+import { AppDB } from '@basiqa/apps/app_sdk/storage/types';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
 
 /**
  * Resolves the single instance of a unique-per-session app ('definition.unique') by session name,
@@ -20,7 +20,7 @@ export class UniqueAppResolver {
    * Does not require the session to be running - persistent app data stays accessible for stopped sessions.
    */
   async getEnabledApp(sessionName: string, appName: string): Promise<AppDB> {
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     const repository = new AppRepository(knex);
     const app = await repository.getEnabledBySessionAndApp(
       sessionName,

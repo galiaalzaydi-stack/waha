@@ -1,13 +1,13 @@
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { ILabelsRepository } from '@waha/core/engines/noweb/store/ILabelsRepository';
-import { INowebGroupMemberTagsRepository } from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
-import { INowebLidPNRepository } from '@waha/core/engines/noweb/store/INowebLidPNRepository';
-import { Sqlite3GroupMemberTagsRepository } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3GroupMemberTagsRepository';
-import { Sqlite3GroupRepository } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3GroupRepository';
-import { Sqlite3LabelAssociationsRepository } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3LabelAssociationsRepository';
-import { Sqlite3LabelsRepository } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3LabelsRepository';
-import { Sqlite3LidPNRepository } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3LidPNRepository';
-import { Schema } from '@waha/core/storage/Schema';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { ILabelsRepository } from '@basiqa/core/engines/noweb/store/ILabelsRepository';
+import { INowebGroupMemberTagsRepository } from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { INowebLidPNRepository } from '@basiqa/core/engines/noweb/store/INowebLidPNRepository';
+import { Sqlite3GroupMemberTagsRepository } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3GroupMemberTagsRepository';
+import { Sqlite3GroupRepository } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3GroupRepository';
+import { Sqlite3LabelAssociationsRepository } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3LabelAssociationsRepository';
+import { Sqlite3LabelsRepository } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3LabelsRepository';
+import { Sqlite3LidPNRepository } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3LidPNRepository';
+import { Schema } from '@basiqa/core/storage/Schema';
 import Knex from 'knex';
 
 import { INowebStorage } from '../INowebStorage';
@@ -16,7 +16,7 @@ import { Sqlite3ChatRepository } from './Sqlite3ChatRepository';
 import { Sqlite3ContactRepository } from './Sqlite3ContactRepository';
 import { Sqlite3MessagesRepository } from './Sqlite3MessagesRepository';
 import { Sqlite3SchemaValidation } from './Sqlite3SchemaValidation';
-import { KNEX_SQLITE_CLIENT } from '@waha/core/env';
+import { KNEX_SQLITE_CLIENT } from '@basiqa/core/env';
 
 export class Sqlite3Storage extends INowebStorage {
   private readonly tables: Schema[];

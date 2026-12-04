@@ -1,39 +1,39 @@
 import ChatwootClient from '@devlikeapro/chatwoot-sdk';
 import * as lodash from 'lodash';
-import { AxiosLogging } from '@waha/apps/app_sdk/AxiosLogging';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { ContactService } from '@waha/apps/chatwoot/client/ContactService';
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { ConversationService } from '@waha/apps/chatwoot/client/ConversationService';
-import { CustomAttributesService } from '@waha/apps/chatwoot/client/CustomAttributesService';
-import { ChatWootInboxAPI } from '@waha/apps/chatwoot/client/interfaces';
+import { AxiosLogging } from '@basiqa/apps/app_sdk/AxiosLogging';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { ContactService } from '@basiqa/apps/chatwoot/client/ContactService';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { ConversationService } from '@basiqa/apps/chatwoot/client/ConversationService';
+import { CustomAttributesService } from '@basiqa/apps/chatwoot/client/CustomAttributesService';
+import { ChatWootInboxAPI } from '@basiqa/apps/chatwoot/client/interfaces';
 import {
   ChatWootAppConfig,
   ChatWootConfig,
   ChatWootOutgoingMode,
   DEFAULT_LOCALE,
   LinkPreview,
-} from '@waha/apps/chatwoot/dto/config.dto';
-import { ChatWootErrorReporter } from '@waha/apps/chatwoot/error/ChatWootErrorReporter';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
+} from '@basiqa/apps/chatwoot/dto/config.dto';
+import { ChatWootErrorReporter } from '@basiqa/apps/chatwoot/error/ChatWootErrorReporter';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import {
   ChatwootMessageRepository,
   MessageMappingRepository,
   MessageMappingService,
   WhatsAppAckRepository,
   WhatsAppMessageRepository,
-} from '@waha/apps/chatwoot/storage';
-import { MessageStatusService } from '@waha/apps/chatwoot/services/MessageStatusService';
+} from '@basiqa/apps/chatwoot/storage';
+import { MessageStatusService } from '@basiqa/apps/chatwoot/services/MessageStatusService';
 import { Job } from 'bullmq';
 import { Knex } from 'knex';
-import { i18n } from '@waha/apps/chatwoot/i18n';
-import { CacheSync } from '@waha/utils/Cache';
+import { i18n } from '@basiqa/apps/chatwoot/i18n';
+import { CacheSync } from '@basiqa/utils/Cache';
 import {
   ConversationSelector,
   ConversationSort,
-} from '@waha/apps/chatwoot/services/ConversationSelector';
-import { Auth } from '@waha/core/auth/config';
+} from '@basiqa/apps/chatwoot/services/ConversationSelector';
+import { Auth } from '@basiqa/core/auth/config';
 
 /**
  * Dependency Injection Container for ChatWoot
@@ -211,12 +211,12 @@ export class DIContainer {
   }
 
   /**
-   * Gets the WAHASelf instance
-   * @returns WAHASelf instance
+   * Gets the BASIQASelf instance
+   * @returns BASIQASelf instance
    */
   @CacheSync()
-  public WAHASelf(): WAHASelf {
-    const self = new WAHASelf(Auth.keyplain.value);
+  public BASIQASelf(): BASIQASelf {
+    const self = new BASIQASelf(Auth.keyplain.value);
     const logging = new AxiosLogging(this.Logger());
     logging.applyTo(self.client);
     return self;

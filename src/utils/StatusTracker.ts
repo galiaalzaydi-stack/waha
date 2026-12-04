@@ -1,4 +1,4 @@
-import { WAHASessionStatus } from '../structures/enums.dto';
+import { BASIQASessionStatus } from '../structures/enums.dto';
 
 const STUCK_IN_STARTING_THRESHOLD = 60;
 
@@ -8,8 +8,8 @@ const STUCK_IN_STARTING_THRESHOLD = 60;
 export class StatusTracker {
   private numberOfStarting: number = 0;
 
-  public track(status: WAHASessionStatus): void {
-    if (status == WAHASessionStatus.STARTING) {
+  public track(status: BASIQASessionStatus): void {
+    if (status == BASIQASessionStatus.STARTING) {
       this.numberOfStarting += 1;
     } else {
       this.numberOfStarting = 0;

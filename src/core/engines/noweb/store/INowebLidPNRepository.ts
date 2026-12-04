@@ -1,4 +1,4 @@
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
 
 export class LidToPN {
   id: string;

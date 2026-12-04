@@ -1,35 +1,35 @@
 import type { conversation_message_create } from '@devlikeapro/chatwoot-sdk/dist/models/conversation_message_create';
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ContactConversationService } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { AttachmentFromBuffer } from '@waha/apps/chatwoot/client/messages';
-import { MessageType } from '@waha/apps/chatwoot/client/types';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { EventData } from '@waha/apps/chatwoot/consumers/types';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ContactConversationService } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { AttachmentFromBuffer } from '@basiqa/apps/chatwoot/client/messages';
+import { MessageType } from '@basiqa/apps/chatwoot/client/types';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { EventData } from '@basiqa/apps/chatwoot/consumers/types';
 import {
-  ChatWootWAHABaseConsumer,
+  ChatWootBASIQABaseConsumer,
   IMessageInfo,
-} from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { SessionStatusEmoji } from '@waha/apps/chatwoot/emoji';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { WAHAEvents, WAHASessionStatus } from '@waha/structures/enums.dto';
-import { WAHAWebhookSessionStatus } from '@waha/structures/webhooks.dto';
+} from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { SessionStatusEmoji } from '@basiqa/apps/chatwoot/emoji';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BASIQAEvents, BASIQASessionStatus } from '@basiqa/structures/enums.dto';
+import { BASIQAWebhookSessionStatus } from '@basiqa/structures/webhooks.dto';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { waitUntil } from '@waha/utils/promiseTimeout';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { waitUntil } from '@basiqa/utils/promiseTimeout';
 
-@Processor(QueueName.WAHA_SESSION_STATUS, { concurrency: JOB_CONCURRENCY })
-export class WAHASessionStatusConsumer extends ChatWootWAHABaseConsumer {
+@Processor(QueueName.BASIQA_SESSION_STATUS, { concurrency: JOB_CONCURRENCY })
+export class BASIQASessionStatusConsumer extends ChatWootBASIQABaseConsumer {
   constructor(
     protected readonly manager: SessionManager,
     log: PinoLogger,
     rmutex: RMutexService,
   ) {
-    super(manager, log, rmutex, 'WAHASessionStatusConsumer');
+    super(manager, log, rmutex, 'BASIQASessionStatusConsumer');
   }
 
   GetChatId(event: any): string {
@@ -37,14 +37,14 @@ export class WAHASessionStatusConsumer extends ChatWootWAHABaseConsumer {
   }
 
   async Process(
-    job: Job<EventData, any, WAHAEvents>,
+    job: Job<EventData, any, BASIQAEvents>,
     info: IMessageInfo,
   ): Promise<any> {
     const container = await this.DIContainer(job, job.data.app);
     const handler = new SessionStatusHandler(
       container.ContactConversationService(),
       container.Locale(),
-      container.WAHASelf(),
+      container.BASIQASelf(),
     );
     return await handler.handle(job.data.event as any);
   }
@@ -57,24 +57,24 @@ export class SessionStatusHandler {
   constructor(
     private repo: ContactConversationService,
     private l: Locale,
-    private waha: WAHASelf,
+    private basiqa: BASIQASelf,
   ) {}
 
-  async handle(data: WAHAWebhookSessionStatus) {
+  async handle(data: BASIQAWebhookSessionStatus) {
     const payload = data.payload;
     let text = '';
     const current = payload.statuses?.at(-1);
     const previous = payload.statuses?.at(-2);
     const older = payload.statuses?.at(-3);
     switch (payload.status) {
-      case WAHASessionStatus.STARTING:
+      case BASIQASessionStatus.STARTING:
         // WORKING => STARTING [=> WORKING]
-        if (previous?.status == WAHASessionStatus.WORKING) {
+        if (previous?.status == BASIQASessionStatus.WORKING) {
           // if previous is WORKING - wait, give time to recover
           const recovered = await waitUntil(
             async () => {
-              const response = await this.waha.get(data.session);
-              return response.status == WAHASessionStatus.WORKING;
+              const response = await this.basiqa.get(data.session);
+              return response.status == BASIQASessionStatus.WORKING;
             },
             CHECK_STATUS_INTERVAL_MS,
             RECOVER_TIME_MS,
@@ -85,11 +85,11 @@ export class SessionStatusHandler {
           }
         }
         break;
-      case WAHASessionStatus.WORKING:
+      case BASIQASessionStatus.WORKING:
         // WORKING => STARTING => WORKING
         if (
-          previous?.status == WAHASessionStatus.STARTING &&
-          older?.status == WAHASessionStatus.WORKING
+          previous?.status == BASIQASessionStatus.STARTING &&
+          older?.status == BASIQASessionStatus.WORKING
         ) {
           if (current?.timestamp - previous?.timestamp < RECOVER_TIME_MS) {
             // Session got recovered fast, no needs to notify about that
@@ -101,13 +101,13 @@ export class SessionStatusHandler {
           id: data.me?.id || 'No phone number',
         });
         break;
-      case WAHASessionStatus.STOPPED:
+      case BASIQASessionStatus.STOPPED:
         try {
           // Check the session is yet in STOPPED status.
           // In case of server restarts,
           //  the consumer can process STOPPED after STARTING/WORKING
-          const response = await this.waha.get(data.session);
-          if (response.status != WAHASessionStatus.STOPPED) {
+          const response = await this.basiqa.get(data.session);
+          if (response.status != BASIQASessionStatus.STOPPED) {
             return;
           }
         } catch (_) {}
@@ -116,13 +116,13 @@ export class SessionStatusHandler {
         text += this.l.key(TKey.APP_HELP_REMINDER).r();
         text += '\n\n';
         break;
-      case WAHASessionStatus.FAILED:
+      case BASIQASessionStatus.FAILED:
         text = this.l.key(TKey.APP_SESSION_STATUS_ERROR).r();
         text += '\n\n';
         text += this.l.key(TKey.APP_HELP_REMINDER).r();
         text += '\n\n';
         break;
-      case WAHASessionStatus.SCAN_QR_CODE:
+      case BASIQASessionStatus.SCAN_QR_CODE:
         text = this.l.key(TKey.APP_SESSION_SCAN_QR_CODE).r();
     }
     //
@@ -146,8 +146,8 @@ export class SessionStatusHandler {
     }
 
     // Send QR to the inbox
-    if (payload.status === WAHASessionStatus.SCAN_QR_CODE) {
-      const buffer = await this.waha.qr(data.session);
+    if (payload.status === BASIQASessionStatus.SCAN_QR_CODE) {
+      const buffer = await this.basiqa.qr(data.session);
       const message = AttachmentFromBuffer(buffer, 'qr.jpg');
       message.message_type = MessageType.INCOMING;
       return await conversation.send(message);

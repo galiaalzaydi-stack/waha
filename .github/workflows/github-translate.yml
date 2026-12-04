@@ -15,7 +15,7 @@ on:
 
 jobs:
   en:
-    if: github.repository == 'devlikeapro/waha'
+    if: github.repository == 'devlikeapro/basiqa'
     permissions:
       issues: write
       discussions: write

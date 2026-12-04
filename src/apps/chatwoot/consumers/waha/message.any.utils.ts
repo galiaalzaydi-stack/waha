@@ -1,4 +1,4 @@
-import { MessageSource, WAMessage } from '@waha/structures/responses.dto';
+import { MessageSource, WAMessage } from '@basiqa/structures/responses.dto';
 
 /**
  * Mark ChatWoot conversation as seen by the agent when we reply from the phone (or another linked device).

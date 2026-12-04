@@ -23,7 +23,7 @@ export class RemoteFile {
     example:
       process.env.WHATSAPP_SWAGGER_JPG_EXAMPLE_URL ||
       'https://picsum.photos/1024',
-    // 'https://github.com/devlikeapro/waha/raw/core/examples/waha.jpg',
+    // 'https://github.com/devlikeapro/basiqa/raw/core/examples/basiqa.jpg',
   })
   url: string;
 }
@@ -77,7 +77,7 @@ export class VoiceRemoteFile {
   @ApiProperty({
     example:
       process.env.WHATSAPP_SWAGGER_OPUS_EXAMPLE_URL ||
-      'https://github.com/devlikeapro/waha/raw/core/examples/dev.likeapro.opus',
+      'https://github.com/devlikeapro/basiqa/raw/core/examples/dev.likeapro.opus',
   })
   url: string;
 }
@@ -115,7 +115,7 @@ export class VideoRemoteFile {
   @ApiProperty({
     example:
       process.env.WHATSAPP_SWAGGER_VIDEO_EXAMPLE_URL ||
-      'https://github.com/devlikeapro/waha/raw/core/examples/video.mp4',
+      'https://github.com/devlikeapro/basiqa/raw/core/examples/video.mp4',
   })
   url: string;
 }
@@ -132,7 +132,7 @@ export class FileURL {
     example:
       process.env.WHATSAPP_SWAGGER_JPG_EXAMPLE_URL ||
       'https://picsum.photos/1024',
-    // 'https://github.com/devlikeapro/waha/raw/core/examples/waha.jpg',
+    // 'https://github.com/devlikeapro/basiqa/raw/core/examples/basiqa.jpg',
   })
   url?: string;
 }

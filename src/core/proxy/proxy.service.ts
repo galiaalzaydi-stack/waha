@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { ProxyError, UnsupportedProxySchemeError } from '@waha/core/exceptions';
-import { ProxyConfig } from '@waha/structures/sessions.dto';
+import { ProxyError, UnsupportedProxySchemeError } from '@basiqa/core/exceptions';
+import { ProxyConfig } from '@basiqa/structures/sessions.dto';
 
 import {
   ProxyConnectResult,
@@ -12,7 +12,7 @@ import {
   ProxyProbeError,
   ProxySource,
   ProxyWebSocketResult,
-} from '@waha/structures/proxy.dto';
+} from '@basiqa/structures/proxy.dto';
 import { ProxyAnswerError, ProxyTimeoutError } from './errors.probe';
 import { ConnectProbeParams, probeConnect } from './probe.connect';
 import { ExitIpProbeParams, probeExitIp } from './probe.exit-ip';

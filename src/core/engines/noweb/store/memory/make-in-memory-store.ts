@@ -22,8 +22,8 @@ import type { Logger } from 'pino';
 
 import makeOrderedDictionary from './make-ordered-dictionary';
 import { ObjectRepository } from './object-repository';
-import { LabelAssociationType } from '@waha/core/engines/noweb/labels/LabelAssociationType';
-import esm from '@waha/vendor/esm';
+import { LabelAssociationType } from '@basiqa/core/engines/noweb/labels/LabelAssociationType';
+import esm from '@basiqa/vendor/esm';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const KeyedDB = require('@adiwajshing/keyed-db').default;

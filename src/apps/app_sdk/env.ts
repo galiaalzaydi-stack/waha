@@ -1,5 +1,5 @@
-import { parseBool } from '@waha/helpers';
-import { GetApps } from '@waha/apps/app_sdk/apps/registry';
+import { parseBool } from '@basiqa/helpers';
+import { GetApps } from '@basiqa/apps/app_sdk/apps/registry';
 
 // Apps that don't require queue (Redis) - derived from AppDefinition
 const IN_MEMORY_APPS = GetApps()
@@ -18,9 +18,9 @@ function isMongoDB(): boolean {
 }
 
 function buildAppEnv() {
-  const enabled = process.env.WAHA_APPS_ENABLED;
-  const on = process.env.WAHA_APPS_ON;
-  const off = process.env.WAHA_APPS_OFF;
+  const enabled = process.env.BASIQA_APPS_ENABLED;
+  const on = process.env.BASIQA_APPS_ON;
+  const off = process.env.BASIQA_APPS_OFF;
 
   // Default if not mongodb
   const isUserConfigured = enabled !== undefined || on !== undefined;

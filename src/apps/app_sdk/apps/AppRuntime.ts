@@ -1,6 +1,6 @@
-import { AppEnv } from '@waha/apps/app_sdk/env';
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { GetApps } from '@waha/apps/app_sdk/apps/registry';
+import { AppEnv } from '@basiqa/apps/app_sdk/env';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { GetApps } from '@basiqa/apps/app_sdk/apps/registry';
 
 class AppRuntimeConfigC {
   private constructor(private apps: AppModule[] | null) {}

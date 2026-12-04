@@ -10,12 +10,12 @@ const { execSync } = require('child_process');
 const yargs = require('yargs');
 
 // Defaults
-const CONFIG_FILE = 'waha.config.json';
+const CONFIG_FILE = 'basiqa.config.json';
 // Load defaults from package.json
 gows = (() => {
   try {
     const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-    return config.waha.gows || {};
+    return config.basiqa.gows || {};
   } catch (error) {
     return {};
   }

@@ -1,14 +1,14 @@
 services:
-  waha:
+  basiqa:
     restart: always
-    image: devlikeapro/waha-plus
+    image: devlikeapro/basiqa-plus
     ports:
       - '127.0.0.1:3000:3000/tcp'
     volumes:
-      - './sessions:/app/.sessions' # required for WAHA Core only
+      - './sessions:/app/.sessions' # required for BASIQA Core only
       - './media:/app/.media'
     env_file:
-      - .waha.env
+      - .basiqa.env
     depends_on:
       - postgres
       - redis

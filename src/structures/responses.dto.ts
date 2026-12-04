@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { WAMedia } from '@waha/structures/media.dto';
-import { ReplyToMessage } from '@waha/structures/message.dto';
+import { WAMedia } from '@basiqa/structures/media.dto';
+import { ReplyToMessage } from '@basiqa/structures/message.dto';
 
 import { WAMessageAck } from './enums.dto';
 import { ChatIdProperty, MessageIdProperty } from './properties.dto';

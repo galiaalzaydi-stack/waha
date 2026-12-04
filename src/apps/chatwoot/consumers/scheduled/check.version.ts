@@ -1,17 +1,17 @@
 import { Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { CHANGELOG_URL } from '@waha/core/constants';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { VERSION } from '@waha/version';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { CHANGELOG_URL } from '@basiqa/core/constants';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { VERSION } from '@basiqa/version';
 import axios from 'axios';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 import { ChatWootScheduledConsumer } from './base';
 
 @Processor(QueueName.SCHEDULED_CHECK_VERSION, { concurrency: JOB_CONCURRENCY })
@@ -28,11 +28,11 @@ export class CheckVersionConsumer extends ChatWootScheduledConsumer {
     const logger = container.Logger();
     logger.info('Processing version check job');
     const currentVersion = VERSION.version;
-    logger.info(`Current WAHA version: ${currentVersion}`);
+    logger.info(`Current BASIQA version: ${currentVersion}`);
     const latestVersion = await this.fetchLatestVersion(logger);
     const isNewVersionAvailable = currentVersion !== latestVersion;
     if (!isNewVersionAvailable) {
-      logger.info('WAHA is up to date');
+      logger.info('BASIQA is up to date');
       return;
     }
 
@@ -41,7 +41,7 @@ export class CheckVersionConsumer extends ChatWootScheduledConsumer {
     );
 
     const locale = container.Locale();
-    const message = locale.key(TKey.WAHA_NEW_VERSION_AVAILABLE).render({
+    const message = locale.key(TKey.BASIQA_NEW_VERSION_AVAILABLE).render({
       currentVersion: currentVersion,
       newVersion: latestVersion,
       changelogUrl: CHANGELOG_URL,
@@ -54,10 +54,10 @@ export class CheckVersionConsumer extends ChatWootScheduledConsumer {
 
   private async fetchLatestVersion(logger: ILogger): Promise<string> {
     const response = await axios.get(
-      'https://api.github.com/repos/devlikeapro/waha/releases/latest',
+      'https://api.github.com/repos/devlikeapro/basiqa/releases/latest',
     );
     const latestVersion = response.data.name;
-    logger.info(`Latest WAHA version: ${latestVersion}`);
+    logger.info(`Latest BASIQA version: ${latestVersion}`);
     return latestVersion;
   }
 }

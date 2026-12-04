@@ -1,4 +1,4 @@
-import { sleep } from '@waha/utils/promiseTimeout';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { EventEmitter } from 'events';
 import { Key } from 'node-cache';
 import { Page } from 'puppeteer';

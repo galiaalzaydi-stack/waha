@@ -1,20 +1,20 @@
 import { Argument, Command, Option } from 'commander';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
 import {
   JobAttemptsOption,
   JobTimeoutOption,
   ParseMS,
   NotNegativeNumber,
   ProgressOption,
-} from '@waha/apps/chatwoot/cli/utils/options';
+} from '@basiqa/apps/chatwoot/cli/utils/options';
 import {
   ContactsPullStart,
   ContactsPullStatus,
-} from '@waha/apps/chatwoot/cli/cmd.contacts';
-import { ContactsPullOptions } from '@waha/apps/chatwoot/consumers/task/contacts.pull';
+} from '@basiqa/apps/chatwoot/cli/cmd.contacts';
+import { ContactsPullOptions } from '@basiqa/apps/chatwoot/consumers/task/contacts.pull';
 import { JobsOptions } from 'bullmq';
-import { JobDataTimeout } from '@waha/apps/app_sdk/AppConsumer';
-import { NameUpdateMode } from '@waha/apps/chatwoot/client/ContactService';
+import { JobDataTimeout } from '@basiqa/apps/app_sdk/AppConsumer';
+import { NameUpdateMode } from '@basiqa/apps/chatwoot/client/ContactService';
 
 export function AddContactsCommand(program: Command, ctx: CommandContext) {
   const l = ctx.l;

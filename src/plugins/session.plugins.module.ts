@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { SessionPluginsService } from '@waha/plugins/SessionPluginsService';
+import { SessionPluginsService } from '@basiqa/plugins/SessionPluginsService';
 
 @Module({
   providers: [SessionPluginsService],

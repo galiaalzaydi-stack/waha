@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { LimitOffsetParams } from '@waha/structures/pagination.dto';
+import { LimitOffsetParams } from '@basiqa/structures/pagination.dto';
 
 export class LidToPhoneNumber {
   @ApiProperty({

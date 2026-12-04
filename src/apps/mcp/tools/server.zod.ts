@@ -4,7 +4,7 @@ export const EnvironmentInput = z.object({
   all: z
     .boolean()
     .optional()
-    .describe('Include all environment variables, not just WAHA_* ones'),
+    .describe('Include all environment variables, not just BASIQA_* ones'),
 });
 
 export const StopInput = z.object({

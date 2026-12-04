@@ -2,19 +2,19 @@ import type { Chat, Contact, GroupMetadata, proto } from '@adiwajshing/baileys';
 import type makeWASocket from '@adiwajshing/baileys';
 import type { Label } from '@adiwajshing/baileys/lib/Types/Label';
 import { BadRequestException } from '@nestjs/common';
-import { GroupMemberTag } from '@waha/core/engines/noweb/store/INowebGroupMemberTagsRepository';
-import { AckToStatus } from '@waha/core/utils/acks';
+import { GroupMemberTag } from '@basiqa/core/engines/noweb/store/INowebGroupMemberTagsRepository';
+import { AckToStatus } from '@basiqa/core/utils/acks';
 import {
   GetChatMessagesFilter,
   OverviewFilter,
-} from '@waha/structures/chats.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
+} from '@basiqa/structures/chats.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
 import {
   LimitOffsetParams,
   PaginationParams,
   SortOrder,
-} from '@waha/structures/pagination.dto';
-import { PaginatorInMemory } from '@waha/utils/Paginator';
+} from '@basiqa/structures/pagination.dto';
+import { PaginatorInMemory } from '@basiqa/utils/Paginator';
 import * as lodash from 'lodash';
 
 import { INowebStore } from './INowebStore';
@@ -29,7 +29,7 @@ export class NowebInMemoryStore implements INowebStore {
   private store: ReturnType<typeof makeInMemoryStore>;
   errorMessage =
     'Enable NOWEB store "config.noweb.store.enabled=True" and "config.noweb.store.full_sync=True" when starting a new session. ' +
-    'Read more: https://waha.devlike.pro/docs/engines/noweb#store';
+    'Read more: https://basiqa.devlike.pro/docs/engines/noweb#store';
 
   constructor() {
     this.store = makeInMemoryStore({ logger: logger });

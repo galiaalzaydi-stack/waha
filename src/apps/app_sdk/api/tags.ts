@@ -1,6 +1,6 @@
-import { AppApiTag } from '@waha/apps/app_sdk/apps/openapi';
-import { AppRuntimeConfig } from '@waha/apps/app_sdk/apps/AppRuntime';
-import { GetApps } from '@waha/apps/app_sdk/apps/registry';
+import { AppApiTag } from '@basiqa/apps/app_sdk/apps/openapi';
+import { AppRuntimeConfig } from '@basiqa/apps/app_sdk/apps/AppRuntime';
+import { GetApps } from '@basiqa/apps/app_sdk/apps/registry';
 
 export interface ApiTag {
   name: string;

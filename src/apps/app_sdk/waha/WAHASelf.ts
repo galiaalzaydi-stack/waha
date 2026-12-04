@@ -1,8 +1,8 @@
-import { Channel } from '@waha/structures/channels.dto';
+import { Channel } from '@basiqa/structures/channels.dto';
 import {
   GetChatMessagesFilter,
   GetChatMessagesQuery,
-} from '@waha/structures/chats.dto';
+} from '@basiqa/structures/chats.dto';
 import {
   ChatRequest,
   MessageFileRequest,
@@ -11,17 +11,17 @@ import {
   MessageVideoRequest,
   MessageVoiceRequest,
   WANumberExistResult,
-} from '@waha/structures/chatting.dto';
-import { SessionInfo } from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/chatting.dto';
+import { SessionInfo } from '@basiqa/structures/sessions.dto';
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
-import { ContactSortField } from '@waha/structures/contacts.dto';
-import { PaginationParams } from '@waha/structures/pagination.dto';
+import { ContactSortField } from '@basiqa/structures/contacts.dto';
+import { PaginationParams } from '@basiqa/structures/pagination.dto';
 
 export interface RequestOptions {
   signal?: AbortSignal;
 }
 
-export class WAHASelf {
+export class BASIQASelf {
   public client: AxiosInstance;
 
   constructor(public key: string) {
@@ -377,10 +377,10 @@ export class WAHASelf {
   }
 }
 
-export class WAHASessionAPI {
+export class BASIQASessionAPI {
   constructor(
     private session: string,
-    private api: WAHASelf,
+    private api: BASIQASelf,
   ) {}
 
   getChats(page: PaginationParams, opts?: RequestOptions) {

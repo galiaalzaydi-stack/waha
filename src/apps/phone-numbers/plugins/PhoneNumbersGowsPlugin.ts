@@ -1,4 +1,4 @@
-import { PhoneNumbersCorePlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
+import { PhoneNumbersCorePlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
 
 /**
  * GOWS local tier: the PN<->LID map (whatsmeow's 'whatsmeow_lid_map'), which is

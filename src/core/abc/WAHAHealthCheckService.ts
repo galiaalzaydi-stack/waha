@@ -6,14 +6,14 @@ import { WhatsappConfigService } from '../../config.service';
 import { SessionManager } from './manager.abc';
 
 @Injectable()
-export abstract class WAHAHealthCheckService {
+export abstract class BASIQAHealthCheckService {
   protected logger: LoggerService;
   constructor(
     protected sessionManager: SessionManager,
     protected health: HealthCheckService,
     protected config: WhatsappConfigService,
   ) {
-    this.logger = new Logger('WAHAHealthCheckService');
+    this.logger = new Logger('BASIQAHealthCheckService');
   }
 
   abstract check(): Promise<HealthCheckResult>;

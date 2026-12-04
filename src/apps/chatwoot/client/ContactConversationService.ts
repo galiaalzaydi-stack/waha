@@ -2,24 +2,24 @@ import ChatwootClient, {
   ApiError as ChatWootAPIError,
   public_contact_create_update_payload,
 } from '@devlikeapro/chatwoot-sdk';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
 import {
   AvatarUpdateMode,
   ContactService,
-} from '@waha/apps/chatwoot/client/ContactService';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
+} from '@basiqa/apps/chatwoot/client/ContactService';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
 import {
   ContactIds,
   ConversationResult,
   ConversationService,
-} from '@waha/apps/chatwoot/client/ConversationService';
-import { ChatWootAPIConfig } from '@waha/apps/chatwoot/client/interfaces';
-import { InboxContactInfo } from '@waha/apps/chatwoot/contacts/InboxContactInfo';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+} from '@basiqa/apps/chatwoot/client/ConversationService';
+import { ChatWootAPIConfig } from '@basiqa/apps/chatwoot/client/interfaces';
+import { InboxContactInfo } from '@basiqa/apps/chatwoot/contacts/InboxContactInfo';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 
 import { CacheForConfig } from '../cache/ConversationCache';
 import { IConversationCache } from '../cache/IConversationCache';
-import { AttributeKey } from '@waha/apps/chatwoot/const';
+import { AttributeKey } from '@basiqa/apps/chatwoot/const';
 
 export interface ContactInfo {
   ChatId(): string;

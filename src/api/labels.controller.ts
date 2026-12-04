@@ -13,27 +13,27 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { findLabelByName } from '@waha/core/utils/labels';
-import { ChatIdApiParam } from '@waha/nestjs/params/ChatIdApiParam';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { findLabelByName } from '@basiqa/core/utils/labels';
+import { ChatIdApiParam } from '@basiqa/nestjs/params/ChatIdApiParam';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
+} from '@basiqa/nestjs/params/SessionApiParam';
 import {
   Label,
   LabelBody,
   LabelListType,
   SetLabelsRequest,
-} from '@waha/structures/labels.dto';
+} from '@basiqa/structures/labels.dto';
 import * as lodash from 'lodash';
 
 import { SessionManager } from '../core/abc/manager.abc';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/labels')

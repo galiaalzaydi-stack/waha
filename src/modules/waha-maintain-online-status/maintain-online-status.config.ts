@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { parseBool } from '@waha/helpers';
+import { parseBool } from '@basiqa/helpers';
 
 /**
  * Automatically mark session as ONLINE on any messages activity.
  * Used as the ConditionalModule.registerWhen predicate for MaintainOnlineStatusModule.
  */
 export function isPresenceAutoOnlineEnabled(env: NodeJS.ProcessEnv): boolean {
-  const value = env['WAHA_PRESENCE_AUTO_ONLINE'];
+  const value = env['BASIQA_PRESENCE_AUTO_ONLINE'];
   if (!value) {
     return true;
   }
@@ -25,7 +25,7 @@ export class MaintainOnlineStatusConfigService {
   get duration(): number {
     const seconds =
       parseInt(
-        this.configService.get('WAHA_PRESENCE_AUTO_ONLINE_DURATION_SECONDS'),
+        this.configService.get('BASIQA_PRESENCE_AUTO_ONLINE_DURATION_SECONDS'),
       ) || 90;
     return seconds * 1000;
   }

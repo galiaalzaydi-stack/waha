@@ -1,20 +1,20 @@
 import { InjectFlowProducer, InjectQueue, Processor } from '@nestjs/bullmq';
-import { JOB_CONCURRENCY } from '@waha/apps/app_sdk/constants';
-import { ChatWootInboxMessageConsumer } from '@waha/apps/chatwoot/consumers/inbox/base';
+import { JOB_CONCURRENCY } from '@basiqa/apps/app_sdk/constants';
+import { ChatWootInboxMessageConsumer } from '@basiqa/apps/chatwoot/consumers/inbox/base';
 import {
   FlowProducerName,
   QueueName,
-} from '@waha/apps/chatwoot/consumers/QueueName';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+} from '@basiqa/apps/chatwoot/consumers/QueueName';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { FlowProducer, Job, Queue } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { CommandPrefix, runText } from '@waha/apps/chatwoot/cli';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { IsCommandsChat } from '@waha/apps/chatwoot/client/ids';
-import { QueueRegistry } from '@waha/apps/chatwoot/services/QueueRegistry';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { CommandPrefix, runText } from '@basiqa/apps/chatwoot/cli';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { IsCommandsChat } from '@basiqa/apps/chatwoot/client/ids';
+import { QueueRegistry } from '@basiqa/apps/chatwoot/services/QueueRegistry';
 
 @Processor(QueueName.INBOX_COMMANDS, { concurrency: JOB_CONCURRENCY })
 export class ChatWootInboxCommandsConsumer extends ChatWootInboxMessageConsumer {
@@ -56,7 +56,7 @@ export class ChatWootInboxCommandsConsumer extends ChatWootInboxMessageConsumer 
       data: job.data,
       logger: this.logger,
       l: container.Locale(),
-      waha: container.WAHASelf(),
+      basiqa: container.BASIQASelf(),
       conversation: conversation,
       queues: {
         registry: this.queueRegistry,

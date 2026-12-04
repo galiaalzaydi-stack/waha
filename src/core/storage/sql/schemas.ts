@@ -1,5 +1,5 @@
-import { Field, Index, Schema } from '@waha/core/storage/Schema';
-import { Migration } from '@waha/core/storage/sql/SqlKVRepository';
+import { Field, Index, Schema } from '@basiqa/core/storage/Schema';
+import { Migration } from '@basiqa/core/storage/sql/SqlKVRepository';
 
 /**
  * Session Config

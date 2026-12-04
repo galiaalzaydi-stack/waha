@@ -2,14 +2,14 @@ import {
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { SessionActions } from '@waha/core/auth/casl.types';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { SessionActions } from '@basiqa/core/auth/casl.types';
 import {
   ApiKey,
   IApiKeyRepository,
-} from '@waha/core/storage/IApiKeyRepository';
-import { ApiKeyDTO, ApiKeyRequest } from '@waha/structures/apikeys.dto';
-import { generatePrefixedId, generateSecret } from '@waha/utils/ids';
+} from '@basiqa/core/storage/IApiKeyRepository';
+import { ApiKeyDTO, ApiKeyRequest } from '@basiqa/structures/apikeys.dto';
+import { generatePrefixedId, generateSecret } from '@basiqa/utils/ids';
 
 const MEDIA_KEY_ACTIONS: SessionActions = {
   read: false,
@@ -180,7 +180,7 @@ export class ApiKeyService {
     }
     if (existing.app_id) {
       const appExists = await this.manager.store
-        .getWAHADatabase()('apps')
+        .getBASIQADatabase()('apps')
         .where('id', existing.app_id)
         .first();
       if (appExists) {

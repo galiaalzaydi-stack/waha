@@ -1,9 +1,9 @@
 import ChatwootClient from '@devlikeapro/chatwoot-sdk';
-import { ChatWootAccountAPIConfig } from '@waha/apps/chatwoot/client/interfaces';
+import { ChatWootAccountAPIConfig } from '@basiqa/apps/chatwoot/client/interfaces';
 import {
   CustomAttributeModel,
   CustomAttributeType,
-} from '@waha/apps/chatwoot/client/types';
+} from '@basiqa/apps/chatwoot/client/types';
 import type { custom_attribute } from '@devlikeapro/chatwoot-sdk/dist/models/custom_attribute';
 
 export interface CustomAttribute {

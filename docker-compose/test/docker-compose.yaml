@@ -1,74 +1,74 @@
 services:
-  waha:
+  basiqa:
     # Check available Docker images:
-    # https://waha.devlike.pro/docs/how-to/engines/#docker-images
-    image: devlikeapro/waha
-    container_name: waha
+    # https://basiqa.devlike.pro/docs/how-to/engines/#docker-images
+    image: devlikeapro/basiqa
+    container_name: basiqa
     ports:
       - '3000:3000/tcp'
     environment:
-      # Environment variables from https://waha.devlike.pro/docs/how-to/config/
+      # Environment variables from https://basiqa.devlike.pro/docs/how-to/config/
       # https://docs.webhook.site/
       - WHATSAPP_HOOK_URL=https://webhook.site/11111111-1111-1111-1111-11111111
       - WHATSAPP_HOOK_EVENTS=message
       - WHATSAPP_DEFAULT_ENGINE=WEBJS
     restart: always
 
-  waha-plus:
+  basiqa-plus:
     # Check available Docker images:
-    # https://waha.devlike.pro/docs/how-to/engines/#docker-images
-    image: devlikeapro/waha-plus:chrome
-    container_name: waha-plus
+    # https://basiqa.devlike.pro/docs/how-to/engines/#docker-images
+    image: devlikeapro/basiqa-plus:chrome
+    container_name: basiqa-plus
     ports:
       - '3000:3000/tcp'
     volumes:
       - './.sessions:/app/.sessions'
     environment:
-      # Environment variables from https://waha.devlike.pro/docs/how-to/config/
+      # Environment variables from https://basiqa.devlike.pro/docs/how-to/config/
       # - WHATSAPP_HOOK_URL=https://webhook.site/11111111-1111-1111-1111-11111111
       # - WHATSAPP_HOOK_EVENTS=message
       # - WHATSAPP_API_HOSTNAME=localhost
       - WHATSAPP_DEFAULT_ENGINE=WEBJS
-      - WAHA_API_KEY=321
+      - BASIQA_API_KEY=321
       # Username and password for Swagger
       - WHATSAPP_SWAGGER_USERNAME=swagger
       - WHATSAPP_SWAGGER_PASSWORD=admin
-      # Username and password for WAHA Dashboard
+      # Username and password for BASIQA Dashboard
       # you can use the same username and password for both Swagger and Dashboard
-      # Default - waha / waha
-      - WAHA_DASHBOARD_USERNAME=admin
-      - WAHA_DASHBOARD_PASSWORD=admin
+      # Default - basiqa / basiqa
+      - BASIQA_DASHBOARD_USERNAME=admin
+      - BASIQA_DASHBOARD_PASSWORD=admin
       # Engine specific environment variables
-      # - WAHA_WEBJS_WEB_VERSION=2.2412.54-videofix
+      # - BASIQA_WEBJS_WEB_VERSION=2.2412.54-videofix
     restart: always
 
-  waha-plus--mongodb:
+  basiqa-plus--mongodb:
     # Check available Docker images:
-    # https://waha.devlike.pro/docs/how-to/engines/#docker-images
-    image: devlikeapro/waha-plus:chrome
-    container_name: waha-plus--mongodb
+    # https://basiqa.devlike.pro/docs/how-to/engines/#docker-images
+    image: devlikeapro/basiqa-plus:chrome
+    container_name: basiqa-plus--mongodb
     ports:
       - '3000:3000/tcp'
     volumes:
       - './.sessions:/app/.sessions'
     environment:
-      # Environment variables from https://waha.devlike.pro/docs/how-to/config/
+      # Environment variables from https://basiqa.devlike.pro/docs/how-to/config/
       # - WHATSAPP_HOOK_URL=https://webhook.site/11111111-1111-1111-1111-11111111
       # - WHATSAPP_HOOK_EVENTS=message
-      # - WAHA_API_KEY=321
+      # - BASIQA_API_KEY=321
       # - WHATSAPP_SWAGGER_USERNAME=admin
       # - WHATSAPP_SWAGGER_PASSWORD=123
-      # - WAHA_DASHBOARD_USERNAME=admin
-      # - WAHA_DASHBOARD_PASSWORD=123
+      # - BASIQA_DASHBOARD_USERNAME=admin
+      # - BASIQA_DASHBOARD_PASSWORD=123
       # - WHATSAPP_API_HOSTNAME=localhost
       - WHATSAPP_DEFAULT_ENGINE=WEBJS
       - WHATSAPP_SESSIONS_MONGO_URL=mongodb://mongodb:27017
     restart: always
 
   # Let's Encrypt + Certbot
-  # https://waha.devlike.pro/docs/how-to/security/#https
-  waha-https--certbot:
-    image: devlikeapro/waha-plus
+  # https://basiqa.devlike.pro/docs/how-to/security/#https
+  basiqa-https--certbot:
+    image: devlikeapro/basiqa-plus
     restart: unless-stopped
     ports:
       - '3000:3000'
@@ -76,17 +76,17 @@ services:
       - './.sessions:/app/.sessions'
       - '/etc/letsencrypt:/etc/letsencrypt'
     environment:
-      - DOMAIN=waha.example.pro
+      - DOMAIN=basiqa.example.pro
       - WHATSAPP_API_HOSTNAME=${DOMAIN}
-      - WAHA_HTTPS_ENABLED=true
-      - WAHA_HTTPS_PATH_KEY=/etc/letsencrypt/live/${DOMAIN}/privkey.pem
-      - WAHA_HTTPS_PATH_CERT=/etc/letsencrypt/live/${DOMAIN}/cert.pem
-      - WAHA_HTTPS_PATH_CA=/etc/letsencrypt/live/${DOMAIN}/chain.pem
+      - BASIQA_HTTPS_ENABLED=true
+      - BASIQA_HTTPS_PATH_KEY=/etc/letsencrypt/live/${DOMAIN}/privkey.pem
+      - BASIQA_HTTPS_PATH_CERT=/etc/letsencrypt/live/${DOMAIN}/cert.pem
+      - BASIQA_HTTPS_PATH_CA=/etc/letsencrypt/live/${DOMAIN}/chain.pem
 
   # Self-signed certificates example
-  # https://waha.devlike.pro/docs/how-to/security/#https
-  waha-https--self-signed:
-    image: devlikeapro/waha-plus
+  # https://basiqa.devlike.pro/docs/how-to/security/#https
+  basiqa-https--self-signed:
+    image: devlikeapro/basiqa-plus
     restart: unless-stopped
     ports:
       - '3000:3000'
@@ -94,10 +94,10 @@ services:
       - './.sessions:/app/.sessions'
       - './.secrets:/app/.secrets'
     environment:
-      - WAHA_HTTPS_ENABLED=true
-      - WAHA_HTTPS_PATH_KEY=.secrets/privkey.pem
-      - WAHA_HTTPS_PATH_CERT=.secrets/cert.pem
-      - WAHA_HTTPS_PATH_CA=.secrets/chain.pem
+      - BASIQA_HTTPS_ENABLED=true
+      - BASIQA_HTTPS_PATH_KEY=.secrets/privkey.pem
+      - BASIQA_HTTPS_PATH_CERT=.secrets/cert.pem
+      - BASIQA_HTTPS_PATH_CA=.secrets/chain.pem
 
   mongodb:
     image: mongo

@@ -1,11 +1,11 @@
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
 import { isEmptyString } from './utils/text';
 import * as lodash from 'lodash';
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
 
 export class AlbumMessage implements MessageToChatWootConverter {
   constructor(private readonly locale: Locale) {}

@@ -7,26 +7,26 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WAMimeType } from '@waha/core/media/WAMimeType';
-import { ApiFileAcceptHeader } from '@waha/nestjs/ApiFileAcceptHeader';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WAMimeType } from '@basiqa/core/media/WAMimeType';
+import { ApiFileAcceptHeader } from '@basiqa/nestjs/ApiFileAcceptHeader';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
+} from '@basiqa/nestjs/params/SessionApiParam';
 import {
   FileDTO,
   VideoFileDTO,
   VoiceFileDTO,
-} from '@waha/structures/media.dto';
+} from '@basiqa/structures/media.dto';
 
 import { WhatsappSession } from '../core/abc/session.abc';
 import { BufferResponseInterceptor } from '../nestjs/BufferResponseInterceptor';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanSession, FromParam } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanSession, FromParam } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/:session/media')

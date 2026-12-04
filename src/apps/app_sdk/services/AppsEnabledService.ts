@@ -4,29 +4,29 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { migrate } from '@waha/apps/app_sdk/migrations';
-import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
-import { IAppsService } from '@waha/apps/app_sdk/services/IAppsService';
-import { DataStore } from '@waha/core/abc/DataStore';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { generatePrefixedId } from '@waha/utils/ids';
+import { migrate } from '@basiqa/apps/app_sdk/migrations';
+import { IAppService } from '@basiqa/apps/app_sdk/services/IAppService';
+import { IAppsService } from '@basiqa/apps/app_sdk/services/IAppsService';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { generatePrefixedId } from '@basiqa/utils/ids';
 import { Knex } from 'knex';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 import { App } from '../dto/app.dto';
 import { AppRepository } from '../storage/AppRepository';
-import { AppRuntimeConfig } from '@waha/apps/app_sdk/apps/AppRuntime';
+import { AppRuntimeConfig } from '@basiqa/apps/app_sdk/apps/AppRuntime';
 import {
   findDuplicateUniqueApp,
   isUniqueApp,
-} from '@waha/apps/app_sdk/apps/definition';
-import { GetApp } from '@waha/apps/app_sdk/apps/registry';
+} from '@basiqa/apps/app_sdk/apps/definition';
+import { GetApp } from '@basiqa/apps/app_sdk/apps/registry';
 
 export class AppDisableError extends UnprocessableEntityException {
   constructor(app: string) {
     super(
-      `App '${app}' is disabled in runtime configuration - adjust WAHA_APPS_ON / WAHA_APPS_OFF environment variables to enable it.`,
+      `App '${app}' is disabled in runtime configuration - adjust BASIQA_APPS_ON / BASIQA_APPS_OFF environment variables to enable it.`,
     );
   }
 }
@@ -49,7 +49,7 @@ export class AppsEnabledService implements IAppsService {
   ) {}
 
   async list(manager: SessionManager, session: string): Promise<App[]> {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const apps = await repo.getAllBySession(session);
     for (const app of apps) {
@@ -64,7 +64,7 @@ export class AppsEnabledService implements IAppsService {
     await this.checkSessionExists(manager, app.session);
     app.id = app.id || generatePrefixedId('app');
 
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
 
     const existingApp = await repo.getById(app.id);
@@ -106,7 +106,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async get(manager: SessionManager, appId: string): Promise<App | null> {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const app = await repo.getById(appId);
     if (!app) {
@@ -128,7 +128,7 @@ export class AppsEnabledService implements IAppsService {
     upsert: boolean = false,
   ): Promise<App> {
     await this.checkSessionExists(manager, app.session);
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const savedApp = await repo.getById(app.id);
     if (!savedApp && upsert) {
@@ -173,7 +173,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async delete(manager: SessionManager, appId: string): Promise<App> {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const app = await repo.getById(appId);
     if (!app) {
@@ -187,7 +187,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async purge(manager: SessionManager, appId: string): Promise<App> {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const app = await repo.getById(appId);
     if (!app) {
@@ -203,7 +203,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async purgeBySession(manager: SessionManager, session: string) {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const apps = await repo.getAllBySession(session);
     for (const app of apps) {
@@ -216,7 +216,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async removeBySession(manager: SessionManager, session: string) {
-    const knex = manager.store.getWAHADatabase();
+    const knex = manager.store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const apps = await repo.getAllBySession(session);
     for (const app of apps) {
@@ -227,7 +227,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async beforeSessionStart(session: WhatsappSession, store: DataStore) {
-    const knex = store.getWAHADatabase();
+    const knex = store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const apps = await repo.getEnabledBySession(session.name);
     for (const app of apps) {
@@ -244,7 +244,7 @@ export class AppsEnabledService implements IAppsService {
   }
 
   async afterSessionStart(session: WhatsappSession, store: DataStore) {
-    const knex = store.getWAHADatabase();
+    const knex = store.getBASIQADatabase();
     const repo = new AppRepository(knex);
     const apps = await repo.getEnabledBySession(session.name);
     for (const app of apps) {
@@ -309,7 +309,7 @@ export class AppsEnabledService implements IAppsService {
     try {
       return this.moduleRef.get(appModule.Service, { strict: false });
     } catch {
-      // Provider is not registered - app is disabled via WAHA_APPS_ON / WAHA_APPS_OFF
+      // Provider is not registered - app is disabled via BASIQA_APPS_ON / BASIQA_APPS_OFF
       return null;
     }
   }

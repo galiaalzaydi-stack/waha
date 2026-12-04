@@ -1,5 +1,5 @@
 {
-  "name": "waha",
+  "name": "basiqa",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -182,7 +182,7 @@
         ],
         "rootDir": "src",
         "moduleNameMapper": {
-          "^@waha/(.*)$": "<rootDir>/$1"
+          "^@basiqa/(.*)$": "<rootDir>/$1"
         },
         "testRegex": ".test.ts$",
         "testPathIgnorePatterns": [
@@ -203,7 +203,7 @@
         ],
         "rootDir": "src",
         "moduleNameMapper": {
-          "^@waha/(.*)$": "<rootDir>/$1"
+          "^@basiqa/(.*)$": "<rootDir>/$1"
         },
         "testRegex": "__tests__/e2e/.*\\.test\\.ts$",
         "transform": {

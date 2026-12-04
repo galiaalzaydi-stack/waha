@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
-import { MexicanPhoneNumbersAppConfig } from '@waha/apps/mexican-phone-numbers/dto';
-import { MexicanPhoneNumberRules } from '@waha/apps/mexican-phone-numbers/rules/MexicanPhoneNumberRules';
-import { MexicanPhoneNumbersCacheRepository } from '@waha/apps/mexican-phone-numbers/storage/MexicanPhoneNumbersCacheRepository';
-import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
-import { PhoneNumbersAppServiceBase } from '@waha/apps/phone-numbers/services/PhoneNumbersAppServiceBase';
+import { UniqueAppResolver } from '@basiqa/apps/app_sdk/services/UniqueAppResolver';
+import { MexicanPhoneNumbersAppConfig } from '@basiqa/apps/mexican-phone-numbers/dto';
+import { MexicanPhoneNumberRules } from '@basiqa/apps/mexican-phone-numbers/rules/MexicanPhoneNumberRules';
+import { MexicanPhoneNumbersCacheRepository } from '@basiqa/apps/mexican-phone-numbers/storage/MexicanPhoneNumbersCacheRepository';
+import { PhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
+import { PhoneNumbersAppServiceBase } from '@basiqa/apps/phone-numbers/services/PhoneNumbersAppServiceBase';
 
 @Injectable()
 export class MexicanPhoneNumbersAppService extends PhoneNumbersAppServiceBase<MexicanPhoneNumbersAppConfig> {

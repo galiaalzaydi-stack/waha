@@ -1,9 +1,9 @@
 import * as path from 'node:path';
 
-import { DataStore } from '@waha/core/abc/DataStore';
-import { GowsAuthSimple } from '@waha/core/engines/gows/store/GowsAuthSimple';
-import { LocalStore } from '@waha/core/storage/LocalStore';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { GowsAuthSimple } from '@basiqa/core/engines/gows/store/GowsAuthSimple';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 
 import { GowsAuth } from './GowsAuth';
 

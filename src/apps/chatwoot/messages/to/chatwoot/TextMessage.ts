@@ -1,17 +1,17 @@
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { SendAttachment } from '@waha/apps/chatwoot/client/types';
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { SendAttachment } from '@basiqa/apps/chatwoot/client/types';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
 import { isEmptyString } from './utils/text';
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { WhatsappToMarkdown } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/markdown';
-import { JobLink } from '@waha/apps/app_sdk/JobUtils';
+import { WAMessage } from '@basiqa/structures/responses.dto';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { WhatsappToMarkdown } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/markdown';
+import { JobLink } from '@basiqa/apps/app_sdk/JobUtils';
 import { Job } from 'bullmq';
-import { WAMedia } from '@waha/structures/media.dto';
+import { WAMedia } from '@basiqa/structures/media.dto';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const mime = require('mime-types');
@@ -20,7 +20,7 @@ export class TextMessage implements MessageToChatWootConverter {
   constructor(
     protected readonly locale: Locale,
     protected readonly logger: ILogger,
-    protected readonly waha: WAHASelf,
+    protected readonly basiqa: BASIQASelf,
     protected readonly job: Job,
   ) {}
 
@@ -68,7 +68,7 @@ export class TextMessage implements MessageToChatWootConverter {
 
     const media = payload.media!;
     this.logger.debug(`Downloading media from '${media.url}'...`);
-    const buffer = await this.waha.fetch(media.url);
+    const buffer = await this.basiqa.fetch(media.url);
     const fileContent = buffer.toString('base64');
     let filename = media.filename;
     if (!filename) {

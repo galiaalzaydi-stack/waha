@@ -1,44 +1,44 @@
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-import { getEngineName } from '@waha/config';
+import { getEngineName } from '@basiqa/config';
 
 import {
   getBrowserExecutablePath,
   isChromeExecutablePath,
 } from './core/abc/session.browser';
-import { WAHAEngine } from './structures/enums.dto';
-import { WAHAEnvironment } from './structures/environment.dto';
+import { BASIQAEngine } from './structures/enums.dto';
+import { BASIQAEnvironment } from './structures/environment.dto';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const fs = require('fs');
 
-export enum WAHAVersion {
+export enum BASIQAVersion {
   PLUS = 'PLUS',
   CORE = 'CORE',
 }
 
-export function getWAHAVersion(): WAHAVersion {
+export function getBASIQAVersion(): BASIQAVersion {
   // force core version if env variables set
-  const waha_version = process.env.WAHA_VERSION;
-  if (waha_version && waha_version === WAHAVersion.CORE) {
-    return WAHAVersion.CORE;
+  const basiqa_version = process.env.BASIQA_VERSION;
+  if (basiqa_version && basiqa_version === BASIQAVersion.CORE) {
+    return BASIQAVersion.CORE;
   }
 
   // Check the plus directory exists
   const plusExists = fs.existsSync(`${__dirname}/plus`);
   if (plusExists) {
-    return WAHAVersion.PLUS;
+    return BASIQAVersion.PLUS;
   }
 
-  return WAHAVersion.CORE;
+  return BASIQAVersion.CORE;
 }
 
 export function getWorker() {
-  return { id: process.env.WAHA_WORKER_ID || null };
+  return { id: process.env.BASIQA_WORKER_ID || null };
 }
 
 function getBrowser() {
-  return getEngineName() === WAHAEngine.WEBJS ||
-    getEngineName() === WAHAEngine.WPP
+  return getEngineName() === BASIQAEngine.WEBJS ||
+    getEngineName() === BASIQAEngine.WPP
     ? getBrowserExecutablePath()
     : null;
 }
@@ -47,10 +47,10 @@ function getPlatform() {
   return `${process.platform}/${process.arch}`;
 }
 
-export const VERSION: WAHAEnvironment = {
+export const VERSION: BASIQAEnvironment = {
   version: '2026.11.1',
   engine: getEngineName(),
-  tier: getWAHAVersion(),
+  tier: getBASIQAVersion(),
   browser: getBrowser(),
   platform: getPlatform(),
   worker: getWorker(),

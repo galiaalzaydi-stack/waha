@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
-import { IsDynamicObject } from '@waha/nestjs/validation/IsDynamicObject';
-import { SessionName } from '@waha/nestjs/validation/SessionName';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
+import { IsDynamicObject } from '@basiqa/nestjs/validation/IsDynamicObject';
+import { SessionName } from '@basiqa/nestjs/validation/SessionName';
 import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
@@ -15,8 +15,8 @@ import {
 
 import {
   ProxyScheme,
-  WAHAPresenceStatus,
-  WAHASessionStatus,
+  BASIQAPresenceStatus,
+  BASIQASessionStatus,
 } from './enums.dto';
 import { ChatIdProperty } from './properties.dto';
 import { WebhookConfig } from './webhooks.config.dto';
@@ -361,7 +361,7 @@ export class SessionDTO {
   @IsString()
   name: string;
 
-  status: WAHASessionStatus;
+  status: BASIQASessionStatus;
   config?: SessionConfig;
 }
 
@@ -520,7 +520,7 @@ export class SessionInfo extends SessionDTO {
   me?: MeInfo;
   assignedWorker?: string;
   // Timestamp of the last activity in milliseconds
-  presence: WAHAPresenceStatus.ONLINE | WAHAPresenceStatus.OFFLINE | null;
+  presence: BASIQAPresenceStatus.ONLINE | BASIQAPresenceStatus.OFFLINE | null;
   timestamps: {
     activity: number | null;
   };

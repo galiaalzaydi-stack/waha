@@ -1,19 +1,19 @@
-import { AppConsumer } from '@waha/apps/app_sdk/AppConsumer';
-import { JobLoggerWrapper } from '@waha/apps/app_sdk/JobLoggerWrapper';
-import { HasBeenRetried } from '@waha/apps/app_sdk/JobUtils';
-import { MessageType } from '@waha/apps/chatwoot/client/types';
-import { ScheduledData } from '@waha/apps/chatwoot/consumers/types';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+import { AppConsumer } from '@basiqa/apps/app_sdk/AppConsumer';
+import { JobLoggerWrapper } from '@basiqa/apps/app_sdk/JobLoggerWrapper';
+import { HasBeenRetried } from '@basiqa/apps/app_sdk/JobUtils';
+import { MessageType } from '@basiqa/apps/chatwoot/client/types';
+import { ScheduledData } from '@basiqa/apps/chatwoot/consumers/types';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
 import { AppRepository } from '../../storage';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { SignalRace } from '@waha/utils/abortable';
-import { IsCommandsChat } from '@waha/apps/chatwoot/client/ids';
-import { ChatWootAppNotFoundError } from '@waha/apps/chatwoot/errors';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { SignalRace } from '@basiqa/utils/abortable';
+import { IsCommandsChat } from '@basiqa/apps/chatwoot/client/ids';
+import { ChatWootAppNotFoundError } from '@basiqa/apps/chatwoot/errors';
 
 /**
  * Base class for ChatWoot background task consumers
@@ -34,7 +34,7 @@ export abstract class ChatWootTaskConsumer extends AppConsumer {
    * Gets the DIContainer for the specified app.
    */
   protected async DIContainer(job: Job, appId: string): Promise<DIContainer> {
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     this.appRepository = new AppRepository(knex);
     const logger = new JobLoggerWrapper(job, this.logger);
     const app = await this.appRepository.findEnabledAppById(appId);

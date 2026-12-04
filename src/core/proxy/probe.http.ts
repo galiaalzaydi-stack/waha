@@ -3,7 +3,7 @@ import * as https from 'https';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { URL } from 'url';
 
-import { ProxyScheme } from '@waha/structures/enums.dto';
+import { ProxyScheme } from '@basiqa/structures/enums.dto';
 
 import { ProxyTimeoutError } from './errors.probe';
 import { tunnelConnection } from './utils.tunnel';

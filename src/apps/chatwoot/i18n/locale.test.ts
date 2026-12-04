@@ -1,5 +1,5 @@
-import { i18n } from '@waha/apps/chatwoot/i18n/index';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { i18n } from '@basiqa/apps/chatwoot/i18n/index';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 const enLocale = i18n.locale('en-US');
 // @ts-ignore

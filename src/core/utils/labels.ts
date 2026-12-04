@@ -1,4 +1,4 @@
-import { Label } from '@waha/structures/labels.dto';
+import { Label } from '@basiqa/structures/labels.dto';
 import * as lodash from 'lodash';
 
 /**

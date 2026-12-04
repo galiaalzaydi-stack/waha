@@ -1,12 +1,12 @@
 import { LoggerService } from '@nestjs/common';
-import { WhatsappConfigService } from '@waha/config.service';
+import { WhatsappConfigService } from '@basiqa/config.service';
 import {
   HashAuth,
   IApiKeyAuth,
   NoAuth,
   PlainApiKeyAuth,
-} from '@waha/core/auth/auth';
-import { ReportGeneratedValue } from '@waha/core/auth/config';
+} from '@basiqa/core/auth/auth';
+import { ReportGeneratedValue } from '@basiqa/core/auth/config';
 
 export function ApiKeyAuthFactory(
   config: WhatsappConfigService,
@@ -24,10 +24,10 @@ export function ApiKeyAuthFactory(
         'Your API is publicly accessible without any authentication.',
       );
       logger.warn(
-        'To secure your API, set environment variable: WAHA_API_KEY=your_api_key',
+        'To secure your API, set environment variable: BASIQA_API_KEY=your_api_key',
       );
       logger.warn(
-        'For better security, use WAHA_API_KEY=sha512:{SHA512_HASH_FOR_YOUR_API_KEY}',
+        'For better security, use BASIQA_API_KEY=sha512:{SHA512_HASH_FOR_YOUR_API_KEY}',
       );
       logger.warn('🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫🚫');
     }, 3000);

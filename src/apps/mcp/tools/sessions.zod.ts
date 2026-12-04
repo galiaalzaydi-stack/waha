@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   ListSessionsQuery,
   SessionCreateRequest,
   SessionLogoutRequest,
   SessionUpdateRequest,
-} from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/sessions.dto';
 
 export const SessionNameInput = z.object({
   session: z.string().describe('Session name'),

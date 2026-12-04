@@ -6,7 +6,7 @@ export class NoLastMessageInChatException extends UnprocessableEntityException {
       `No recent message found in chat '${chatId}' to modify it. ` +
         'Enable NOWEB store with "config.noweb.store.full_sync=True" when starting a new session, ' +
         'or wait for a message in the chat and try again. ' +
-        'Read more: https://waha.devlike.pro/docs/engines/noweb#store',
+        'Read more: https://basiqa.devlike.pro/docs/engines/noweb#store',
     );
   }
 }

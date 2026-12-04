@@ -6,7 +6,7 @@ const VALID_USERNAME = 'admin';
 const VALID_PASSWORD = '666';
 const VALID_SESSION_API_KEY = 'key_0fQfI3n3rFVsczBbBfknLXKUreY2my6J';
 
-const BASE_URL = (process.env.WAHA_BASE_URL ?? 'http://localhost:3000').replace(
+const BASE_URL = (process.env.BASIQA_BASE_URL ?? 'http://localhost:3000').replace(
   /\/$/,
   '',
 );

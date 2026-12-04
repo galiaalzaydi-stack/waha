@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { EventName } from '@waha/apps/chatwoot/client/types';
-import { InboxData } from '@waha/apps/chatwoot/consumers/types';
+import { EventName } from '@basiqa/apps/chatwoot/client/types';
+import { InboxData } from '@basiqa/apps/chatwoot/consumers/types';
 import { Queue } from 'bullmq';
 
 import { QueueName } from '../consumers/QueueName';

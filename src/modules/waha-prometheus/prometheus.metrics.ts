@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PrometheusConfigService } from '@waha/modules/waha-prometheus/prometheus.config';
-import { VERSION } from '@waha/version';
+import { PrometheusConfigService } from '@basiqa/modules/basiqa-prometheus/prometheus.config';
+import { VERSION } from '@basiqa/version';
 import {
   collectDefaultMetrics,
   Counter,
@@ -17,7 +17,7 @@ export interface SessionCountRow {
 }
 
 @Injectable()
-export class WahaMetrics {
+export class BasiqaMetrics {
   readonly registry: Registry;
   private readonly httpRequests: Counter<'method' | 'status'>;
   private readonly httpDuration: Histogram<'method' | 'status'>;
@@ -36,13 +36,13 @@ export class WahaMetrics {
     collectDefaultMetrics({ register: this.registry, prefix: prefix });
     const up = new Gauge({
       name: `${prefix}up`,
-      help: '1 if the WAHA process is serving Prometheus metrics',
+      help: '1 if the BASIQA process is serving Prometheus metrics',
       registers: [this.registry],
     });
     up.set(1);
     const info = new Gauge({
       name: `${prefix}info`,
-      help: 'WAHA build information',
+      help: 'BASIQA build information',
       labelNames: ['version', 'tier', 'engine', 'platform'],
       registers: [this.registry],
     });
@@ -57,7 +57,7 @@ export class WahaMetrics {
     );
     this.httpRequests = new Counter({
       name: `${prefix}http_requests_total`,
-      help: 'API HTTP requests handled by WAHA',
+      help: 'API HTTP requests handled by BASIQA',
       labelNames: ['method', 'status'],
       registers: [this.registry],
     });
@@ -94,13 +94,13 @@ export class WahaMetrics {
     });
     this.messages = new Counter({
       name: `${prefix}messages_total`,
-      help: 'WhatsApp messages observed by WAHA',
+      help: 'WhatsApp messages observed by BASIQA',
       labelNames: ['session', 'fromMe'],
       registers: [this.registry],
     });
     this.events = new Counter({
       name: `${prefix}events_total`,
-      help: 'WAHA events observed by WAHA (WAHA_PROMETHEUS_TRACK_EVENTS)',
+      help: 'BASIQA events observed by BASIQA (BASIQA_PROMETHEUS_TRACK_EVENTS)',
       labelNames: ['session', 'event'],
       registers: [this.registry],
     });

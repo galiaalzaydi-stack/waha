@@ -1,13 +1,13 @@
-import { PluginEvent } from '@waha/core/abc/session.plugin.events';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
+import { PluginEvent } from '@basiqa/core/abc/session.plugin.events';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
 import {
-  WAHAEvents,
-  WAHAPresenceStatus,
-  WAHASessionStatus,
-} from '@waha/structures/enums.dto';
-import { SessionInfo } from '@waha/structures/sessions.dto';
-import { WASessionStatusBody } from '@waha/structures/webhooks.dto';
+  BASIQAEvents,
+  BASIQAPresenceStatus,
+  BASIQASessionStatus,
+} from '@basiqa/structures/enums.dto';
+import { SessionInfo } from '@basiqa/structures/sessions.dto';
+import { WASessionStatusBody } from '@basiqa/structures/webhooks.dto';
 import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 
@@ -32,11 +32,11 @@ export class MaintainOnlineStatusPlugin extends SessionPlugin<MaintainOnlineStat
     });
   }
 
-  @PluginEvent(WAHAEvents.SESSION_STATUS)
+  @PluginEvent(BASIQAEvents.SESSION_STATUS)
   onSessionStatus(events$: Observable<WASessionStatusBody>) {
     events$.subscribe({
       next: (body: WASessionStatusBody) => {
-        if (body.status !== WAHASessionStatus.WORKING) {
+        if (body.status !== BASIQASessionStatus.WORKING) {
           this.cleanupPresenceTimeout();
         }
       },
@@ -56,17 +56,17 @@ export class MaintainOnlineStatusPlugin extends SessionPlugin<MaintainOnlineStat
 
   @PluginHook((hooks) => hooks.activity)
   async maintainPresenceOnline(): Promise<void> {
-    if (this.session.status !== WAHASessionStatus.WORKING) {
+    if (this.session.status !== BASIQASessionStatus.WORKING) {
       return;
     }
     this.lastOnlineTimestamp = Date.now();
     // If not ONLINE yet, send ONLINE
-    if (this.session.presence !== WAHAPresenceStatus.ONLINE) {
+    if (this.session.presence !== BASIQAPresenceStatus.ONLINE) {
       try {
         // Force set ONLINE in case of many requests comes at the same time
         // So we'll set ONLINE exactly once
-        this.session.presence = WAHAPresenceStatus.ONLINE;
-        await this.session.setPresence(WAHAPresenceStatus.ONLINE);
+        this.session.presence = BASIQAPresenceStatus.ONLINE;
+        await this.session.setPresence(BASIQAPresenceStatus.ONLINE);
         this.logger.debug('Set presence to ONLINE due to activity');
       } catch (error) {
         this.logger.debug(error, 'Failed to set presence ONLINE');
@@ -79,18 +79,18 @@ export class MaintainOnlineStatusPlugin extends SessionPlugin<MaintainOnlineStat
     // Schedule to go back OFFLINE after timeout without activity
     this.offlineTimeout = setTimeout(async () => {
       try {
-        const working = this.session.status === WAHASessionStatus.WORKING;
-        const online = this.session.presence === WAHAPresenceStatus.ONLINE;
+        const working = this.session.status === BASIQASessionStatus.WORKING;
+        const online = this.session.presence === BASIQAPresenceStatus.ONLINE;
         if (!working || !online) {
           // Nothing to do
           return;
         }
-        await this.session.setPresence(WAHAPresenceStatus.OFFLINE);
+        await this.session.setPresence(BASIQAPresenceStatus.OFFLINE);
         this.logger.debug(
           'Auto-set presence to OFFLINE after time without activity',
         );
       } catch (error) {
-        this.session.presence = WAHAPresenceStatus.OFFLINE;
+        this.session.presence = BASIQAPresenceStatus.OFFLINE;
         this.logger.debug(error, 'Failed to set presence OFFLINE');
       }
       this.cleanupPresenceTimeout();

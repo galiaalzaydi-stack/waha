@@ -1,10 +1,10 @@
-import { SECOND } from '@waha/structures/enums.dto';
+import { SECOND } from '@basiqa/structures/enums.dto';
 import {
   RetryPolicy,
   WebhookConfig,
-} from '@waha/structures/webhooks.config.dto';
-import { LoggerBuilder } from '@waha/utils/logging';
-import { VERSION } from '@waha/version';
+} from '@basiqa/structures/webhooks.config.dto';
+import { LoggerBuilder } from '@basiqa/utils/logging';
+import { VERSION } from '@basiqa/version';
 import axios, { AxiosInstance } from 'axios';
 import axiosRetry, { retryAfter } from 'axios-retry';
 import * as crypto from 'crypto';
@@ -110,7 +110,7 @@ export class WebhookSender {
     const customHeaders = this.config.customHeaders || [];
     const headers = {
       'content-type': 'application/json',
-      'User-Agent': `WAHA/${VERSION.version}`,
+      'User-Agent': `BASIQA/${VERSION.version}`,
     };
     customHeaders.forEach((header) => {
       headers[header.name] = header.value;

@@ -1,13 +1,13 @@
 import { BadRequestException } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
-import { CommaSeparatedStrings } from '@waha/nestjs/validation/CommaSeparatedStrings';
-import { WAMessageAck, WAMessageAckName } from '@waha/structures/enums.dto';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
+import { CommaSeparatedStrings } from '@basiqa/nestjs/validation/CommaSeparatedStrings';
+import { WAMessageAck, WAMessageAckName } from '@basiqa/structures/enums.dto';
 import {
   LimitOffsetParams,
   PaginationParams,
-} from '@waha/structures/pagination.dto';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+} from '@basiqa/structures/pagination.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { Transform, Type } from 'class-transformer';
 import {
   IsArray,

@@ -1,6 +1,6 @@
 import { applyDecorators } from '@nestjs/common';
 import { ApiExtraModels, ApiResponse, getSchemaPath } from '@nestjs/swagger';
-import { Base64File } from '@waha/structures/files.dto';
+import { Base64File } from '@basiqa/structures/files.dto';
 
 function getRefSchemaPaths(models) {
   return models.map((model) => {

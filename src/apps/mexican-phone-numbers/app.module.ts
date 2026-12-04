@@ -1,7 +1,7 @@
-import { AppModule } from '@waha/apps/app_sdk/apps/definition';
-import { AppName } from '@waha/apps/app_sdk/apps/apps';
-import { MexicanPhoneNumbersController } from '@waha/apps/mexican-phone-numbers/controller';
-import { MexicanPhoneNumbersAppService } from '@waha/apps/mexican-phone-numbers/services/MexicanPhoneNumbersAppService';
+import { AppModule } from '@basiqa/apps/app_sdk/apps/definition';
+import { AppName } from '@basiqa/apps/app_sdk/apps/apps';
+import { MexicanPhoneNumbersController } from '@basiqa/apps/mexican-phone-numbers/controller';
+import { MexicanPhoneNumbersAppService } from '@basiqa/apps/mexican-phone-numbers/services/MexicanPhoneNumbersAppService';
 
 const MexicanPhoneNumbersAppModule: AppModule = {
   name: AppName.mexicanPhoneNumbers,

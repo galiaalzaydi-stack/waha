@@ -1,7 +1,7 @@
-import { Stage } from '@waha/core/abc/session.hooks';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { normalizeJid, toJID } from '@waha/core/utils/jids';
+import { Stage } from '@basiqa/core/abc/session.hooks';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { normalizeJid, toJID } from '@basiqa/core/utils/jids';
 
 /**
  * Converts the wid to the engine-native JID format -

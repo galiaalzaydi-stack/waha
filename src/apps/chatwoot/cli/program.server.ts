@@ -1,7 +1,7 @@
 import { Command } from 'commander';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { CommandDisabled } from '@waha/apps/chatwoot/cli/cmd.disabled';
-import { ServerReboot, ServerStatus } from '@waha/apps/chatwoot/cli/cmd.server';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { CommandDisabled } from '@basiqa/apps/chatwoot/cli/cmd.disabled';
+import { ServerReboot, ServerStatus } from '@basiqa/apps/chatwoot/cli/cmd.server';
 
 export function AddServerCommand(
   program: Command,

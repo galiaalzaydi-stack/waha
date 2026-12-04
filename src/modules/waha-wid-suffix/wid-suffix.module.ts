@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { WidSuffixPluginsProvider } from '@waha/modules/waha-wid-suffix/wid-suffix.plugins';
-import { SessionPluginsModule } from '@waha/plugins/session.plugins.module';
-import { SessionPluginsService } from '@waha/plugins/SessionPluginsService';
+import { WidSuffixPluginsProvider } from '@basiqa/modules/basiqa-wid-suffix/wid-suffix.plugins';
+import { SessionPluginsModule } from '@basiqa/plugins/session.plugins.module';
+import { SessionPluginsService } from '@basiqa/plugins/SessionPluginsService';
 
 @Module({
   imports: [SessionPluginsModule],

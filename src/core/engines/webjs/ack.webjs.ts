@@ -1,7 +1,7 @@
 import type { proto } from '@adiwajshing/baileys';
 import type { BinaryNode } from '@adiwajshing/baileys';
-import { isJidGroup, isJidStatusBroadcast } from '@waha/core/utils/jids';
-import esm from '@waha/vendor/esm';
+import { isJidGroup, isJidStatusBroadcast } from '@basiqa/core/utils/jids';
+import esm from '@basiqa/vendor/esm';
 
 export interface ReceiptEvent {
   key: proto.IMessageKey;

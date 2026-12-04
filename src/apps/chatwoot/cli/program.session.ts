@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
 import {
   SessionLogout,
   SessionQR,
@@ -8,7 +8,7 @@ import {
   SessionStart,
   SessionStatus,
   SessionStop,
-} from '@waha/apps/chatwoot/cli/cms.session';
+} from '@basiqa/apps/chatwoot/cli/cms.session';
 
 export function AddSessionCommand(program: Command, ctx: CommandContext) {
   const l = ctx.l;

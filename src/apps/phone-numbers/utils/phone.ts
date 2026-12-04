@@ -4,7 +4,7 @@ import {
   isJidMetaAI,
   isJidNewsletter,
   isLidUser,
-} from '@waha/core/utils/jids';
+} from '@basiqa/core/utils/jids';
 
 export function extractPhoneDigits(value: string): string {
   if (!value) {

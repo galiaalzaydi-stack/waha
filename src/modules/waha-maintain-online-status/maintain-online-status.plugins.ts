@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import type { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PluginOptions } from '@waha/core/abc/session.plugin';
-import { SessionPluginsProvider } from '@waha/plugins/SessionPluginsService';
-import { MaintainOnlineStatusConfigService } from '@waha/modules/waha-maintain-online-status/maintain-online-status.config';
-import { MaintainOnlineStatusPlugin } from '@waha/modules/waha-maintain-online-status/MaintainOnlineStatusPlugin';
+import type { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PluginOptions } from '@basiqa/core/abc/session.plugin';
+import { SessionPluginsProvider } from '@basiqa/plugins/SessionPluginsService';
+import { MaintainOnlineStatusConfigService } from '@basiqa/modules/basiqa-maintain-online-status/maintain-online-status.config';
+import { MaintainOnlineStatusPlugin } from '@basiqa/modules/basiqa-maintain-online-status/MaintainOnlineStatusPlugin';
 
 @Injectable()
 export class MaintainOnlineStatusPluginsProvider

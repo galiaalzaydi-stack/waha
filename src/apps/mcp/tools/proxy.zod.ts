@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
 import {
   SessionProxyConnectRequest,
   SessionProxyExitIpRequest,
   SessionProxyHttpRequest,
   SessionProxyWebSocketRequest,
-} from '@waha/structures/proxy.dto';
-import { ProxyConfig } from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/proxy.dto';
+import { ProxyConfig } from '@basiqa/structures/sessions.dto';
 
 // Either the proxy of a session, or any proxy given right here
 const Target = {

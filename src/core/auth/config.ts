@@ -1,4 +1,4 @@
-import { parseBool } from '@waha/helpers';
+import { parseBool } from '@basiqa/helpers';
 import * as crypto from 'crypto';
 
 export interface SValue {
@@ -41,7 +41,7 @@ const keys = [
   undefined,
   '123',
   '321',
-  'waha',
+  'basiqa',
   'admin',
   '00000000000000000000000000000000',
   '11111111111111111111111111111111',
@@ -63,17 +63,17 @@ export class AuthConfig {
 
   constructor() {
     if (process.env.WHATSAPP_API_KEY) {
-      process.env.WAHA_API_KEY = process.env.WHATSAPP_API_KEY;
+      process.env.BASIQA_API_KEY = process.env.WHATSAPP_API_KEY;
     }
     this.key = FromEnv(
-      'WAHA_API_KEY',
-      parseBool(process.env.WAHA_NO_API_KEY),
+      'BASIQA_API_KEY',
+      parseBool(process.env.BASIQA_NO_API_KEY),
       rand(),
       keys,
     );
 
     this.keyplain = FromEnv(
-      'WAHA_API_KEY_PLAIN',
+      'BASIQA_API_KEY_PLAIN',
       false,
       this.key.value?.startsWith('sha512:') ? null : this.key.value,
       [],
@@ -85,13 +85,13 @@ export class AuthConfig {
 
   private getDashboard(): UserPassword {
     const password = FromEnv(
-      'WAHA_DASHBOARD_PASSWORD',
-      parseBool(process.env.WAHA_DASHBOARD_NO_PASSWORD),
+      'BASIQA_DASHBOARD_PASSWORD',
+      parseBool(process.env.BASIQA_DASHBOARD_NO_PASSWORD),
       rand(),
       keys,
     );
     const username = FromEnv(
-      'WAHA_DASHBOARD_USERNAME',
+      'BASIQA_DASHBOARD_USERNAME',
       false,
       'admin',
       password.value ? nulls : [],
@@ -138,9 +138,9 @@ export function ReportGeneratedValue() {
   }
   console.warn('');
   console.warn('⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️');
-  console.warn('Generated credentials (persist to .env or WAHA_* env vars)');
+  console.warn('Generated credentials (persist to .env or BASIQA_* env vars)');
   console.warn(
-    'Save these values to your environment (.env or WAHA_*) to reuse them; new keys are generated on every start otherwise.',
+    'Save these values to your environment (.env or BASIQA_*) to reuse them; new keys are generated on every start otherwise.',
   );
   console.warn('');
   console.warn("cat <<'EOF' >> .env");

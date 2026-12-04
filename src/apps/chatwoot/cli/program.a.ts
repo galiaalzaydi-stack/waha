@@ -1,15 +1,15 @@
-import { ChatWootCommandsConfig } from '@waha/apps/chatwoot/dto/config.dto';
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
+import { ChatWootCommandsConfig } from '@basiqa/apps/chatwoot/dto/config.dto';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
 import { Argument, Command, Option, OutputConfiguration } from 'commander';
 import {
   buildFormatHelp,
   fullCommandPath,
-} from '@waha/apps/chatwoot/cli/utils/help';
-import { AddSessionCommand } from '@waha/apps/chatwoot/cli/program.session';
-import { AddContactsCommand } from '@waha/apps/chatwoot/cli/program.contacts';
-import { AddMessagesCommand } from '@waha/apps/chatwoot/cli/program.messages';
-import { AddServerCommand } from '@waha/apps/chatwoot/cli/program.server';
-import { AddQueueCommand } from '@waha/apps/chatwoot/cli/program.queue';
+} from '@basiqa/apps/chatwoot/cli/utils/help';
+import { AddSessionCommand } from '@basiqa/apps/chatwoot/cli/program.session';
+import { AddContactsCommand } from '@basiqa/apps/chatwoot/cli/program.contacts';
+import { AddMessagesCommand } from '@basiqa/apps/chatwoot/cli/program.messages';
+import { AddServerCommand } from '@basiqa/apps/chatwoot/cli/program.server';
+import { AddQueueCommand } from '@basiqa/apps/chatwoot/cli/program.queue';
 
 function Program(ctx: CommandContext, output: OutputConfiguration) {
   const l = ctx.l;

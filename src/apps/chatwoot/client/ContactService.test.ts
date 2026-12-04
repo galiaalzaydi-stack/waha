@@ -1,7 +1,7 @@
 import {
   IsRawName,
   sanitizeName,
-} from '@waha/apps/chatwoot/client/ContactService';
+} from '@basiqa/apps/chatwoot/client/ContactService';
 
 describe('sanitizeName', () => {
   it('should return the same name', () => {

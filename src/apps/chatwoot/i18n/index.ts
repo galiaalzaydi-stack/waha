@@ -1,7 +1,7 @@
 import * as path from 'path';
-import { YamlLocaleLoader } from '@waha/apps/chatwoot/i18n/loader';
-import { I18N } from '@waha/apps/chatwoot/i18n/i18n';
-import { APPS_CHATWOOT_LANGUAGES_FOLDER } from '@waha/apps/chatwoot/env';
+import { YamlLocaleLoader } from '@basiqa/apps/chatwoot/i18n/loader';
+import { I18N } from '@basiqa/apps/chatwoot/i18n/i18n';
+import { APPS_CHATWOOT_LANGUAGES_FOLDER } from '@basiqa/apps/chatwoot/env';
 
 const i18n = new I18N();
 const localesDir = path.join(__dirname, 'locales');

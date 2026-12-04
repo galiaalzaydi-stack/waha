@@ -6,8 +6,8 @@ import {
   GroupInfoFull,
   GroupJoinRequestEvent,
   JoinedGroupEvent,
-} from '@waha/core/engines/gows/types.group';
-import { isPnUser, toCusFormat, toJID } from '@waha/core/utils/jids';
+} from '@basiqa/core/engines/gows/types.group';
+import { isPnUser, toCusFormat, toJID } from '@basiqa/core/utils/jids';
 import {
   GroupId,
   GroupInfo,
@@ -16,7 +16,7 @@ import {
   GroupParticipant,
   GroupParticipantRole,
   NormalizeJoinRequestMethod,
-} from '@waha/structures/groups.dto';
+} from '@basiqa/structures/groups.dto';
 import {
   GroupParticipantsJoinRequestAction,
   GroupParticipantType,
@@ -25,8 +25,8 @@ import {
   GroupV2ParticipantsJoinRequestEvent,
   GroupV2ParticipantsEvent,
   GroupV2UpdateEvent,
-} from '@waha/structures/groups.events.dto';
-import { MeInfo } from '@waha/structures/sessions.dto';
+} from '@basiqa/structures/groups.events.dto';
+import { MeInfo } from '@basiqa/structures/sessions.dto';
 
 export function ToGroupV2JoinEvent(event: JoinedGroupEvent): GroupV2JoinEvent {
   return {

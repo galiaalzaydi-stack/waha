@@ -1,12 +1,12 @@
 import { Injectable, OnApplicationShutdown } from '@nestjs/common';
-import { EngineConfigService } from '@waha/core/config/EngineConfigService';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { MediaPsqlStorage } from '@waha/core/media/psql/MediaPsqlStorage';
-import { MediaPsqlStorageConfig } from '@waha/core/media/psql/MediaPsqlStorageConfig';
-import { parsePsql } from '@waha/core/storage/psql/PsqlConnectionConfig';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
-import { getNamespace, getSessionNamespace } from '@waha/config';
-import { getEngineName, VERSION } from '@waha/version';
+import { EngineConfigService } from '@basiqa/core/config/EngineConfigService';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { MediaPsqlStorage } from '@basiqa/core/media/psql/MediaPsqlStorage';
+import { MediaPsqlStorageConfig } from '@basiqa/core/media/psql/MediaPsqlStorageConfig';
+import { parsePsql } from '@basiqa/core/storage/psql/PsqlConnectionConfig';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
+import { getNamespace, getSessionNamespace } from '@basiqa/config';
+import { getEngineName, VERSION } from '@basiqa/version';
 import { Logger } from 'pino';
 
 @Injectable()
@@ -22,7 +22,7 @@ export class MediaPsqlStorageFactory
   ) {
     const config = parsePsql(psqlConfig.databaseUrl);
     const engine = getEngineName();
-    config.application_name = `WAHA(${engine}) ${VERSION.version} - Media`;
+    config.application_name = `BASIQA(${engine}) ${VERSION.version} - Media`;
     this.store = new PsqlStore(config, getNamespace(), getSessionNamespace());
     this.filesURL = psqlConfig.filesURL;
   }

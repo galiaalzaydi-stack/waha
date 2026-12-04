@@ -3,10 +3,10 @@ import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
 import { PinoInstrumentation } from '@opentelemetry/instrumentation-pino';
 import { NodeSDK, NodeSDKConfiguration } from '@opentelemetry/sdk-node';
 import { NoopSpanProcessor } from '@opentelemetry/sdk-trace';
-import { VERSION } from '@waha/version';
+import { VERSION } from '@basiqa/version';
 import { NextFunction, Request, Response } from 'express';
 
-process.env.OTEL_SERVICE_NAME = process.env.OTEL_SERVICE_NAME || 'waha';
+process.env.OTEL_SERVICE_NAME = process.env.OTEL_SERVICE_NAME || 'basiqa';
 process.env.OTEL_METRICS_EXPORTER = process.env.OTEL_METRICS_EXPORTER || 'none';
 process.env.OTEL_LOGS_EXPORTER = process.env.OTEL_LOGS_EXPORTER || 'none';
 process.env.OTEL_TRACES_EXPORTER = process.env.OTEL_TRACES_EXPORTER || 'none';

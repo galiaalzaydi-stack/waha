@@ -3,11 +3,11 @@ locale.name: '🇵🇰 اردو (Urdu)'
 
 # بنیادی لوکل کوڈ - یہ ایک معتبر BCP 47 لوکل ہونا چاہیے
 # https://en.wikipedia.org/wiki/IETF_language_tag
-# WAHA اسے نمبرز، کرنسی اور تاریخ/وقت کی نمائندگی کے لیے استعمال کرتا ہے۔
+# BASIQA اسے نمبرز، کرنسی اور تاریخ/وقت کی نمائندگی کے لیے استعمال کرتا ہے۔
 locale.base: 'ur-PK'
 
 app.inbox.contact.name: 'واٹس ایپ انٹیگریشن'
-app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/waha/core/logo.png'
+app.inbox.contact.avatar.url: 'https://raw.githubusercontent.com/devlikeapro/basiqa/core/logo.png'
 
 # date.toLocaleString کی "options"
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options
@@ -326,7 +326,7 @@ app.server.reboot.force: |-
 app.logout.success: |-
   ✅ اکاؤنٹ کامیابی سے غیر مجاز ہو گیا!
 
-waha.new.version.available: |-
+basiqa.new.version.available: |-
   🔄 **نیا ورژن دستیاب ہے!**
 
   موجودہ ورژن: **{{{currentVersion}}}**
@@ -336,10 +336,10 @@ waha.new.version.available: |-
 
   _ان اطلاعات کو بند کرنے کے لیے بھیجیں_ `queue stop check.version`
 
-waha.core.version.used: |-
-  ❤️ **WAHA کی حمایت کریں!**
+basiqa.core.version.used: |-
+  ❤️ **BASIQA کی حمایت کریں!**
 
-  آپ مفت **WAHA Core** ورژن استعمال کر رہے ہیں۔ اگر آپ کو یہ پروجیکٹ مفید لگتا ہے، تو براہ کرم اس کی ترقی کی حمایت کرنے پر غور کریں۔
+  آپ مفت **BASIQA Core** ورژن استعمال کر رہے ہیں۔ اگر آپ کو یہ پروجیکٹ مفید لگتا ہے، تو براہ کرم اس کی ترقی کی حمایت کرنے پر غور کریں۔
 
   آپ کی حمایت ہی وہ واحد طریقہ ہے جس سے ہم اپڈیٹس، فکسز، اور نئی خصوصیات پر کام جاری رکھ سکتے ہیں۔
 

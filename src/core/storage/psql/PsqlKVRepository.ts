@@ -1,5 +1,5 @@
-import { SqlKVRepository } from '@waha/core/storage/sql/SqlKVRepository';
-import { PsqlJsonQuery } from '@waha/core/storage/psql/PsqlJsonQuery';
+import { SqlKVRepository } from '@basiqa/core/storage/sql/SqlKVRepository';
+import { PsqlJsonQuery } from '@basiqa/core/storage/psql/PsqlJsonQuery';
 import Knex from 'knex';
 
 export class PsqlKVRepository<Entity> extends SqlKVRepository<Entity> {

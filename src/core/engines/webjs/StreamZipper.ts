@@ -1,4 +1,4 @@
-import { Zipper } from '@waha/core/engines/webjs/RemoteAuth';
+import { Zipper } from '@basiqa/core/engines/webjs/RemoteAuth';
 
 let AdmZip;
 let archiver;

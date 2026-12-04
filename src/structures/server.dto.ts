@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
 import { Transform } from 'class-transformer';
 import { IsBoolean, IsOptional } from 'class-validator';
 
@@ -38,7 +38,7 @@ export class StopResponse {
 
 export class WorkerInfo {
   @ApiProperty({
-    example: 'waha',
+    example: 'basiqa',
     description: 'The worker ID.',
   })
   id: string;

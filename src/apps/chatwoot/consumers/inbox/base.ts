@@ -1,25 +1,25 @@
-import { AppConsumer } from '@waha/apps/app_sdk/AppConsumer';
-import { JobLoggerWrapper } from '@waha/apps/app_sdk/JobLoggerWrapper';
-import { HasBeenRetried } from '@waha/apps/app_sdk/JobUtils';
-import { FindChatID } from '@waha/apps/chatwoot/client/ids';
-import { EventName } from '@waha/apps/chatwoot/client/types';
-import { ChatWootConversationKey } from '@waha/apps/chatwoot/consumers/mutex';
-import { InboxData } from '@waha/apps/chatwoot/consumers/types';
-import { DIContainer } from '@waha/apps/chatwoot/di/DIContainer';
+import { AppConsumer } from '@basiqa/apps/app_sdk/AppConsumer';
+import { JobLoggerWrapper } from '@basiqa/apps/app_sdk/JobLoggerWrapper';
+import { HasBeenRetried } from '@basiqa/apps/app_sdk/JobUtils';
+import { FindChatID } from '@basiqa/apps/chatwoot/client/ids';
+import { EventName } from '@basiqa/apps/chatwoot/client/types';
+import { ChatWootConversationKey } from '@basiqa/apps/chatwoot/consumers/mutex';
+import { InboxData } from '@basiqa/apps/chatwoot/consumers/types';
+import { DIContainer } from '@basiqa/apps/chatwoot/di/DIContainer';
 import {
   ChatIDNotFoundForContactError,
   ChatWootAppNotFoundError,
   PhoneNumberNotFoundInWhatsAppError,
-} from '@waha/apps/chatwoot/errors';
-import { WAHASessionAPI } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
+} from '@basiqa/apps/chatwoot/errors';
+import { BASIQASessionAPI } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
 import { Job } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';
 
 import { AppRepository } from '../../storage';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
 
 /**
  * Base class for ChatWoot inbox consumers
@@ -41,7 +41,7 @@ export abstract class ChatWootInboxMessageConsumer extends AppConsumer {
    * Gets the DIContainer for the specified app.
    */
   protected async DIContainer(job: Job, appId: string): Promise<DIContainer> {
-    const knex = this.manager.store.getWAHADatabase();
+    const knex = this.manager.store.getBASIQADatabase();
     this.appRepository = new AppRepository(knex);
     const logger = new JobLoggerWrapper(job, this.logger);
     const app = await this.appRepository.findEnabledAppById(appId);
@@ -139,7 +139,7 @@ export abstract class ChatWootInboxMessageConsumer extends AppConsumer {
 }
 
 export async function LookupAndCheckChatId(
-  session: WAHASessionAPI,
+  session: BASIQASessionAPI,
   body: any,
 ): Promise<string> {
   const sender = body.conversation.meta.sender;

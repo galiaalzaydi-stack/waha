@@ -11,18 +11,18 @@ import {
   IMediaStorage,
   MediaData,
   MediaStorageData,
-} from '@waha/core/media/IMediaStorage';
-import { MediaS3UrlResolver } from '@waha/core/media/s3/MediaS3UrlResolver';
+} from '@basiqa/core/media/IMediaStorage';
+import { MediaS3UrlResolver } from '@basiqa/core/media/s3/MediaS3UrlResolver';
 import * as lodash from 'lodash';
 import { Logger } from 'pino';
 
 export class MediaS3Storage implements IMediaStorage {
   ASCII_KEYS = new Set([
-    'waha-session',
-    'waha-chat-id',
-    'waha-message-id',
-    // 'waha-media-filename', // encode it using percent-encoding (URL encoding)
-    'waha-created-at',
+    'basiqa-session',
+    'basiqa-chat-id',
+    'basiqa-message-id',
+    // 'basiqa-media-filename', // encode it using percent-encoding (URL encoding)
+    'basiqa-created-at',
   ]);
 
   constructor(

@@ -2,8 +2,8 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   AllEvents,
   AllEventType,
-  WAHAEvents,
-} from '@waha/structures/enums.dto';
+  BASIQAEvents,
+} from '@basiqa/structures/enums.dto';
 import { Type } from 'class-transformer';
 import {
   IsArray,

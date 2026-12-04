@@ -6,11 +6,11 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
-import { CaslAbilityFactory } from '@waha/core/auth/casl.ability';
+import { CaslAbilityFactory } from '@basiqa/core/auth/casl.ability';
 import {
   CHECK_POLICIES_KEY,
   PolicyHandler,
-} from '@waha/core/auth/policies.decorator';
+} from '@basiqa/core/auth/policies.decorator';
 
 @Injectable()
 export class PoliciesGuard implements CanActivate {

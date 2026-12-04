@@ -1,13 +1,13 @@
 import {
   ApiKey,
   IApiKeyRepository,
-} from '@waha/core/storage/IApiKeyRepository';
+} from '@basiqa/core/storage/IApiKeyRepository';
 import {
   SQLApiKeyMigrations,
   SQLApiKeySchema,
-} from '@waha/core/storage/sql/schemas';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import { PsqlStore } from '@waha/core/storage/psql/PsqlStore';
+} from '@basiqa/core/storage/sql/schemas';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import { PsqlStore } from '@basiqa/core/storage/psql/PsqlStore';
 
 export class PsqlApiKeyRepository
   extends PsqlKVRepository<ApiKey>

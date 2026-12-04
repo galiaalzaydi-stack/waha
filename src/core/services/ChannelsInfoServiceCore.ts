@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { CategoriesByValue } from '@waha/core/services/channels.categories';
-import { CountriesByCode } from '@waha/core/services/channels.countries';
-import { ViewsByValue } from '@waha/core/services/channels.views';
+import { CategoriesByValue } from '@basiqa/core/services/channels.categories';
+import { CountriesByCode } from '@basiqa/core/services/channels.countries';
+import { ViewsByValue } from '@basiqa/core/services/channels.views';
 import {
   ChannelCategory,
   ChannelCountry,
   ChannelView,
-} from '@waha/structures/channels.dto';
+} from '@basiqa/structures/channels.dto';
 
 const COUNTRIES: ChannelCountry[] = Object.entries(CountriesByCode).map(
   ([key, value]) => ({ code: key, name: value }),

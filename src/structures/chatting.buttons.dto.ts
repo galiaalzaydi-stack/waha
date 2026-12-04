@@ -1,8 +1,8 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
-import { WHATSAPP_DEFAULT_SESSION_NAME } from '@waha/structures/base.dto';
-import { ChatRequest } from '@waha/structures/chatting.dto';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { WHATSAPP_DEFAULT_SESSION_NAME } from '@basiqa/structures/base.dto';
+import { ChatRequest } from '@basiqa/structures/chatting.dto';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -129,7 +129,7 @@ export class SendButtonsRequest {
       {
         type: 'url',
         text: 'How did you do that?',
-        url: 'https://waha.devlike.pro',
+        url: 'https://basiqa.devlike.pro',
       },
     ],
   })

@@ -3,8 +3,8 @@ import {
   IMediaStorage,
   MediaData,
   MediaStorageData,
-} from '@waha/core/media/IMediaStorage';
-import { PsqlFileRepository } from '@waha/core/storage/psql/PsqlFileRepository';
+} from '@basiqa/core/media/IMediaStorage';
+import { PsqlFileRepository } from '@basiqa/core/storage/psql/PsqlFileRepository';
 import Knex from 'knex';
 import { Logger } from 'pino';
 

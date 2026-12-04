@@ -11,14 +11,14 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   GetChatMessagesFilter,
   ReadChatMessagesQuery,
   transformAck,
-} from '@waha/structures/chats.dto';
-import { SendButtonsRequest } from '@waha/structures/chatting.buttons.dto';
-import { SendListRequest } from '@waha/structures/chatting.list.dto';
+} from '@basiqa/structures/chats.dto';
+import { SendButtonsRequest } from '@basiqa/structures/chatting.buttons.dto';
+import { SendListRequest } from '@basiqa/structures/chatting.list.dto';
 
 import { SessionManager } from '../core/abc/manager.abc';
 import {
@@ -52,22 +52,22 @@ import { WAMessage } from '../structures/responses.dto';
 import {
   mentionsAll,
   validateRequestMentions,
-} from '@waha/core/utils/mentions.all';
+} from '@basiqa/core/utils/mentions.all';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
 import {
   CanSession,
   FromBody,
   FromParam,
   FromQuery,
-} from '@waha/core/auth/policies';
+} from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api')
@@ -195,7 +195,7 @@ export class ChattingController {
       'You can use regular /api/sendText if you wanna send auto-generated link preview.',
   })
   @CheckPolicies(CanSession(Action.Send, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async sendLinkCustomPreview(
     @Body() request: MessageLinkCustomPreviewRequest,
   ): Promise<any> {
@@ -215,7 +215,7 @@ export class ChattingController {
     deprecated: true,
   })
   @CheckPolicies(CanSession(Action.Send, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async sendButtons(@Body() request: SendButtonsRequest) {
     const whatsapp = await this.manager.getWorkingSession(request.session);
     return whatsapp.sendButtons(request);
@@ -227,7 +227,7 @@ export class ChattingController {
     description: 'Send a List message with sections and rows',
   })
   @CheckPolicies(CanSession(Action.Send, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async sendList(@Body() request: SendListRequest) {
     const whatsapp = await this.manager.getWorkingSession(request.session);
     return whatsapp.sendList(request);
@@ -306,7 +306,7 @@ export class ChattingController {
     description: 'You can use it as buttons or list replacement',
   })
   @CheckPolicies(CanSession(Action.Send, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async sendPoll(@Body() request: MessagePollRequest) {
     const whatsapp = await this.manager.getWorkingSession(request.session);
     return whatsapp.sendPoll(request);
@@ -318,7 +318,7 @@ export class ChattingController {
     description: 'Cast vote(s) on an existing poll message',
   })
   @CheckPolicies(CanSession(Action.Send, FromBody('session')))
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async sendPollVote(@Body() request: MessagePollVoteRequest) {
     const whatsapp = await this.manager.getWorkingSession(request.session);
     return whatsapp.sendPollVote(request);

@@ -1,7 +1,7 @@
-import { JOB_DELAY, JOB_LOCK_TTL } from '@waha/apps/app_sdk/constants';
-import { JobLoggerWrapper } from '@waha/apps/app_sdk/JobLoggerWrapper';
-import { RMutexService } from '@waha/modules/rmutex/rmutex.service';
-import { BaseWorkerHost } from '@waha/utils/bull/BaseWorkerHost';
+import { JOB_DELAY, JOB_LOCK_TTL } from '@basiqa/apps/app_sdk/constants';
+import { JobLoggerWrapper } from '@basiqa/apps/app_sdk/JobLoggerWrapper';
+import { RMutexService } from '@basiqa/modules/rmutex/rmutex.service';
+import { BaseWorkerHost } from '@basiqa/utils/bull/BaseWorkerHost';
 import { Job } from 'bullmq';
 import { DelayedError } from 'bullmq';
 import { PinoLogger } from 'nestjs-pino';

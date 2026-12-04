@@ -1,4 +1,4 @@
-import { Zipper } from '@waha/core/engines/webjs/RemoteAuth';
+import { Zipper } from '@basiqa/core/engines/webjs/RemoteAuth';
 import { execFile as execFileOrigin } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';

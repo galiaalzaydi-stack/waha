@@ -1,8 +1,8 @@
-import { AvailableInPlusVersionAll } from '@waha/core/exceptions';
+import { AvailableInPlusVersionAll } from '@basiqa/core/exceptions';
 import {
   ApiKey,
   IApiKeyRepository,
-} from '@waha/core/storage/IApiKeyRepository';
+} from '@basiqa/core/storage/IApiKeyRepository';
 
 export class CoreApiKeyRepository implements IApiKeyRepository {
   async init() {

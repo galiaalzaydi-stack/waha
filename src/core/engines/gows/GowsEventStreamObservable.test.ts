@@ -2,7 +2,7 @@ import * as grpc from '@grpc/grpc-js';
 import {
   GowsEventStreamObservable,
   GowsStreamEndedError,
-} from '@waha/core/engines/gows/GowsEventStreamObservable';
+} from '@basiqa/core/engines/gows/GowsEventStreamObservable';
 import { EventEmitter } from 'events';
 import { merge, Subject } from 'rxjs';
 import { retry } from 'rxjs/operators';

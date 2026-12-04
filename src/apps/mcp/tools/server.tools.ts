@@ -1,17 +1,17 @@
 import { z } from 'zod';
-import { WAHASelf } from '@waha/apps/app_sdk/waha/WAHASelf';
-import { McpController } from '@waha/apps/mcp/decorators/controller';
-import { Tool } from '@waha/apps/mcp/decorators/tool';
-import { EnvironmentInput, StopInput } from '@waha/apps/mcp/tools/server.zod';
+import { BASIQASelf } from '@basiqa/apps/app_sdk/basiqa/BASIQASelf';
+import { McpController } from '@basiqa/apps/mcp/decorators/controller';
+import { Tool } from '@basiqa/apps/mcp/decorators/tool';
+import { EnvironmentInput, StopInput } from '@basiqa/apps/mcp/tools/server.zod';
 
 export class ServerTools extends McpController {
-  constructor(api: WAHASelf) {
+  constructor(api: BASIQASelf) {
     super(api);
   }
 
   @Tool('server-version', {
     title: 'Get server version',
-    description: 'Get the version and build information of the WAHA server',
+    description: 'Get the version and build information of the BASIQA server',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -44,7 +44,7 @@ export class ServerTools extends McpController {
   @Tool('server-environment', {
     title: 'Get server environment',
     description:
-      'Get environment variables from the server (WAHA_* and WHATSAPP_* by default)',
+      'Get environment variables from the server (BASIQA_* and WHATSAPP_* by default)',
     inputSchema: EnvironmentInput,
     annotations: {
       readOnlyHint: true,
@@ -63,7 +63,7 @@ export class ServerTools extends McpController {
   @Tool('server-stop', {
     title: 'Stop the server',
     description:
-      'Stop (and restart) the WAHA server. Use force=true for immediate termination.',
+      'Stop (and restart) the BASIQA server. Use force=true for immediate termination.',
     inputSchema: StopInput,
     annotations: {
       readOnlyHint: false,

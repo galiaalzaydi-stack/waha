@@ -2,8 +2,8 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   ChatIdProperty,
   MessageIdOnlyProperty,
-} from '@waha/structures/properties.dto';
-import { WAMedia } from '@waha/structures/media.dto';
+} from '@basiqa/structures/properties.dto';
+import { WAMedia } from '@basiqa/structures/media.dto';
 
 export class ReplyToMessage {
   @MessageIdOnlyProperty()

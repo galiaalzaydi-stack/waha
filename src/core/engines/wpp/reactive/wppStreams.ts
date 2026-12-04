@@ -1,7 +1,7 @@
 import { Observable, share } from 'rxjs';
 import { Whatsapp as WPPWhatsapp } from '@wppconnect-team/wppconnect';
-import { fromWppCallback } from '@waha/core/engines/wpp/reactive/fromWppCallback';
-import { EnginePayload } from '@waha/structures/webhooks.dto';
+import { fromWppCallback } from '@basiqa/core/engines/wpp/reactive/fromWppCallback';
+import { EnginePayload } from '@basiqa/structures/webhooks.dto';
 
 /**
  * One Observable per wppconnect on* listener method we subscribe to.

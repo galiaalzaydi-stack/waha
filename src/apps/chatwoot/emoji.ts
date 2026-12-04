@@ -1,16 +1,16 @@
-import { WAHASessionStatus, WAMessageAck } from '@waha/structures/enums.dto';
+import { BASIQASessionStatus, WAMessageAck } from '@basiqa/structures/enums.dto';
 
-export function SessionStatusEmoji(status: WAHASessionStatus): string {
+export function SessionStatusEmoji(status: BASIQASessionStatus): string {
   switch (status) {
-    case WAHASessionStatus.STOPPED:
+    case BASIQASessionStatus.STOPPED:
       return '⚠️';
-    case WAHASessionStatus.STARTING:
+    case BASIQASessionStatus.STARTING:
       return '⏳';
-    case WAHASessionStatus.SCAN_QR_CODE:
+    case BASIQASessionStatus.SCAN_QR_CODE:
       return '⚠️';
-    case WAHASessionStatus.WORKING:
+    case BASIQASessionStatus.WORKING:
       return '🟢';
-    case WAHASessionStatus.FAILED:
+    case BASIQASessionStatus.FAILED:
       return '🛑';
     default:
       return '❓';

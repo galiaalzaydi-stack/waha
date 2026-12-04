@@ -1,9 +1,9 @@
 import {
   convertProtobufToPlainObject,
   replaceLongsWithNumber,
-} from '@waha/core/engines/noweb/utils';
-import { PsqlKVRepository } from '@waha/core/storage/psql/PsqlKVRepository';
-import esm from '@waha/vendor/esm';
+} from '@basiqa/core/engines/noweb/utils';
+import { PsqlKVRepository } from '@basiqa/core/storage/psql/PsqlKVRepository';
+import esm from '@basiqa/vendor/esm';
 
 // PostgreSQL TEXT or JSONB columns do not allow null bytes (c-style strings)
 // oxlint-disable-next-line no-control-regex

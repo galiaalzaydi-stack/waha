@@ -1,4 +1,4 @@
-import { Field, Index, Schema } from '@waha/core/storage/Schema';
+import { Field, Index, Schema } from '@basiqa/core/storage/Schema';
 
 export const NowebContactSchema = new Schema(
   'contacts',

@@ -3,8 +3,8 @@ const fs = require('fs-extra');
 
 import { ISessionAuthRepository } from './ISessionAuthRepository';
 import { LocalStore } from './LocalStore';
-// Keep all waha related files, ".waha.session.*"
-const KEEP_FILES = /^\.waha\.session\..*$/;
+// Keep all basiqa related files, ".basiqa.session.*"
+const KEEP_FILES = /^\.basiqa\.session\..*$/;
 
 export class LocalSessionAuthRepository extends ISessionAuthRepository {
   private store: LocalStore;
@@ -19,7 +19,7 @@ export class LocalSessionAuthRepository extends ISessionAuthRepository {
   }
 
   async clean(sessionName: string) {
-    // Remove all files and directories recursively, but keep waha files
+    // Remove all files and directories recursively, but keep basiqa files
     const sessionDirectory = this.store.getSessionDirectory(sessionName);
     // Check it exists and it's directory
     const exists = await fs.pathExists(sessionDirectory);

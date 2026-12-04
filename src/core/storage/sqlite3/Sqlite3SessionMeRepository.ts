@@ -1,9 +1,9 @@
-import { Sqlite3SchemaValidation } from '@waha/core/engines/noweb/store/sqlite3/Sqlite3SchemaValidation';
-import { ISessionMeRepository } from '@waha/core/storage/ISessionMeRepository';
-import { LocalStore } from '@waha/core/storage/LocalStore';
-import { SQLMeMigrations, SQLMeSchema } from '@waha/core/storage/sql/schemas';
-import { Sqlite3KVRepository } from '@waha/core/storage/sqlite3/Sqlite3KVRepository';
-import { MeInfo } from '@waha/structures/sessions.dto';
+import { Sqlite3SchemaValidation } from '@basiqa/core/engines/noweb/store/sqlite3/Sqlite3SchemaValidation';
+import { ISessionMeRepository } from '@basiqa/core/storage/ISessionMeRepository';
+import { LocalStore } from '@basiqa/core/storage/LocalStore';
+import { SQLMeMigrations, SQLMeSchema } from '@basiqa/core/storage/sql/schemas';
+import { Sqlite3KVRepository } from '@basiqa/core/storage/sqlite3/Sqlite3KVRepository';
+import { MeInfo } from '@basiqa/structures/sessions.dto';
 
 class SessionMeInfo {
   id: string;
@@ -23,7 +23,7 @@ export class Sqlite3SessionMeRepository
   }
 
   constructor(store: LocalStore) {
-    const knex = store.getWAHADatabase();
+    const knex = store.getBASIQADatabase();
     super(knex);
   }
 

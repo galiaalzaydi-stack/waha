@@ -1,4 +1,4 @@
-import esm from '@waha/vendor/esm';
+import esm from '@basiqa/vendor/esm';
 import { Collection, Db, Document } from 'mongodb';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires

@@ -1,11 +1,11 @@
-import { PhoneNumbersCorePlugin } from '@waha/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
+import { PhoneNumbersCorePlugin } from '@basiqa/apps/phone-numbers/plugins/PhoneNumbersCorePlugin';
 import {
   PhoneNumbersBaseConfig,
   PhoneNumbersCacheConfig,
-} from '@waha/apps/phone-numbers/dto/config.dto';
-import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
-import { RegisterPluginHooks } from '@waha/core/abc/session.plugin.hooks';
+} from '@basiqa/apps/phone-numbers/dto/config.dto';
+import { PhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { RegisterPluginHooks } from '@basiqa/core/abc/session.plugin.hooks';
 
 /**
  * Helpers for the phone numbers plugin tests - a bare session with hooks and a stubbed lookup

@@ -2,22 +2,22 @@ import { UnprocessableEntityException } from '@nestjs/common';
 import {
   PhoneNumbersMemoryCacheEntry,
   PhoneNumbersMemoryCacheStats,
-} from '@waha/apps/phone-numbers/dto/cache.dto';
+} from '@basiqa/apps/phone-numbers/dto/cache.dto';
 import {
   DEFAULT_MEMORY_TTL,
   PhoneNumbersBaseConfig,
-} from '@waha/apps/phone-numbers/dto/config.dto';
-import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
-import { PhoneNumbersCacheRepository } from '@waha/apps/phone-numbers/storage/PhoneNumbersCacheRepository';
+} from '@basiqa/apps/phone-numbers/dto/config.dto';
+import { PhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
+import { PhoneNumbersCacheRepository } from '@basiqa/apps/phone-numbers/storage/PhoneNumbersCacheRepository';
 import {
   extractPhoneDigits,
   shouldSkipPhoneNormalization,
-} from '@waha/apps/phone-numbers/utils/phone';
-import { ensureSuffix, WhatsappSession } from '@waha/core/abc/session.abc';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { parseDurationMs } from '@waha/nestjs/validation/IsDuration';
-import { WANumberExistResult } from '@waha/structures/chatting.dto';
+} from '@basiqa/apps/phone-numbers/utils/phone';
+import { ensureSuffix, WhatsappSession } from '@basiqa/core/abc/session.abc';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { parseDurationMs } from '@basiqa/nestjs/validation/IsDuration';
+import { WANumberExistResult } from '@basiqa/structures/chatting.dto';
 import * as ms from 'ms';
 import * as NodeCache from 'node-cache';
 import { Logger } from 'pino';

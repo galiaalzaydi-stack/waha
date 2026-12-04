@@ -1,20 +1,20 @@
 import {
   CallsAppChannelConfig,
   CallsAppConfig,
-} from '@waha/apps/calls/dto/config.dto';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { PluginEvent } from '@waha/core/abc/session.plugin.events';
-import { CallData } from '@waha/structures/calls.dto';
-import { MessageTextRequest } from '@waha/structures/chatting.dto';
-import { WAHAEvents, WAHAPresenceStatus } from '@waha/structures/enums.dto';
-import { sleep } from '@waha/utils/promiseTimeout';
+} from '@basiqa/apps/calls/dto/config.dto';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { PluginEvent } from '@basiqa/core/abc/session.plugin.events';
+import { CallData } from '@basiqa/structures/calls.dto';
+import { MessageTextRequest } from '@basiqa/structures/chatting.dto';
+import { BASIQAEvents, BASIQAPresenceStatus } from '@basiqa/structures/enums.dto';
+import { sleep } from '@basiqa/utils/promiseTimeout';
 import { Observable } from 'rxjs';
 
 /**
  * Rejects incoming calls and optionally sends an auto-reply message.
  */
 export class CallsPlugin extends SessionPlugin<CallsAppConfig> {
-  @PluginEvent(WAHAEvents.CALL_RECEIVED)
+  @PluginEvent(BASIQAEvents.CALL_RECEIVED)
   onCallReceived(calls$: Observable<CallData>) {
     calls$.subscribe((call: CallData) => {
       this.handleCall(call).catch((error) => {
@@ -100,7 +100,7 @@ export class CallsPlugin extends SessionPlugin<CallsAppConfig> {
 
   private async setTyping(chatId: string): Promise<void> {
     try {
-      await this.session.setPresence(WAHAPresenceStatus.TYPING, chatId);
+      await this.session.setPresence(BASIQAPresenceStatus.TYPING, chatId);
     } catch (error) {
       this.logger.warn(
         { err: error, chatId: chatId },
@@ -114,7 +114,7 @@ export class CallsPlugin extends SessionPlugin<CallsAppConfig> {
 
   private async setPaused(chatId: string): Promise<void> {
     try {
-      await this.session.setPresence(WAHAPresenceStatus.PAUSED, chatId);
+      await this.session.setPresence(BASIQAPresenceStatus.PAUSED, chatId);
     } catch (error) {
       this.logger.warn(
         { err: error, chatId: chatId },

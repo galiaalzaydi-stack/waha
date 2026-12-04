@@ -21,12 +21,12 @@ export class MongoStore extends DataStore {
   }
 
   protected getMainDbName() {
-    return `waha_${this.namespace}`;
+    return `basiqa_${this.namespace}`;
   }
 
   protected getSessionDbName(name: string) {
     const slug = name.toLowerCase().replace(/[^a-z0-9-]/g, '_');
-    return `waha_${this.sessionNamespace}_${slug}`;
+    return `basiqa_${this.sessionNamespace}_${slug}`;
   }
 
   getMainDb() {
@@ -52,9 +52,9 @@ export class MongoStore extends DataStore {
     await this.mongo?.close();
   }
 
-  getWAHADatabase(): Knex.Knex {
+  getBASIQADatabase(): Knex.Knex {
     throw new Error(
-      'MongoDB is deprecated and will not have all WAHA features. Consider switching to PostgreSQL',
+      'MongoDB is deprecated and will not have all BASIQA features. Consider switching to PostgreSQL',
     );
   }
 }

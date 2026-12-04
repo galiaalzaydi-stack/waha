@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { EnginePayload } from '@waha/structures/webhooks.dto';
+import { EnginePayload } from '@basiqa/structures/webhooks.dto';
 
 /**
  * Wraps a WPPConnect `on*` listener method into a lazy RxJS Observable.

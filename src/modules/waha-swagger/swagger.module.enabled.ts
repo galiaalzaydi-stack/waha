@@ -3,11 +3,11 @@ import { ConfigModule } from '@nestjs/config';
 import {
   SwaggerConfigService,
   SwaggerEnvSchema,
-} from '@waha/modules/waha-swagger/swagger.config';
-import { SwaggerConfigurator } from '@waha/modules/waha-swagger/SwaggerConfigurator';
-import { AppBootstrapModule } from '@waha/plugins/app.bootstrap.module';
-import { AppBootstrapService } from '@waha/plugins/AppBootstrapService';
-import { WAHA_WEBHOOKS } from '@waha/structures/webhooks';
+} from '@basiqa/modules/basiqa-swagger/swagger.config';
+import { SwaggerConfigurator } from '@basiqa/modules/basiqa-swagger/SwaggerConfigurator';
+import { AppBootstrapModule } from '@basiqa/plugins/app.bootstrap.module';
+import { AppBootstrapService } from '@basiqa/plugins/AppBootstrapService';
+import { BASIQA_WEBHOOKS } from '@basiqa/structures/webhooks';
 
 @Module({
   imports: [
@@ -28,7 +28,7 @@ export class SwaggerEnabledModule {
   constructor(bootstrap: AppBootstrapService) {
     bootstrap.register(function configureSwagger(app: INestApplication) {
       const configurator = new SwaggerConfigurator(app);
-      configurator.configure(WAHA_WEBHOOKS);
+      configurator.configure(BASIQA_WEBHOOKS);
     });
   }
 }

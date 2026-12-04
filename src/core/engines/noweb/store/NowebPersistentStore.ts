@@ -15,28 +15,28 @@ import {
   getParticipantId,
   getParticipantIds,
   participantsIncludeMe,
-} from '@waha/core/engines/noweb/groups.noweb';
-import { IGroupRepository } from '@waha/core/engines/noweb/store/IGroupRepository';
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { ILabelsRepository } from '@waha/core/engines/noweb/store/ILabelsRepository';
+} from '@basiqa/core/engines/noweb/groups.noweb';
+import { IGroupRepository } from '@basiqa/core/engines/noweb/store/IGroupRepository';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { ILabelsRepository } from '@basiqa/core/engines/noweb/store/ILabelsRepository';
 import {
   isLidUser,
   isPnUser,
   JidFilter,
   jidsFromKey,
-} from '@waha/core/utils/jids';
+} from '@basiqa/core/utils/jids';
 import {
   GetChatMessagesFilter,
   OverviewFilter,
-} from '@waha/structures/chats.dto';
-import { LidToPhoneNumber } from '@waha/structures/lids.dto';
+} from '@basiqa/structures/chats.dto';
+import { LidToPhoneNumber } from '@basiqa/structures/lids.dto';
 import {
   LimitOffsetParams,
   PaginationParams,
   SortOrder,
-} from '@waha/structures/pagination.dto';
-import { DefaultMap } from '@waha/utils/DefaultMap';
-import { waitUntil } from '@waha/utils/promiseTimeout';
+} from '@basiqa/structures/pagination.dto';
+import { DefaultMap } from '@basiqa/utils/DefaultMap';
+import { waitUntil } from '@basiqa/utils/promiseTimeout';
 import * as lodash from 'lodash';
 import { toNumber } from 'lodash';
 import { Logger } from 'pino';
@@ -53,9 +53,9 @@ import { INowebLidPNRepository, LidToPN } from './INowebLidPNRepository';
 import { INowebStorage } from './INowebStorage';
 import { INowebStore } from './INowebStore';
 import { LabelAssociationType } from '../labels/LabelAssociationType';
-import esm from '@waha/vendor/esm';
-import { StatusStringToStatus } from '@waha/core/utils/acks';
-import { IsGroupMemberTagMessage } from '@waha/core/utils/pwa';
+import esm from '@basiqa/vendor/esm';
+import { StatusStringToStatus } from '@basiqa/core/utils/acks';
+import { IsGroupMemberTagMessage } from '@basiqa/core/utils/pwa';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const AsyncLock = require('async-lock');

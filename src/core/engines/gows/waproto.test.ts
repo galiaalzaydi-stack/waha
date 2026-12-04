@@ -1,4 +1,4 @@
-import { camelCaseKeysDeep } from '@waha/core/engines/gows/waproto';
+import { camelCaseKeysDeep } from '@basiqa/core/engines/gows/waproto';
 
 describe('camelCaseKeysDeep', () => {
   it('URL to url', () => {

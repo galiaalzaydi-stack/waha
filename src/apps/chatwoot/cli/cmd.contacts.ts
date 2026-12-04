@@ -1,18 +1,18 @@
-import { CommandContext } from '@waha/apps/chatwoot/cli/types';
-import { QueueName } from '@waha/apps/chatwoot/consumers/QueueName';
+import { CommandContext } from '@basiqa/apps/chatwoot/cli/types';
+import { QueueName } from '@basiqa/apps/chatwoot/consumers/QueueName';
 import {
   ContactsPullOptions,
   ContactsPullStatusMessage,
-} from '@waha/apps/chatwoot/consumers/task/contacts.pull';
+} from '@basiqa/apps/chatwoot/consumers/task/contacts.pull';
 import { Job, JobsOptions, Queue } from 'bullmq';
-import { ChatWootScheduleService } from '@waha/apps/chatwoot/services/ChatWootScheduleService';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
-import { JobDataTimeout } from '@waha/apps/app_sdk/AppConsumer';
+import { ChatWootScheduleService } from '@basiqa/apps/chatwoot/services/ChatWootScheduleService';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
+import { JobDataTimeout } from '@basiqa/apps/app_sdk/AppConsumer';
 import {
   ExponentialRetriesJobOptions,
   JobRemoveOptions,
   merge,
-} from '@waha/apps/app_sdk/constants';
+} from '@basiqa/apps/app_sdk/constants';
 
 export async function ContactsPullStart(
   ctx: CommandContext,

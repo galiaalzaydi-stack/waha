@@ -1,7 +1,7 @@
 import type { LabelAssociation } from '@adiwajshing/baileys/lib/Types/LabelAssociation';
-import { ILabelAssociationRepository } from '@waha/core/engines/noweb/store/ILabelAssociationsRepository';
-import { MongoRepository } from '@waha/core/engines/noweb/store/mongodb/MongoRepository';
-import { LabelAssociationType } from '@waha/core/engines/noweb/labels/LabelAssociationType';
+import { ILabelAssociationRepository } from '@basiqa/core/engines/noweb/store/ILabelAssociationsRepository';
+import { MongoRepository } from '@basiqa/core/engines/noweb/store/mongodb/MongoRepository';
+import { LabelAssociationType } from '@basiqa/core/engines/noweb/labels/LabelAssociationType';
 
 export class MongoLabelAssociationsRepository
   extends MongoRepository<LabelAssociation>

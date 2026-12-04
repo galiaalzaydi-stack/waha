@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { WhatsappConfigService } from '@waha/config.service';
-import { MediaLocalStorageConfig } from '@waha/core/media/local/MediaLocalStorageConfig';
-import { MediaLocalStorageFactory } from '@waha/core/media/local/MediaLocalStorageFactory';
-import { MediaStorageFactory } from '@waha/core/media/MediaStorageFactory';
-import { HttpPathsModule } from '@waha/plugins/http.paths.module';
-import { HttpPathsService } from '@waha/plugins/HttpPathsService';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { MediaLocalStorageConfig } from '@basiqa/core/media/local/MediaLocalStorageConfig';
+import { MediaLocalStorageFactory } from '@basiqa/core/media/local/MediaLocalStorageFactory';
+import { MediaStorageFactory } from '@basiqa/core/media/MediaStorageFactory';
+import { HttpPathsModule } from '@basiqa/plugins/http.paths.module';
+import { HttpPathsService } from '@basiqa/plugins/HttpPathsService';
 
 @Module({
   imports: [

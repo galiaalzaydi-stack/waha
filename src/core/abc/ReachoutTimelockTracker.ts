@@ -1,6 +1,6 @@
-import { ReachoutTimelockData } from '@waha/structures/sessions.dto';
-import { LongTimeout, setLongTimeout } from '@waha/utils/promiseTimeout';
-import { EnsureMilliseconds } from '@waha/utils/timehelper';
+import { ReachoutTimelockData } from '@basiqa/structures/sessions.dto';
+import { LongTimeout, setLongTimeout } from '@basiqa/utils/promiseTimeout';
+import { EnsureMilliseconds } from '@basiqa/utils/timehelper';
 import * as lodash from 'lodash';
 import { Logger } from 'pino';
 import { Observable, Subject } from 'rxjs';

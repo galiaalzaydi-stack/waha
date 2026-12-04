@@ -1,8 +1,8 @@
 import {
   ReachoutTimelockData,
   ReachoutTimelockEnforcementType,
-} from '@waha/structures/sessions.dto';
-import { EnsureSeconds } from '@waha/utils/timehelper';
+} from '@basiqa/structures/sessions.dto';
+import { EnsureSeconds } from '@basiqa/utils/timehelper';
 
 /**
  * Normalize whatsmeow's events.NotifyAccountReachoutTimelock payload.

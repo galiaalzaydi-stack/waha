@@ -1,6 +1,6 @@
 import { ApiExtraModels, ApiProperty } from '@nestjs/swagger';
-import { ChatRequest } from '@waha/structures/chatting.dto';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { ChatRequest } from '@basiqa/structures/chatting.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { Type } from 'class-transformer';
 import {
   ArrayMinSize,

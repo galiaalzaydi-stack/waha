@@ -1,4 +1,4 @@
-import { normalizeJid } from '@waha/core/utils/jids';
+import { normalizeJid } from '@basiqa/core/utils/jids';
 
 type RewriteRule = {
   name: string;

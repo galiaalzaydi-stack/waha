@@ -1,8 +1,8 @@
 import { ApiParam, ApiProperty, getSchemaPath } from '@nestjs/swagger';
-import { BooleanString } from '@waha/nestjs/validation/BooleanString';
-import { CommaSeparatedStrings } from '@waha/nestjs/validation/CommaSeparatedStrings';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
-import { WAMessage } from '@waha/structures/responses.dto';
+import { BooleanString } from '@basiqa/nestjs/validation/BooleanString';
+import { CommaSeparatedStrings } from '@basiqa/nestjs/validation/CommaSeparatedStrings';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,

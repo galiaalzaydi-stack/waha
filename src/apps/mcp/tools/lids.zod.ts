@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { DtoToZod } from '@waha/apps/mcp/schemas/DtoToZod';
-import { LidsListQueryParams } from '@waha/structures/lids.dto';
+import { DtoToZod } from '@basiqa/apps/mcp/schemas/DtoToZod';
+import { LidsListQueryParams } from '@basiqa/structures/lids.dto';
 
 const SessionField = z.string().describe('Session name');
 

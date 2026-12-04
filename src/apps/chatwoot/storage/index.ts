@@ -1,4 +1,4 @@
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
 
 import { AppRepository } from '../../app_sdk/storage/AppRepository';
 import { ChatwootMessageRepository } from './ChatwootMessageRepository';

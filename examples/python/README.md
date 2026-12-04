@@ -1,4 +1,4 @@
-# WAHA (WhatsApp HTTP API) Python examples
+# BASIQA (WhatsApp HTTP API) Python examples
 
 ## Installation
 
@@ -13,15 +13,15 @@ First of all, you must run WhatsApp HTTP API locally (which under the hood it
 runs real WhatsApp Web instance and expose HTTP API for interaction).
 
 Here are the steps from
-[Quick Start](https://waha.devlike.pro/docs/overview/quick-start/):
+[Quick Start](https://basiqa.devlike.pro/docs/overview/quick-start/):
 
 Download and start WhatsApp HTTP API docker container
 
 ```bash
 # Download the image
-docker pull devlikeapro/waha
+docker pull devlikeapro/basiqa
 # Run the docker container
-docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name waha devlikeapro/waha
+docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name basiqa devlikeapro/basiqa
 
 # It prints logs and the last line must be
 # WhatsApp HTTP API is running on: http://[::1]:3000
@@ -36,11 +36,11 @@ commands to download the image
 
 ```bash
 # Download the image
-docker pull devlikeapro/waha:arm
-# Rename it, so you can use devlikeapro/waha image in other place
-docker tag devlikeapro/waha:arm devlikeapro/waha
+docker pull devlikeapro/basiqa:arm
+# Rename it, so you can use devlikeapro/basiqa image in other place
+docker tag devlikeapro/basiqa:arm devlikeapro/basiqa
 # Run the docker container
-docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name waha devlikeapro/waha
+docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name basiqa devlikeapro/basiqa
 
 # It prints logs and the last line must be
 # WhatsApp HTTP API is running on: http://[::1]:3000
@@ -79,9 +79,9 @@ set up webhooks and reply to incoming messages.
 
 ```bash
 # Clone the git repository with example
-git clone https://github.com/devlikeapro/waha.git
+git clone https://github.com/devlikeapro/basiqa.git
 # Open python example folder
-cd waha/examples/python
+cd basiqa/examples/python
 # Install requirements
 python -mpip install -r requirements.txt
 # Run the bot
@@ -99,25 +99,25 @@ back to you!
 The WhatsApp Download Image Bot downloads all files people send to your WhatsApp
 and log the path for the file.
 
-**The bot works only with WAHA Plus version** available with donations. Visit
-[read more about difference between Core and Plus versions](https://waha.devlike.pro/docs/how-to/plus-version/).
+**The bot works only with BASIQA Plus version** available with donations. Visit
+[read more about difference between Core and Plus versions](https://basiqa.devlike.pro/docs/how-to/plus-version/).
 
-Download **WAHA Plus** version:
+Download **BASIQA Plus** version:
 
 ```bash
 # Download the image
-docker pull devlikeapro/waha-plus
+docker pull devlikeapro/basiqa-plus
 # Run the docker container
-docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name waha devlikeapro/waha-plus
+docker run -it --rm --network=host -e WHATSAPP_HOOK_URL=http://localhost:5000/bot -e "WHATSAPP_HOOK_EVENTS=*" --name basiqa devlikeapro/basiqa-plus
 ```
 
 Run the WhatsApp Download Files bot:
 
 ```bash
 # Clone the git repository with example
-git clone https://github.com/devlikeapro/waha.git
+git clone https://github.com/devlikeapro/basiqa.git
 # Open python example folder
-cd waha/examples/python
+cd basiqa/examples/python
 # Install requirements
 python -mpip install -r requirements.txt
 # Run the bot

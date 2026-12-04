@@ -1,11 +1,11 @@
-import { ChatWootMessagePartial } from '@waha/apps/chatwoot/consumers/waha/base';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { PollCreationMessage, TKey } from '@waha/apps/chatwoot/i18n/templates';
-import { MessageToChatWootConverter } from '@waha/apps/chatwoot/messages/to/chatwoot';
-import { isEmptyString } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/text';
-import { WhatsappToMarkdown } from '@waha/apps/chatwoot/messages/to/chatwoot/utils/markdown';
+import { ChatWootMessagePartial } from '@basiqa/apps/chatwoot/consumers/basiqa/base';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { PollCreationMessage, TKey } from '@basiqa/apps/chatwoot/i18n/templates';
+import { MessageToChatWootConverter } from '@basiqa/apps/chatwoot/messages/to/chatwoot';
+import { isEmptyString } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/text';
+import { WhatsappToMarkdown } from '@basiqa/apps/chatwoot/messages/to/chatwoot/utils/markdown';
 import type { proto } from '@adiwajshing/baileys';
-import { WAMessage } from '@waha/structures/responses.dto';
+import { WAMessage } from '@basiqa/structures/responses.dto';
 import * as lodash from 'lodash';
 
 export class PollMessage implements MessageToChatWootConverter {

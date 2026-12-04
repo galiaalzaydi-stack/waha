@@ -1,7 +1,7 @@
 import type { proto } from '@adiwajshing/baileys';
-import { WALocation } from '@waha/structures/responses.dto';
+import { WALocation } from '@basiqa/structures/responses.dto';
 import * as lodash from 'lodash';
-import { ensureBase64 } from '@waha/utils/bytes';
+import { ensureBase64 } from '@basiqa/utils/bytes';
 
 export function extractWALocation(waproto: proto.Message): WALocation | null {
   if (!waproto) {

@@ -1,10 +1,10 @@
-import { PhoneNumbersRuleConfig } from '@waha/apps/phone-numbers/dto/config.dto';
+import { PhoneNumbersRuleConfig } from '@basiqa/apps/phone-numbers/dto/config.dto';
 import {
   buildPlugin as buildPhoneNumbersPlugin,
   resolveChat,
   stubLookup,
-} from '@waha/apps/phone-numbers/plugins/testing';
-import { RulesFromConfig } from '@waha/apps/phone-numbers/services/PhoneNumbersAppService';
+} from '@basiqa/apps/phone-numbers/plugins/testing';
+import { RulesFromConfig } from '@basiqa/apps/phone-numbers/services/PhoneNumbersAppService';
 
 function buildPlugin(rules?: PhoneNumbersRuleConfig[]) {
   return buildPhoneNumbersPlugin({ rules: RulesFromConfig(rules) });

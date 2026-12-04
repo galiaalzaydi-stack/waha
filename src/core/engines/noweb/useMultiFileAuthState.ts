@@ -4,7 +4,7 @@ import type {
 } from '@adiwajshing/baileys';
 import { mkdir, readFile, stat, unlink } from 'fs/promises';
 import { join } from 'path';
-import esm from '@waha/vendor/esm';
+import esm from '@basiqa/vendor/esm';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const writeFileAtomic = require('write-file-atomic');

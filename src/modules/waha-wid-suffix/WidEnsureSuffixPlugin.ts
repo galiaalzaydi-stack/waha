@@ -1,7 +1,7 @@
-import { ensureSuffix } from '@waha/core/abc/session.abc';
-import { Stage } from '@waha/core/abc/session.hooks';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
+import { ensureSuffix } from '@basiqa/core/abc/session.abc';
+import { Stage } from '@basiqa/core/abc/session.hooks';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
 
 /**
  * Ensures the wid has a suffix - 11111111111 => 11111111111@c.us

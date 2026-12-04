@@ -1,8 +1,8 @@
-import { PluginEvent } from '@waha/core/abc/session.plugin.events';
-import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
-import { SessionPlugin } from '@waha/core/abc/session.plugin';
-import { WAHAEvents } from '@waha/structures/enums.dto';
-import { MessageSource } from '@waha/structures/responses.dto';
+import { PluginEvent } from '@basiqa/core/abc/session.plugin.events';
+import { PluginHook } from '@basiqa/core/abc/session.plugin.hooks';
+import { SessionPlugin } from '@basiqa/core/abc/session.plugin';
+import { BASIQAEvents } from '@basiqa/structures/enums.dto';
+import { MessageSource } from '@basiqa/structures/responses.dto';
 import * as NodeCache from 'node-cache';
 import { Observable } from 'rxjs';
 
@@ -17,7 +17,7 @@ export class MessageSourceCachePlugin extends SessionPlugin {
     stdTTL: 10 * 60, // 10 minutes
   });
 
-  @PluginEvent(WAHAEvents.SESSION_STATUS)
+  @PluginEvent(BASIQAEvents.SESSION_STATUS)
   onSessionStatus(events$: Observable<any>) {
     events$.subscribe({
       complete: () => {

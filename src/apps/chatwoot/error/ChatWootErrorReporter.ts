@@ -1,15 +1,15 @@
 import type { conversation_message_create } from '@devlikeapro/chatwoot-sdk/dist/models/conversation_message_create';
-import { ILogger } from '@waha/apps/app_sdk/ILogger';
+import { ILogger } from '@basiqa/apps/app_sdk/ILogger';
 import {
   JobLink,
   NextAttemptDelayInWholeSeconds,
-} from '@waha/apps/app_sdk/JobUtils';
-import { Conversation } from '@waha/apps/chatwoot/client/Conversation';
-import { MessageType } from '@waha/apps/chatwoot/client/types';
-import { ErrorRenderer } from '@waha/apps/chatwoot/error/ErrorRenderer';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
+} from '@basiqa/apps/app_sdk/JobUtils';
+import { Conversation } from '@basiqa/apps/chatwoot/client/Conversation';
+import { MessageType } from '@basiqa/apps/chatwoot/client/types';
+import { ErrorRenderer } from '@basiqa/apps/chatwoot/error/ErrorRenderer';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
 import { Job } from 'bullmq';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 const renderer: ErrorRenderer = new ErrorRenderer();
 
@@ -41,7 +41,7 @@ export class ChatWootErrorReporter {
     const nextDelay = NextAttemptDelayInWholeSeconds(this.job);
     if (nextDelay) {
       // TODO: Add a way to enable it back in config
-      // https://github.com/devlikeapro/waha/issues/1395
+      // https://github.com/devlikeapro/basiqa/issues/1395
       // There's retries more left - ignore it for now
       return;
     }
@@ -90,7 +90,7 @@ export class ChatWootErrorReporter {
     replyTo?: number,
   ): Promise<void> {
     // TODO: Add a way to enable it back in config
-    // https://github.com/devlikeapro/waha/issues/1395
+    // https://github.com/devlikeapro/basiqa/issues/1395
     return null;
 
     if (!conversation) {

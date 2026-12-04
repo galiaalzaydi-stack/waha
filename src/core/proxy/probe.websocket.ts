@@ -2,7 +2,7 @@ import { SocksProxyAgent } from 'socks-proxy-agent';
 import { URL } from 'url';
 import { ClientOptions, WebSocket } from 'ws';
 
-import { ProxyScheme } from '@waha/structures/enums.dto';
+import { ProxyScheme } from '@basiqa/structures/enums.dto';
 
 import { tunnelConnection } from './utils.tunnel';
 

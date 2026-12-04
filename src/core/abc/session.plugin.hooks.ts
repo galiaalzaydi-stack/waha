@@ -1,5 +1,5 @@
-import { SessionHooks } from '@waha/core/abc/session.hooks';
-import type { SessionPlugin } from '@waha/core/abc/session.plugin';
+import { SessionHooks } from '@basiqa/core/abc/session.hooks';
+import type { SessionPlugin } from '@basiqa/core/abc/session.plugin';
 import {
   SyncBailHook,
   SyncHook,

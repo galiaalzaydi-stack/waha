@@ -22,24 +22,24 @@ export class QueueRegistry {
     private readonly taskContactsPullQueue: Queue,
     @InjectQueue(QueueName.TASK_MESSAGES_PULL)
     private readonly taskMessagesPullQueue: Queue,
-    @InjectQueue(QueueName.WAHA_SESSION_STATUS)
-    private readonly wahaSessionStatusQueue: Queue,
-    @InjectQueue(QueueName.WAHA_MESSAGE_ANY)
-    private readonly wahaMessageAnyQueue: Queue,
-    @InjectQueue(QueueName.WAHA_MESSAGE_REACTION)
-    private readonly wahaMessageReactionQueue: Queue,
-    @InjectQueue(QueueName.WAHA_MESSAGE_EDITED)
-    private readonly wahaMessageEditedQueue: Queue,
-    @InjectQueue(QueueName.WAHA_MESSAGE_REVOKED)
-    private readonly wahaMessageRevokedQueue: Queue,
-    @InjectQueue(QueueName.WAHA_MESSAGE_ACK)
-    private readonly wahaMessageAckQueue: Queue,
-    @InjectQueue(QueueName.WAHA_CALL_RECEIVED)
-    private readonly wahaCallReceivedQueue: Queue,
-    @InjectQueue(QueueName.WAHA_CALL_ACCEPTED)
-    private readonly wahaCallAcceptedQueue: Queue,
-    @InjectQueue(QueueName.WAHA_CALL_REJECTED)
-    private readonly wahaCallRejectedQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_SESSION_STATUS)
+    private readonly basiqaSessionStatusQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_MESSAGE_ANY)
+    private readonly basiqaMessageAnyQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_MESSAGE_REACTION)
+    private readonly basiqaMessageReactionQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_MESSAGE_EDITED)
+    private readonly basiqaMessageEditedQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_MESSAGE_REVOKED)
+    private readonly basiqaMessageRevokedQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_MESSAGE_ACK)
+    private readonly basiqaMessageAckQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_CALL_RECEIVED)
+    private readonly basiqaCallReceivedQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_CALL_ACCEPTED)
+    private readonly basiqaCallAcceptedQueue: Queue,
+    @InjectQueue(QueueName.BASIQA_CALL_REJECTED)
+    private readonly basiqaCallRejectedQueue: Queue,
     @InjectQueue(QueueName.INBOX_MESSAGE_CREATED)
     private readonly inboxMessageCreatedQueue: Queue,
     @InjectQueue(QueueName.INBOX_MESSAGE_UPDATED)
@@ -60,15 +60,15 @@ export class QueueRegistry {
       [QueueName.SCHEDULED_CHECK_TIER]: this.scheduledCheckTierQueue,
       [QueueName.TASK_CONTACTS_PULL]: this.taskContactsPullQueue,
       [QueueName.TASK_MESSAGES_PULL]: this.taskMessagesPullQueue,
-      [QueueName.WAHA_SESSION_STATUS]: this.wahaSessionStatusQueue,
-      [QueueName.WAHA_MESSAGE_ANY]: this.wahaMessageAnyQueue,
-      [QueueName.WAHA_MESSAGE_REACTION]: this.wahaMessageReactionQueue,
-      [QueueName.WAHA_MESSAGE_EDITED]: this.wahaMessageEditedQueue,
-      [QueueName.WAHA_MESSAGE_REVOKED]: this.wahaMessageRevokedQueue,
-      [QueueName.WAHA_MESSAGE_ACK]: this.wahaMessageAckQueue,
-      [QueueName.WAHA_CALL_RECEIVED]: this.wahaCallReceivedQueue,
-      [QueueName.WAHA_CALL_ACCEPTED]: this.wahaCallAcceptedQueue,
-      [QueueName.WAHA_CALL_REJECTED]: this.wahaCallRejectedQueue,
+      [QueueName.BASIQA_SESSION_STATUS]: this.basiqaSessionStatusQueue,
+      [QueueName.BASIQA_MESSAGE_ANY]: this.basiqaMessageAnyQueue,
+      [QueueName.BASIQA_MESSAGE_REACTION]: this.basiqaMessageReactionQueue,
+      [QueueName.BASIQA_MESSAGE_EDITED]: this.basiqaMessageEditedQueue,
+      [QueueName.BASIQA_MESSAGE_REVOKED]: this.basiqaMessageRevokedQueue,
+      [QueueName.BASIQA_MESSAGE_ACK]: this.basiqaMessageAckQueue,
+      [QueueName.BASIQA_CALL_RECEIVED]: this.basiqaCallReceivedQueue,
+      [QueueName.BASIQA_CALL_ACCEPTED]: this.basiqaCallAcceptedQueue,
+      [QueueName.BASIQA_CALL_REJECTED]: this.basiqaCallRejectedQueue,
       [QueueName.INBOX_MESSAGE_CREATED]: this.inboxMessageCreatedQueue,
       [QueueName.INBOX_MESSAGE_UPDATED]: this.inboxMessageUpdatedQueue,
       [QueueName.INBOX_CONVERSATION_CREATED]:

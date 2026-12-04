@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { WhatsappConfigService } from '@waha/config.service';
+import { WhatsappConfigService } from '@basiqa/config.service';
 
 @Injectable()
 export class MediaPsqlStorageConfig {
@@ -8,10 +8,10 @@ export class MediaPsqlStorageConfig {
   constructor(private config: WhatsappConfigService) {}
 
   get databaseUrl(): string {
-    const url = this.config.get('WAHA_MEDIA_POSTGRESQL_URL');
+    const url = this.config.get('BASIQA_MEDIA_POSTGRESQL_URL');
     if (!url) {
       throw new Error(
-        'WAHA_MEDIA_POSTGRESQL_URL is required to use the PostgreSQL media storage',
+        'BASIQA_MEDIA_POSTGRESQL_URL is required to use the PostgreSQL media storage',
       );
     }
     return url;

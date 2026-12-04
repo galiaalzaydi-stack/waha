@@ -1,7 +1,7 @@
-import { App } from '@waha/apps/app_sdk/dto/app.dto';
-import { DataStore } from '@waha/core/abc/DataStore';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { App } from '@basiqa/apps/app_sdk/dto/app.dto';
+import { DataStore } from '@basiqa/core/abc/DataStore';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import { Knex } from 'knex';
 
 export interface IAppsService {

@@ -1,5 +1,5 @@
-import { requireModule } from '@waha/__tests__/esm';
-import { detectMimetype } from '@waha/utils/files';
+import { requireModule } from '@basiqa/__tests__/esm';
+import { detectMimetype } from '@basiqa/utils/files';
 
 jest.mock('file-type', () => requireModule('file-type'), { virtual: true });
 

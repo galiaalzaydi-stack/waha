@@ -1,6 +1,6 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
-import { BinaryFile, RemoteFile } from '@waha/structures/files.dto';
-import { ChatIdProperty } from '@waha/structures/properties.dto';
+import { BinaryFile, RemoteFile } from '@basiqa/structures/files.dto';
+import { ChatIdProperty } from '@basiqa/structures/properties.dto';
 import { IsNotEmpty, IsString } from 'class-validator';
 
 export class MyProfile {

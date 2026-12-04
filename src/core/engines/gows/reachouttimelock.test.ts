@@ -1,4 +1,4 @@
-import { parseGowsReachoutTimelock } from '@waha/core/engines/gows/reachouttimelock';
+import { parseGowsReachoutTimelock } from '@basiqa/core/engines/gows/reachouttimelock';
 
 describe('parseGowsReachoutTimelock', () => {
   it('parses a full payload', () => {

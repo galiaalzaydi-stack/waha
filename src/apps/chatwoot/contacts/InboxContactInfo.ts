@@ -1,8 +1,8 @@
 import { public_contact_create_update_payload } from '@devlikeapro/chatwoot-sdk';
-import { ContactInfo } from '@waha/apps/chatwoot/client/ContactConversationService';
-import { AttributeKey, INBOX_CONTACT_CHAT_ID } from '@waha/apps/chatwoot/const';
-import { Locale } from '@waha/apps/chatwoot/i18n/locale';
-import { TKey } from '@waha/apps/chatwoot/i18n/templates';
+import { ContactInfo } from '@basiqa/apps/chatwoot/client/ContactConversationService';
+import { AttributeKey, INBOX_CONTACT_CHAT_ID } from '@basiqa/apps/chatwoot/const';
+import { Locale } from '@basiqa/apps/chatwoot/i18n/locale';
+import { TKey } from '@basiqa/apps/chatwoot/i18n/templates';
 
 /**
  * Inbox Notifications Contact

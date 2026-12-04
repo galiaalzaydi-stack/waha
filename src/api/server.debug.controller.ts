@@ -13,24 +13,24 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { WhatsappConfigService } from '@waha/config.service';
-import { SessionManager } from '@waha/core/abc/manager.abc';
-import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { WhatsappConfigService } from '@basiqa/config.service';
+import { SessionManager } from '@basiqa/core/abc/manager.abc';
+import { WhatsappSession } from '@basiqa/core/abc/session.abc';
 import {
   SessionApiParam,
   WorkingSessionParam,
-} from '@waha/nestjs/params/SessionApiParam';
-import { WAHAValidationPipe } from '@waha/nestjs/pipes/WAHAValidationPipe';
+} from '@basiqa/nestjs/params/SessionApiParam';
+import { BASIQAValidationPipe } from '@basiqa/nestjs/pipes/BASIQAValidationPipe';
 import {
   BrowserTraceQuery,
   CpuProfileQuery,
-} from '@waha/structures/server.debug.dto';
+} from '@basiqa/structures/server.debug.dto';
 import { createReadStream } from 'fs';
-import { PoliciesGuard } from '@waha/core/auth/policies.guard';
-import { CheckPolicies } from '@waha/core/auth/policies.decorator';
-import { CanServer } from '@waha/core/auth/policies';
+import { PoliciesGuard } from '@basiqa/core/auth/policies.guard';
+import { CheckPolicies } from '@basiqa/core/auth/policies.decorator';
+import { CanServer } from '@basiqa/core/auth/policies';
 
-import { Action } from '@waha/core/auth/casl.types';
+import { Action } from '@basiqa/core/auth/casl.types';
 
 @ApiSecurity('api_key')
 @Controller('api/server/debug')
@@ -54,10 +54,10 @@ export class ServerDebugController {
     summary: 'Collect and return a CPU profile for the current nodejs process',
     description: 'Uses the Node.js inspector profiler to capture a .cpuprofile',
   })
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async cpuProfile(@Query() query: CpuProfileQuery) {
     if (!this.enabled) {
-      throw new NotFoundException('WAHA_DEBUG_MODE is disabled');
+      throw new NotFoundException('BASIQA_DEBUG_MODE is disabled');
     }
     const { seconds } = query;
     this.logger.log(`Collecting CPU profile for ${seconds}s...`);
@@ -106,7 +106,7 @@ export class ServerDebugController {
   })
   async heapsnapshot() {
     if (!this.enabled) {
-      throw new NotFoundException('WAHA_DEBUG_MODE is disabled');
+      throw new NotFoundException('BASIQA_DEBUG_MODE is disabled');
     }
     this.logger.log('Creating a heap snapshot...');
     const heap = v8.getHeapSnapshot();
@@ -123,13 +123,13 @@ export class ServerDebugController {
     description: 'Uses https://pptr.dev/api/puppeteer.tracing',
   })
   @SessionApiParam
-  @UsePipes(new WAHAValidationPipe())
+  @UsePipes(new BASIQAValidationPipe())
   async browserTrace(
     @WorkingSessionParam session: WhatsappSession,
     @Query() query: BrowserTraceQuery,
   ) {
     if (!this.enabled) {
-      throw new NotFoundException('WAHA_DEBUG_MODE is disabled');
+      throw new NotFoundException('BASIQA_DEBUG_MODE is disabled');
     }
     const filepath = await session.browserTrace(query);
     const stream = createReadStream(filepath);

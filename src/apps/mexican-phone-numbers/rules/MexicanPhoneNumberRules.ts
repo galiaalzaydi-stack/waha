@@ -1,5 +1,5 @@
-import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
-import { RegexpPhoneNumberRule } from '@waha/apps/phone-numbers/rules/RegexpPhoneNumberRule';
+import { PhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/PhoneNumberRule';
+import { RegexpPhoneNumberRule } from '@basiqa/apps/phone-numbers/rules/RegexpPhoneNumberRule';
 
 /**
  * Mexico: since 2019 numbers are dialed as 52 + 10 digits, but accounts registered before that are still stored
